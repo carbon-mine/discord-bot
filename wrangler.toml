@@ -1,7 +1,8 @@
 # Cloudflare resource: carbonmine-discord (Workers Free)
 # Account: AtharvN
 # URL: https://discord.carbonpanel.dev
-# Storage: none. The docs knowledge base is bundled into the Worker.
+# Storage: KV HISTORY (channel conversation history) and the DiscordGatewayDO
+# Durable Object. The docs knowledge base is bundled into the Worker.
 # Observability is enabled below; use `npx wrangler tail` for live logs.
 
 name = "carbonmine-discord"

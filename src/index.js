@@ -272,6 +272,11 @@ function usageStub(env) {
   return env.AI_USAGE.get(env.AI_USAGE.idFromName('global'));
 }
 
+function dailyCap(env) {
+  const value = Number(env.AI_DAILY_NEURONS);
+  return Number.isFinite(value) && value > 0 ? value : DEFAULT_DAILY_NEURONS;
+}
+
 function withTimeout(promise, ms) {
   let timer;
   const timeout = new Promise((_, reject) => {
@@ -293,7 +298,7 @@ async function runWorkersAI(env, messages) {
   });
 
   const usage = usageStub(env);
-  const reservation = await usage.reserve(cost);
+  const reservation = await usage.reserve(cost, dailyCap(env));
   if (!reservation.allowed) throw new DailyCapReached(reservation);
 
   let result;
@@ -310,6 +315,7 @@ async function runWorkersAI(env, messages) {
 
   const answer = result?.response ?? result?.choices?.[0]?.message?.content;
   if (!answer || !String(answer).trim()) {
+    console.error(`Workers AI empty result: ${JSON.stringify(result ?? null).slice(0, 500)}`);
     throw new Error('Workers AI returned an empty answer');
   }
 
@@ -541,7 +547,7 @@ function dailyCapAnswer(status) {
   const cap = Number(status?.cap) || DEFAULT_DAILY_NEURONS;
   const hours = hoursUntilReset();
   return [
-    `I have used today's free Workers AI allowance (${used} of ${cap} neurons), so answers are paused.`,
+    `Today's free Workers AI allowance is used up (${used} of ${cap} neurons), so answers are paused.`,
     `The cap resets at 00:00 UTC, in about ${hours} hour${hours === 1 ? '' : 's'}.`,
     `Until then the documentation is at ${LINKS.docs}`,
   ].join('\n\n');
@@ -860,7 +866,7 @@ export default {
       if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
         return new Response('Forbidden', { status: 403 });
       }
-      const status = await usageStub(env).status();
+      const status = await usageStub(env).status(dailyCap(env));
       return json({ ok: true, model: aiModel(env), ...status });
     }
 

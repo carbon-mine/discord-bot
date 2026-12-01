@@ -35,7 +35,9 @@
 ### AI
 
 - Workers AI through the `AI` binding, model `AI_MODEL` (default
-  `@cf/google/gemma-4-26b-a4b-it`).
+  `@cf/mistralai/mistral-small-3.1-24b-instruct`, an instruct model — reasoning
+  models spend the completion budget on `reasoning_content` and can return an
+  empty answer).
 - The model receives the system prompt plus a system-supplied reference block, then the user message.
   The reference material is explicitly not attributed to the user.
 - Cost control: `estimateNeurons()` (chars ÷ 3, plus the `max_tokens` ceiling) produces an upper

@@ -21,7 +21,7 @@ DISCORD_PUBLIC_KEY = "a3c8066ba7eb72cd7cdf2d43678143d7b1252209866bfb5efbc4dc08d3
 # the bot reserves each answer against AI_DAILY_NEURONS and stops itself when
 # the budget is gone. Model rates are public values, see the pricing page link
 # in src/usage.js.
-AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+AI_MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct"
 AI_MAX_OUTPUT_TOKENS = 700
 AI_DAILY_NEURONS = 10000
 AI_TIMEOUT_MS = 20000

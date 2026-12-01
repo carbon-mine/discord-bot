@@ -7,11 +7,13 @@ export const DEFAULT_DAILY_NEURONS = 10000;
 // Neurons per million tokens. Public values, mirrored from
 // https://developers.cloudflare.com/workers-ai/platform/pricing/
 export const MODEL_RATES = {
-  '@cf/google/gemma-4-26b-a4b-it': { inputPerMToken: 9091, outputPerMToken: 27273 },
+  '@cf/mistralai/mistral-small-3.1-24b-instruct': { inputPerMToken: 31876, outputPerMToken: 50488 },
   '@cf/meta/llama-3.1-8b-instruct-fp8-fast': { inputPerMToken: 4119, outputPerMToken: 34868 },
 };
 
-export const DEFAULT_MODEL = '@cf/google/gemma-4-26b-a4b-it';
+// Instruct models only. Reasoning models spend the completion budget on
+// reasoning_content and can return an empty answer, which the cap still charges.
+export const DEFAULT_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 
 export function utcDay(date = new Date()) {
   return date.toISOString().slice(0, 10);

@@ -173,8 +173,8 @@ curl -X POST https://discord.carbonpanel.dev/internal/usage \
 # {"ok":true,"model":"@cf/...","day":"2026-12-01","used":29,"cap":10000,"remaining":9971}
 ```
 
-At the default model a typical answer costs about 30 neurons, so the daily
-allowance is roughly 300 answers. When a reply does report the cap, it is not an
+At the default model a typical answer costs about 80 neurons, so the daily
+allowance is roughly 120 answers. When a reply does report the cap, it is not an
 error: the budget is spent and the counter resets at 00:00 UTC.
 
 ## Jira integration

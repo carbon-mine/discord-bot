@@ -13,8 +13,11 @@ export class UsageDO extends DurableObject {
     );
   }
 
-  cap() {
-    const value = Number(this.env?.AI_DAILY_NEURONS);
+  // The cap arrives with each call: a Durable Object keeps the env it was
+  // constructed with, so reading the binding here would ignore config changes
+  // made by a later deploy on a warm instance.
+  cap(limit) {
+    const value = Number(limit);
     return Number.isFinite(value) && value > 0 ? value : DEFAULT_DAILY_NEURONS;
   }
 
@@ -26,12 +29,13 @@ export class UsageDO extends DurableObject {
     return { day, used: row?.neurons ?? 0 };
   }
 
-  async reserve(cost) {
+  async reserve(cost, limit) {
     const amount = Math.ceil(Number(cost) || 0);
     if (amount <= 0) throw new RangeError('reserve requires a positive neuron cost');
 
+    const cap = this.cap(limit);
     const { day, used } = this.readToday();
-    const decision = reserveDecision(used, amount, this.cap());
+    const decision = reserveDecision(used, amount, cap);
     if (!decision.allowed) return { ...decision, day, reserved: 0 };
 
     this.ctx.storage.sql.exec(
@@ -57,9 +61,9 @@ export class UsageDO extends DurableObject {
     return this.status();
   }
 
-  async status() {
+  async status(limit) {
     const { day, used } = this.readToday();
-    const cap = this.cap();
+    const cap = this.cap(limit);
     return { day, used, cap, remaining: Math.max(0, cap - used) };
   }
 }

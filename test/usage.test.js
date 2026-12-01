@@ -46,7 +46,7 @@ test('estimateNeurons is an upper bound for a typical answer', () => {
   // 3000 input tokens + 700 output tokens at the published rates.
   const expected = neuronSum(9000 / 3, 700);
   assert.equal(cost, expected);
-  assert.ok(cost > 0 && cost < 100, `unexpected cost ${cost}`);
+  assert.ok(cost > 0 && cost < 200, `unexpected cost ${cost}`);
 });
 
 test('estimateNeurons grows with prompt and output size', () => {

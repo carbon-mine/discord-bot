@@ -1,0 +1,60 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: athNdev/carbonpanel
+          path: carbonpanel
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build knowledge
+        env:
+          CARBONPANEL_ROOT: ${{ github.workspace }}/carbonpanel
+        run: npm run build:knowledge
+
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Reconnect gateway
+        env:
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+        run: |
+          curl -fsS -X POST https://discord.carbonpanel.dev/connect \
+            -H "Authorization: Bearer $INTERNAL_TOKEN"
+
+      - name: Smoke test
+        env:
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+        run: |
+          curl -fsS -X POST https://discord.carbonpanel.dev/gateway/status \
+            -H "Authorization: Bearer $INTERNAL_TOKEN"

@@ -1,0 +1,140 @@
+# carbonmine Discord bot
+
+The community bot for the carbonmine Discord server. It runs entirely on Cloudflare Workers:
+
+- slash commands and `/ask`
+- replies to `@Carbon` mentions and to replies on bot messages
+- channel-scoped conversation memory
+- docs-grounded answers from the carbonpanel documentation
+- release, roadmap and status commands
+- Jira-backed status context, without naming the tracker or exposing issue keys in responses
+
+## Architecture
+
+```text
+Discord
+  ├─ interactions (slash commands) ── HTTPS ──> Worker (discord.carbonpanel.dev)
+  └─ gateway (messages) ── WebSocket ──> DiscordGatewayDO
+                                            │
+                                            └─ POST /webhook ──> Worker
+                                                                  ├─ Jira (status context)
+                                                                  ├─ docs knowledge (KV-free, bundled)
+                                                                  ├─ OpenRouter / Pollinations
+                                                                  └─ KV HISTORY (channel memory)
+```
+
+- **Worker** `carbonmine-discord`: interaction endpoint, webhook receiver and AI backend.
+- **Durable Object** `DiscordGatewayDO`: keeps the Discord Gateway WebSocket open and forwards
+  `MESSAGE_CREATE` events. Survives Worker deployments and DO evictions.
+- **KV namespace** `HISTORY`: last 20 messages per channel, 7-day TTL.
+- **Cron** `*/10 * * * *`: restores the Discord interactions endpoint if it is ever cleared.
+- **Custom domain** `discord.carbonpanel.dev`: normal browser GETs redirect to the Discord invite.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `/carbonmine` | Overview of carbonmine and its subprojects |
+| `/panel` | Carbon Panel |
+| `/desktop` | Carbon Desktop |
+| `/registry` | Carbon Mod Registry |
+| `/docs` | Documentation, website, GitHub and support links |
+| `/links` | Alias for `/docs` |
+| `/releases` | Latest GitHub releases |
+| `/roadmap` | Current direction |
+| `/status` | Current focus and known work |
+| `/ask question` | Docs-grounded AI answer |
+
+Mention `@Carbon` with a question, or reply to a bot message. A mention with no text uses the
+previous message from the same author, then the most recent non-bot message.
+
+## Local setup
+
+```bash
+npm ci
+npm run build:knowledge
+npm run dev
+```
+
+`build:knowledge` reads the carbonpanel docs. By default it looks for a sibling checkout at
+`../carbonpanel`; set `CARBONPANEL_ROOT` to another path. The optional desktop README is read from
+`../carbon-desktop-public/README.md` or `CARBON_DESKTOP_README`.
+
+## Deploy
+
+```bash
+npm run build:knowledge
+npx wrangler deploy
+```
+
+Then connect the gateway once:
+
+```bash
+curl -X POST https://discord.carbonpanel.dev/connect \
+  -H "Authorization: Bearer $INTERNAL_TOKEN"
+```
+
+Check it:
+
+```bash
+curl -X POST https://discord.carbonpanel.dev/gateway/status \
+  -H "Authorization: Bearer $INTERNAL_TOKEN"
+```
+
+## Worker secrets
+
+Set these with `npx wrangler secret put <name>`; never commit them:
+
+| Secret | Purpose |
+| --- | --- |
+| `DISCORD_BOT_TOKEN` | Bot token for gateway connect and mention replies |
+| `GATEWAY_SECRET` | Shared secret for gateway webhook forwarding |
+| `INTERNAL_TOKEN` | Protects `/connect`, `/gateway/status`, `/internal/ask` |
+| `OPENROUTER_API_KEY` | Free-model router; falls back to Pollinations |
+| `JIRA_USERNAME` | Atlassian account email |
+| `JIRA_API_TOKEN` | Scoped Jira token |
+
+`wrangler.toml` contains only public values: application ID, public key, docs repo, Jira URL/cloud ID,
+project keys, guild ID, KV namespace ID and route.
+
+## CI/CD
+
+`.github/workflows/ci.yml` runs on every PR and push:
+
+- `npm ci`
+- checks out `athNdev/carbonpanel` and builds the knowledge module
+- runs `npx wrangler deploy --dry-run` to validate the bundle and config
+
+`.github/workflows/deploy.yml` deploys on `main` (or manual dispatch) with
+`cloudflare/wrangler-action`, then reconnects the gateway.
+
+GitHub secrets required for deploy:
+
+- `CLOUDFLARE_API_TOKEN` — scoped Workers Scripts/KV/Routes token
+- `CLOUDFLARE_ACCOUNT_ID`
+- `INTERNAL_TOKEN` — for the post-deploy `/connect`
+
+Worker secrets stay in Cloudflare; the deploy workflow does not write them.
+
+## Knowledge
+
+`knowledge.md` and `src/knowledge-text.js` are generated from the carbonpanel documentation and are
+committed for a self-contained deploy. Regenerate after meaningful docs changes:
+
+```bash
+npm run build:knowledge
+npx wrangler deploy
+```
+
+## Jira integration
+
+`/status` and status-aware `/ask` answers can query the internal tracker. The bot never names the
+tracker, never shows issue keys or item numbers, and never links to it. Answers are passed through a
+sanitizer before they reach Discord.
+
+The tracker URL, cloud ID and project keys are public configuration; the token is a Worker secret.
+
+## License
+
+MPL-2.0. The vendored Discord Gateway Durable Object is MIT; see
+`vendor/LICENSE.discord-gateway-cloudflare-do`.

@@ -1,0 +1,19 @@
+{
+  "name": "carbonmine-discord-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Serverless carbonmine Discord slash-command worker on Cloudflare Workers.",
+  "scripts": {
+    "build:knowledge": "node scripts/build-knowledge.mjs",
+    "register": "node scripts/register-commands.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,56 @@
+# Cloudflare resource: carbonmine-discord (Workers Free)
+# Account: AtharvN
+# URL: https://discord.carbonpanel.dev
+# Storage: none. The docs knowledge base is bundled into the Worker.
+# Observability is enabled below; use `npx wrangler tail` for live logs.
+
+name = "carbonmine-discord"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "discord.carbonpanel.dev", custom_domain = true }
+]
+
+[vars]
+DISCORD_APPLICATION_ID = "1577167024956899328"
+DISCORD_PUBLIC_KEY = "a3c8066ba7eb72cd7cdf2d43678143d7b1252209866bfb5efbc4dc08d3fdb062"
+# Primary: OpenRouter's free-model router. Set OPENROUTER_API_KEY as a Worker
+# secret with `npx wrangler secret put OPENROUTER_API_KEY`. Without it, /ask
+# falls back to the keyless Pollinations endpoint.
+LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
+LLM_MODEL = "nvidia/nemotron-3.5-lightning:free"
+CARBONPANEL_REPO = "athNdev/carbonpanel"
+
+# Internal status source. The bot never names it or exposes issue keys.
+# JIRA_USERNAME and JIRA_API_TOKEN are Worker secrets:
+#   npx wrangler secret put JIRA_USERNAME
+#   npx wrangler secret put JIRA_API_TOKEN
+JIRA_URL = "https://carbonpanel.atlassian.net"
+JIRA_CLOUD_ID = "eb9354ad-dcba-422d-8226-4d326e76a2f9"
+JIRA_PROJECTS = "OSS,CLOU,CDESK"
+GUILD_ID = "1572633448185593876"
+
+# Runtime secrets:
+#   npx wrangler secret put DISCORD_BOT_TOKEN
+#   npx wrangler secret put GATEWAY_SECRET
+#   npx wrangler secret put INTERNAL_TOKEN
+
+[[durable_objects.bindings]]
+name = "DISCORD_GATEWAY"
+class_name = "DiscordGatewayDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DiscordGatewayDO"]
+
+[[kv_namespaces]]
+binding = "HISTORY"
+id = "15be7c6a4b6d49cca0fc36f772fca7b7"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[observability]
+enabled = true

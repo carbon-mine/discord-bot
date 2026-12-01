@@ -21,13 +21,15 @@ Discord
                                             └─ POST /webhook ──> Worker
                                                                   ├─ Jira (status context)
                                                                   ├─ docs knowledge (KV-free, bundled)
-                                                                  ├─ OpenRouter / Pollinations
+                                                                  ├─ Workers AI (daily neuron budget)
                                                                   └─ KV HISTORY (channel memory)
 ```
 
 - **Worker** `carbonmine-discord`: interaction endpoint, webhook receiver and AI backend.
 - **Durable Object** `DiscordGatewayDO`: keeps the Discord Gateway WebSocket open and forwards
   `MESSAGE_CREATE` events. Survives Worker deployments and DO evictions.
+- **Durable Object** `UsageDO`: single global counter for the daily Workers AI neuron budget.
+- **Binding** `AI`: Workers AI inference, charged against `UsageDO` before every call.
 - **KV namespace** `HISTORY`: last 20 messages per channel, 7-day TTL.
 - **Cron** `*/10 * * * *`: restores the Discord interactions endpoint if it is ever cleared.
 - **Custom domain** `discord.carbonpanel.dev`: normal browser GETs redirect to the Discord invite.
@@ -92,11 +94,13 @@ Set these with `npx wrangler secret put <name>`; never commit them:
 | --- | --- |
 | `DISCORD_BOT_TOKEN` | Bot token for gateway connect and mention replies |
 | `GATEWAY_SECRET` | Shared secret for gateway webhook forwarding |
-| `INTERNAL_TOKEN` | Protects `/connect`, `/gateway/status`, `/internal/ask` |
-| `OPENROUTER_API_KEY` | Free-model router; falls back to Pollinations |
-| `POLLINATIONS_TOKEN` | Optional; lifts the keyless per-IP daily limit on the last-resort provider |
+| `INTERNAL_TOKEN` | Protects `/connect`, `/gateway/status`, `/internal/ask`, `/internal/usage` |
 | `JIRA_USERNAME` | Atlassian account email |
 | `JIRA_API_TOKEN` | Scoped Jira token |
+
+Inference needs no secret: Workers AI is reached through the `AI` binding on the
+same account. The retired `OPENROUTER_API_KEY` and `POLLINATIONS_TOKEN` secrets can
+be deleted with `npx wrangler secret delete <name>`.
 
 `wrangler.toml` contains only public values: application ID, public key, docs repo, Jira URL/cloud ID,
 project keys, guild ID, KV namespace ID and route.
@@ -147,6 +151,31 @@ npm run deploy          # or let the push to main deploy
 
 The build is deterministic: unchanged docs produce byte-identical output, so the
 job commits nothing on a quiet day.
+
+## Inference budget
+
+Answers come from Workers AI through the `AI` binding (`AI_MODEL`). The free plan
+includes 10,000 neurons per day, so every question reserves its worst-case cost
+against `UsageDO` *before* the model is called:
+
+- input tokens are estimated pessimistically (characters ÷ `AI_CHARS_PER_TOKEN`, default 3)
+- output is capped at `AI_MAX_OUTPUT_TOKENS`, so the completion cannot exceed its reservation
+- `UsageDO` keeps one row per UTC day in SQLite, and the check plus the increment run
+  as synchronous statements, so concurrent questions cannot overspend
+- if the reservation would cross `AI_DAILY_NEURONS`, the call is skipped and the bot
+  answers with the cap notice instead of a model reply
+
+Inspect the counter:
+
+```bash
+curl -X POST https://discord.carbonpanel.dev/internal/usage \
+  -H "Authorization: Bearer $INTERNAL_TOKEN"
+# {"ok":true,"model":"@cf/...","day":"2026-12-01","used":29,"cap":10000,"remaining":9971}
+```
+
+At the default model a typical answer costs about 30 neurons, so the daily
+allowance is roughly 300 answers. When a reply does report the cap, it is not an
+error: the budget is spent and the counter resets at 00:00 UTC.
 
 ## Jira integration
 

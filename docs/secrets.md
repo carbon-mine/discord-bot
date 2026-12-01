@@ -9,10 +9,13 @@ No secret is committed to this repository. `wrangler.toml` contains public value
 | `DISCORD_BOT_TOKEN` | Bot token for gateway connect and replies | `npx wrangler secret put DISCORD_BOT_TOKEN` |
 | `GATEWAY_SECRET` | Gateway webhook authentication | `npx wrangler secret put GATEWAY_SECRET` |
 | `INTERNAL_TOKEN` | Protects internal routes | `npx wrangler secret put INTERNAL_TOKEN` |
-| `OPENROUTER_API_KEY` | Primary model provider | `npx wrangler secret put OPENROUTER_API_KEY` |
-| `POLLINATIONS_TOKEN` | Optional; lifts the keyless per-IP limit on the fallback provider | `npx wrangler secret put POLLINATIONS_TOKEN` |
 | `JIRA_USERNAME` | Atlassian account email | `npx wrangler secret put JIRA_USERNAME` |
 | `JIRA_API_TOKEN` | Scoped Jira token | `npx wrangler secret put JIRA_API_TOKEN` |
+
+Workers AI needs no secret: it is reached through the `AI` binding on the same
+account, and spending is capped by `UsageDO` against the 10,000 neuron daily
+allowance. The retired `OPENROUTER_API_KEY` and `POLLINATIONS_TOKEN` secrets are
+no longer read; delete them with `npx wrangler secret delete <name>`.
 
 ## GitHub Actions secrets
 
@@ -33,7 +36,7 @@ Do not use the interactive `wrangler login` OAuth token for CI.
 
 ## Rotation
 
-- Rotate bot/Jira/OpenRouter secrets in Cloudflare and redeploy if the code requires it.
+- Rotate bot/Jira secrets in Cloudflare and redeploy if the code requires it.
 - Rotate `GATEWAY_SECRET` and call `/connect`.
 - Rotate `INTERNAL_TOKEN` in Cloudflare and GitHub Actions together.
 - Revoke old tokens at the provider after the new values are live.

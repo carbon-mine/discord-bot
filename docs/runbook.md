@@ -73,26 +73,34 @@ If the refresh workflow cannot dispatch the deploy, verify it still declares
 `permissions: actions: write`; `GITHUB_TOKEN` pushes never trigger other
 workflows on their own.
 
-## Model provider failures
+## Inference budget and cap
 
-A mention reply of “I could not answer right now” means every provider in the
-chain failed. All providers are free tier, so the usual causes are:
-
-- The primary OpenRouter free model stalls under load. Each attempt is capped at
-  `LLM_TIMEOUT_MS` (10s) and the whole chain at `LLM_BUDGET_MS` (24s).
-- Keyless Pollinations returns `402 FREE_LIMIT` — 100 replies per day per IP,
-  resetting at 00:00 UTC. That IP is shared, so the limit is not per user.
-
-Inspect the real error:
+Answers run on Workers AI through the `AI` binding. The free plan allows 10,000
+neurons per day; the bot reserves a pessimistic upper bound for every question
+against `UsageDO` before calling the model, so it cannot run past the allocation.
 
 ```bash
-npx wrangler tail --format pretty
-# then trigger a question and watch for "OpenRouter <model> failed after ..."
+curl -X POST https://discord.carbonpanel.dev/internal/usage \
+  -H "Authorization: Bearer $INTERNAL_TOKEN"
+# {"ok":true,"model":"...","day":"2026-12-01","used":29,"cap":10000,"remaining":9971}
 ```
 
-Tuning lives in `wrangler.toml`: `LLM_MODEL`, `LLM_FALLBACK_MODELS`,
-`LLM_TIMEOUT_MS`, `LLM_BUDGET_MS`, `LLM_RESERVE_MS`. Setting the optional
-`POLLINATIONS_TOKEN` secret removes the per-IP limit on the last provider.
+When a reply says the allowance is used, that is the cap working, not an outage:
+
+- `used` has reached `AI_DAILY_NEURONS`; the next reservation would cross it, so
+  `DailyCapReached` stops the call before any tokens are spent.
+- The counter is one SQLite row per UTC day in the `UsageDO` Durable Object and
+  resets implicitly at 00:00 UTC — there is no cleanup job.
+- Nothing is queued or retried; `/ask` and mentions both return the cap notice
+  until the day rolls over.
+
+If the cap arrives far earlier than expected, check `used` against the answer
+count and re-derive the estimate: `AI_CHARS_PER_TOKEN` (lower = more pessimistic)
+and `AI_MAX_OUTPUT_TOKENS` are the two knobs, and the per-model rates live in
+`src/usage.js`.
+
+`AI_TIMEOUT_MS` (20s) bounds a single call. If inference fails or times out, the
+reservation is refunded and the reply quotes documentation excerpts instead.
 
 ## Secret rotation
 

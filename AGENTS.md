@@ -36,6 +36,10 @@ npx wrangler deploy --dry-run --outdir dist           # validates the bundle
 
 - Never commit secrets. Worker secrets live in Cloudflare, not `wrangler.toml`.
   `.dev.vars` and `.env` are ignored; keep them that way.
+- Inference is Workers AI (`AI` binding) and must stay inside the free 10,000
+  neurons/day. `UsageDO` reserves the estimated cost before every call; never add
+  a code path that calls `env.AI.run` without a reservation, and never raise
+  `AI_DAILY_NEURONS` above the plan's allocation.
 - `wrangler.toml` holds public values only: application ID, public key, docs repo,
   Jira URL/cloud ID, project keys, guild ID, KV namespace ID, route.
 - The bot must never name the issue tracker or expose issue keys to Discord;

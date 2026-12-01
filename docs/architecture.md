@@ -6,6 +6,8 @@
 | --- | --- |
 | Worker `carbonmine-discord` | Discord interactions, gateway webhook, AI backend, Jira status context |
 | Durable Object `DiscordGatewayDO` | Persistent Discord Gateway WebSocket; forwards `MESSAGE_CREATE` |
+| Durable Object `UsageDO` | Atomic daily Workers AI neuron counter; enforces the free-tier cap |
+| Binding `AI` | Workers AI inference for `/ask` and mentions |
 | KV `HISTORY` | Channel-scoped conversation history, 20 messages, 7-day TTL |
 | Cron `*/10 * * * *` | Re-sets the Discord interactions endpoint if it is cleared |
 | Custom domain `discord.carbonpanel.dev` | Interaction endpoint; browser GETs redirect to the invite |
@@ -32,12 +34,17 @@
 
 ### AI
 
-- Primary: OpenRouter free-model endpoint (`LLM_URL` / `LLM_MODEL`).
-- Fallback: Pollinations keyless endpoint.
-- Both calls have a 12-second timeout; the mention handler completes before the Worker
-  `waitUntil` deadline.
+- Workers AI through the `AI` binding, model `AI_MODEL` (default
+  `@cf/google/gemma-4-26b-a4b-it`).
 - The model receives the system prompt plus a system-supplied reference block, then the user message.
   The reference material is explicitly not attributed to the user.
+- Cost control: `estimateNeurons()` (chars ÷ 3, plus the `max_tokens` ceiling) produces an upper
+  bound, `UsageDO` reserves it atomically against a 10,000 neuron daily budget, and the reservation
+  is reconciled to the real token counts when the response reports them.
+- When the budget cannot cover a request, `DailyCapReached` short-circuits before inference and the
+  answer reports the cap and the 00:00 UTC reset instead of calling the model.
+- If inference fails for any other reason, the reply falls back to the matching documentation
+  excerpts rather than an apology.
 
 ## Knowledge
 

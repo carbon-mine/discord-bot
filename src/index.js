@@ -513,8 +513,33 @@ async function answerQuestion(env, question, history = []) {
       jira: false,
     };
   }
-  const answer = sanitizeLinks(sanitizeInternal(await askLLM(env, question, context, history)));
+
+  let answer;
+  try {
+    answer = sanitizeLinks(sanitizeInternal(await askLLM(env, question, context, history)));
+  } catch (error) {
+    console.error(`askLLM failed, falling back to docs excerpts: ${String(error)}`);
+    answer = docsFallbackAnswer(results);
+  }
   return { answer, sources: results.map((result) => result.source), jira: Boolean(jira) };
+}
+
+// Every model provider is free tier, so an outage should not turn into "I
+// cannot answer". Quote the best-matching documentation instead.
+function docsFallbackAnswer(results) {
+  const excerpts = results.slice(0, 2).map((result) => {
+    const body = result.snippet.trim();
+    const clipped = body.length > 600 ? `${body.slice(0, 600).trimEnd()}…` : body;
+    return `**${result.source}**\n${clipped}`;
+  });
+  if (!excerpts.length) {
+    return `I could not reach the answer model right now. The documentation is at ${LINKS.docs}`;
+  }
+  return [
+    'The answer model is busy right now, so here is the documentation that covers this:',
+    ...excerpts,
+    `More detail: ${LINKS.docs}`,
+  ].join('\n\n');
 }
 
 async function handleStatus(env, interaction) {

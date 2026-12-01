@@ -4,8 +4,17 @@ import { LINKS, PRODUCTS, RELEASE_REPOS, ROADMAP } from './data.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
+import {
+  DEFAULT_DAILY_NEURONS,
+  DEFAULT_MODEL,
+  MODEL_RATES,
+  estimateNeurons,
+  hoursUntilReset,
+  neuronsFromTokens,
+} from './usage.js';
+import { UsageDO } from './usage-do.js';
 
-export { DiscordGatewayDO };
+export { DiscordGatewayDO, UsageDO };
 
 const knowledge = parseKnowledge(knowledgeText);
 const search = createSearch(knowledge);
@@ -205,31 +214,6 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
   return output;
 }
 
-async function callLLM(url, model, headers, messages, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...headers },
-      body: JSON.stringify({ model, temperature: 0.2, messages }),
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(`LLM ${response.status}: ${detail.slice(0, 200)}`);
-    }
-    const data = await response.json();
-    const answer = data?.choices?.[0]?.message?.content;
-    if (!answer) throw new Error('LLM returned an empty answer');
-    return answer.trim();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function askLLM(env, question, context, history = []) {
   const historyMessages = history
     .slice(-10)
@@ -260,62 +244,86 @@ async function askLLM(env, question, context, history = []) {
     },
   ];
 
-  // Free models queue and occasionally stall, so try a short chain within a
-  // total budget instead of betting the answer on one provider call.
-  const budget = Number(env.LLM_BUDGET_MS) || 24000;
-  const attemptTimeout = Number(env.LLM_TIMEOUT_MS) || 10000;
-  const reserve = Number(env.LLM_RESERVE_MS) || 8000;
-  const deadline = Date.now() + budget;
-  const remaining = () => deadline - Date.now();
+  // Workers AI, charged against a daily neuron budget reserved before the call.
+  return runWorkersAI(env, messages);
+}
 
-  if (env.OPENROUTER_API_KEY) {
-    const url = env.LLM_URL || 'https://openrouter.ai/api/v1/chat/completions';
-    const models = [
-      env.LLM_MODEL || 'nvidia/nemotron-3.5-lightning:free',
-      ...(env.LLM_FALLBACK_MODELS || 'google/gemma-4-31b-it:free')
-        .split(',')
-        .map((model) => model.trim())
-        .filter(Boolean),
-    ].filter((model, index, list) => list.indexOf(model) === index);
+class DailyCapReached extends Error {
+  constructor(status) {
+    super('daily inference cap reached');
+    this.name = 'DailyCapReached';
+    this.status = status;
+  }
+}
 
-    for (const model of models) {
-      const timeout = Math.min(attemptTimeout, remaining() - reserve);
-      if (timeout < 2500) break;
-      try {
-        return await callLLM(
-          url,
-          model,
-          {
-            Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
-            'HTTP-Referer': 'https://discord.carbonpanel.dev',
-            'X-Title': 'carbonmine Discord',
-          },
-          messages,
-          timeout,
-        );
-      } catch (error) {
-        console.warn(`OpenRouter ${model} failed after ${timeout}ms: ${error.message}`);
-      }
-    }
+function aiModel(env) {
+  return env.AI_MODEL || DEFAULT_MODEL;
+}
+
+function aiRates(env) {
+  const rates = MODEL_RATES[aiModel(env)] ?? MODEL_RATES[DEFAULT_MODEL];
+  return {
+    inputPerMToken: Number(env.AI_INPUT_NEURONS_PER_MTOKEN) || rates.inputPerMToken,
+    outputPerMToken: Number(env.AI_OUTPUT_NEURONS_PER_MTOKEN) || rates.outputPerMToken,
+  };
+}
+
+function usageStub(env) {
+  return env.AI_USAGE.get(env.AI_USAGE.idFromName('global'));
+}
+
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Workers AI timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function runWorkersAI(env, messages) {
+  const model = aiModel(env);
+  const maxOutputTokens = Number(env.AI_MAX_OUTPUT_TOKENS) || 700;
+  const rates = aiRates(env);
+  const inputChars = messages.reduce((total, message) => total + message.content.length, 0);
+  const cost = estimateNeurons({
+    inputChars,
+    maxOutputTokens,
+    rates,
+    charsPerToken: Number(env.AI_CHARS_PER_TOKEN) || 3,
+  });
+
+  const usage = usageStub(env);
+  const reservation = await usage.reserve(cost);
+  if (!reservation.allowed) throw new DailyCapReached(reservation);
+
+  let result;
+  try {
+    result = await withTimeout(
+      env.AI.run(model, { messages, max_tokens: maxOutputTokens, temperature: 0.2 }),
+      Number(env.AI_TIMEOUT_MS) || 20000,
+    );
+  } catch (error) {
+    await usage.settle(reservation.day, reservation.reserved, 0).catch(() => {});
+    throw error;
   }
 
-  // Keyless Pollinations shares a per-IP daily budget; POLLINATIONS_TOKEN lifts it.
-  const pollinationsTimeout = Math.min(attemptTimeout, remaining());
-  if (pollinationsTimeout >= 2500) {
-    try {
-      return await callLLM(
-        'https://text.pollinations.ai/openai',
-        'openai',
-        env.POLLINATIONS_TOKEN ? { Authorization: `Bearer ${env.POLLINATIONS_TOKEN}` } : {},
-        messages,
-        pollinationsTimeout,
-      );
-    } catch (error) {
-      console.warn(`Pollinations failed after ${pollinationsTimeout}ms: ${error.message}`);
-    }
+  const answer = result?.response ?? result?.choices?.[0]?.message?.content;
+  if (!answer || !String(answer).trim()) {
+    await usage.settle(reservation.day, reservation.reserved, 0).catch(() => {});
+    throw new Error('Workers AI returned an empty answer');
   }
 
-  throw new Error('no model provider answered in time');
+  // Best effort: reconcile the pessimistic reservation with the real token counts.
+  if (result?.usage) {
+    const actual = neuronsFromTokens({
+      inputTokens: result.usage.prompt_tokens ?? 0,
+      outputTokens: result.usage.completion_tokens ?? 0,
+      rates,
+    });
+    await usage.settle(reservation.day, reservation.reserved, actual).catch(() => {});
+  }
+
+  return String(answer).trim();
 }
 
 async function editOriginal(interaction, payload) {
@@ -518,10 +526,25 @@ async function answerQuestion(env, question, history = []) {
   try {
     answer = sanitizeLinks(sanitizeInternal(await askLLM(env, question, context, history)));
   } catch (error) {
-    console.error(`askLLM failed, falling back to docs excerpts: ${String(error)}`);
-    answer = docsFallbackAnswer(results);
+    if (error instanceof DailyCapReached) {
+      answer = dailyCapAnswer(error.status);
+    } else {
+      console.error(`askLLM failed, falling back to docs excerpts: ${String(error)}`);
+      answer = docsFallbackAnswer(results);
+    }
   }
   return { answer, sources: results.map((result) => result.source), jira: Boolean(jira) };
+}
+
+function dailyCapAnswer(status) {
+  const used = Number(status?.used) || 0;
+  const cap = Number(status?.cap) || DEFAULT_DAILY_NEURONS;
+  const hours = hoursUntilReset();
+  return [
+    `I have used today's free Workers AI allowance (${used} of ${cap} neurons), so answers are paused.`,
+    `The cap resets at 00:00 UTC, in about ${hours} hour${hours === 1 ? '' : 's'}.`,
+    `Until then the documentation is at ${LINKS.docs}`,
+  ].join('\n\n');
 }
 
 // Every model provider is free tier, so an outage should not turn into "I
@@ -831,6 +854,14 @@ export default {
       }
       const gateway = getGatewayStub({ namespace: env.DISCORD_GATEWAY });
       return json(await gateway.status());
+    }
+
+    if (url.pathname === '/internal/usage') {
+      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      const status = await usageStub(env).status();
+      return json({ ok: true, model: aiModel(env), ...status });
     }
 
     if (url.pathname === '/internal/ask') {

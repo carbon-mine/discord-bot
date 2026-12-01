@@ -17,17 +17,16 @@ routes = [
 [vars]
 DISCORD_APPLICATION_ID = "1577167024956899328"
 DISCORD_PUBLIC_KEY = "a3c8066ba7eb72cd7cdf2d43678143d7b1252209866bfb5efbc4dc08d3fdb062"
-# Primary: OpenRouter's free-model router. Set OPENROUTER_API_KEY as a Worker
-# secret with `npx wrangler secret put OPENROUTER_API_KEY`. Without it, /ask
-# falls back to the keyless Pollinations endpoint.
-LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
-LLM_MODEL = "nvidia/nemotron-3.5-lightning:free"
-# Tried in order when the primary free model stalls or is rate limited.
-LLM_FALLBACK_MODELS = "google/gemma-4-31b-it:free"
-# Per-attempt and total budgets in ms; leaves room for the last-resort provider.
-LLM_TIMEOUT_MS = 10000
-LLM_BUDGET_MS = 24000
-LLM_RESERVE_MS = 8000
+# Workers AI. Billing is in neurons and the free plan includes 10,000 per day;
+# the bot reserves each answer against AI_DAILY_NEURONS and stops itself when
+# the budget is gone. Model rates are public values, see the pricing page link
+# in src/usage.js.
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+AI_MAX_OUTPUT_TOKENS = 700
+AI_DAILY_NEURONS = 10000
+AI_TIMEOUT_MS = 20000
+# Characters per token used when reserving budget. Lower is more pessimistic.
+AI_CHARS_PER_TOKEN = 3
 CARBONPANEL_REPO = "athNdev/carbonpanel"
 
 # Internal status source. The bot never names it or exposes issue keys.
@@ -44,13 +43,24 @@ GUILD_ID = "1572633448185593876"
 #   npx wrangler secret put GATEWAY_SECRET
 #   npx wrangler secret put INTERNAL_TOKEN
 
+[ai]
+binding = "AI"
+
 [[durable_objects.bindings]]
 name = "DISCORD_GATEWAY"
 class_name = "DiscordGatewayDO"
 
+[[durable_objects.bindings]]
+name = "AI_USAGE"
+class_name = "UsageDO"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["DiscordGatewayDO"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["UsageDO"]
 
 [[kv_namespaces]]
 binding = "HISTORY"

@@ -114,6 +114,12 @@ project keys, guild ID, KV namespace ID and route.
 `cloudflare/wrangler-action`, then reconnects the gateway. It skips the deploy
 instead of failing when the Cloudflare secrets are not configured.
 
+`.github/workflows/knowledge-refresh.yml` runs daily at 04:23 UTC (or on demand).
+It rebuilds the knowledge artifact from the latest `athNdev/carbonpanel` docs,
+runs the tests, and commits the result only when the content actually changed.
+Because pushes made with `GITHUB_TOKEN` do not start other workflows, it then
+dispatches `deploy.yml` so the refreshed docs reach production.
+
 GitHub secrets required for deploy:
 
 - `CLOUDFLARE_API_TOKEN` — scoped Workers Scripts/KV/Routes token
@@ -124,13 +130,22 @@ Worker secrets stay in Cloudflare; the deploy workflow does not write them.
 
 ## Knowledge
 
-`knowledge.md` and `src/knowledge-text.js` are generated from the carbonpanel documentation and are
-committed for a self-contained deploy. Regenerate after meaningful docs changes:
+`knowledge.md` and `src/knowledge-text.js` are generated from the carbonpanel
+documentation. `knowledge.md` is the canonical context artifact: it is the
+material the bot answers from and the fastest way for a person or agent to see
+exactly what the bot knows.
+
+Both files are committed so the Worker deploy is self-contained. The daily
+`knowledge-refresh` job keeps them current; to do it by hand:
 
 ```bash
-npm run build:knowledge
-npx wrangler deploy
+CARBONPANEL_ROOT=/path/to/carbonpanel npm run build:knowledge
+npm test
+npm run deploy          # or let the push to main deploy
 ```
+
+The build is deterministic: unchanged docs produce byte-identical output, so the
+job commits nothing on a quiet day.
 
 ## Jira integration
 

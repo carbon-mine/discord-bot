@@ -43,6 +43,36 @@ interactions_endpoint_url = https://discord.carbonpanel.dev
 
 If slash commands return “The application did not respond”, check this first.
 
+## Knowledge refresh
+
+The bot's context comes from `knowledge.md` and `src/knowledge-text.js`, generated
+from the `athNdev/carbonpanel` docs. `.github/workflows/knowledge-refresh.yml`
+rebuilds them daily at 04:23 UTC and commits the result only when it changed, then
+dispatches the deploy so production picks it up.
+
+Run it on demand:
+
+```bash
+gh workflow run knowledge-refresh.yml --repo carbon-mine/discord-bot
+gh run list --repo carbon-mine/discord-bot --workflow knowledge-refresh.yml
+```
+
+Locally:
+
+```bash
+CARBONPANEL_ROOT=/path/to/carbonpanel npm run build:knowledge
+npm test
+```
+
+A run that logs `Knowledge artifact is already current.` is the healthy steady
+state, not a failure. If the job keeps committing every day, the build has stopped
+being deterministic — check ordering in `scripts/build-knowledge.mjs` before
+letting it churn the history.
+
+If the refresh workflow cannot dispatch the deploy, verify it still declares
+`permissions: actions: write`; `GITHUB_TOKEN` pushes never trigger other
+workflows on their own.
+
 ## Secret rotation
 
 Worker secrets live in Cloudflare:

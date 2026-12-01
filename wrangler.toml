@@ -22,6 +22,12 @@ DISCORD_PUBLIC_KEY = "a3c8066ba7eb72cd7cdf2d43678143d7b1252209866bfb5efbc4dc08d3
 # falls back to the keyless Pollinations endpoint.
 LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
 LLM_MODEL = "nvidia/nemotron-3.5-lightning:free"
+# Tried in order when the primary free model stalls or is rate limited.
+LLM_FALLBACK_MODELS = "google/gemma-4-31b-it:free"
+# Per-attempt and total budgets in ms; leaves room for the last-resort provider.
+LLM_TIMEOUT_MS = 10000
+LLM_BUDGET_MS = 24000
+LLM_RESERVE_MS = 8000
 CARBONPANEL_REPO = "athNdev/carbonpanel"
 
 # Internal status source. The bot never names it or exposes issue keys.

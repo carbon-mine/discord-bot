@@ -260,25 +260,62 @@ async function askLLM(env, question, context, history = []) {
     },
   ];
 
+  // Free models queue and occasionally stall, so try a short chain within a
+  // total budget instead of betting the answer on one provider call.
+  const budget = Number(env.LLM_BUDGET_MS) || 24000;
+  const attemptTimeout = Number(env.LLM_TIMEOUT_MS) || 10000;
+  const reserve = Number(env.LLM_RESERVE_MS) || 8000;
+  const deadline = Date.now() + budget;
+  const remaining = () => deadline - Date.now();
+
   if (env.OPENROUTER_API_KEY) {
-    try {
-      return await callLLM(
-        env.LLM_URL || 'https://openrouter.ai/api/v1/chat/completions',
-        env.LLM_MODEL || 'openrouter/free',
-        {
-          Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
-          'HTTP-Referer': 'https://discord.carbonpanel.dev',
-          'X-Title': 'carbonmine Discord',
-        },
-        messages,
-        12000,
-      );
-    } catch (error) {
-      console.warn(`OpenRouter failed, falling back to Pollinations: ${error.message}`);
+    const url = env.LLM_URL || 'https://openrouter.ai/api/v1/chat/completions';
+    const models = [
+      env.LLM_MODEL || 'nvidia/nemotron-3.5-lightning:free',
+      ...(env.LLM_FALLBACK_MODELS || 'google/gemma-4-31b-it:free')
+        .split(',')
+        .map((model) => model.trim())
+        .filter(Boolean),
+    ].filter((model, index, list) => list.indexOf(model) === index);
+
+    for (const model of models) {
+      const timeout = Math.min(attemptTimeout, remaining() - reserve);
+      if (timeout < 2500) break;
+      try {
+        return await callLLM(
+          url,
+          model,
+          {
+            Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
+            'HTTP-Referer': 'https://discord.carbonpanel.dev',
+            'X-Title': 'carbonmine Discord',
+          },
+          messages,
+          timeout,
+        );
+      } catch (error) {
+        console.warn(`OpenRouter ${model} failed after ${timeout}ms: ${error.message}`);
+      }
     }
   }
 
-  return callLLM('https://text.pollinations.ai/openai', 'openai', {}, messages, 12000);
+  // Keyless Pollinations shares a per-IP daily budget; POLLINATIONS_TOKEN lifts it.
+  const pollinationsTimeout = Math.min(attemptTimeout, remaining());
+  if (pollinationsTimeout >= 2500) {
+    try {
+      return await callLLM(
+        'https://text.pollinations.ai/openai',
+        'openai',
+        env.POLLINATIONS_TOKEN ? { Authorization: `Bearer ${env.POLLINATIONS_TOKEN}` } : {},
+        messages,
+        pollinationsTimeout,
+      );
+    } catch (error) {
+      console.warn(`Pollinations failed after ${pollinationsTimeout}ms: ${error.message}`);
+    }
+  }
+
+  throw new Error('no model provider answered in time');
 }
 
 async function editOriginal(interaction, payload) {

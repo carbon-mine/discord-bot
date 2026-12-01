@@ -10,6 +10,7 @@ No secret is committed to this repository. `wrangler.toml` contains public value
 | `GATEWAY_SECRET` | Gateway webhook authentication | `npx wrangler secret put GATEWAY_SECRET` |
 | `INTERNAL_TOKEN` | Protects internal routes | `npx wrangler secret put INTERNAL_TOKEN` |
 | `OPENROUTER_API_KEY` | Primary model provider | `npx wrangler secret put OPENROUTER_API_KEY` |
+| `POLLINATIONS_TOKEN` | Optional; lifts the keyless per-IP limit on the fallback provider | `npx wrangler secret put POLLINATIONS_TOKEN` |
 | `JIRA_USERNAME` | Atlassian account email | `npx wrangler secret put JIRA_USERNAME` |
 | `JIRA_API_TOKEN` | Scoped Jira token | `npx wrangler secret put JIRA_API_TOKEN` |
 

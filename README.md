@@ -94,6 +94,7 @@ Set these with `npx wrangler secret put <name>`; never commit them:
 | `GATEWAY_SECRET` | Shared secret for gateway webhook forwarding |
 | `INTERNAL_TOKEN` | Protects `/connect`, `/gateway/status`, `/internal/ask` |
 | `OPENROUTER_API_KEY` | Free-model router; falls back to Pollinations |
+| `POLLINATIONS_TOKEN` | Optional; lifts the keyless per-IP daily limit on the last-resort provider |
 | `JIRA_USERNAME` | Atlassian account email |
 | `JIRA_API_TOKEN` | Scoped Jira token |
 

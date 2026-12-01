@@ -1,5 +1,7 @@
 # carbonmine Discord bot
 
+[![CI](https://github.com/carbon-mine/discord-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/carbon-mine/discord-bot/actions/workflows/ci.yml)
+
 The community bot for the carbonmine Discord server. It runs entirely on Cloudflare Workers:
 
 - slash commands and `/ask`

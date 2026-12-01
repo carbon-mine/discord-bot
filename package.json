@@ -7,7 +7,7 @@
   "scripts": {
     "build:knowledge": "node scripts/build-knowledge.mjs",
     "register": "node scripts/register-commands.mjs",
-    "test": "node --test test/",
+    "test": "node --test",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },

@@ -33,6 +33,9 @@ jobs:
           CARBONPANEL_ROOT: ${{ github.workspace }}/carbonpanel
         run: npm run build:knowledge
 
+      - name: Test
+        run: npm test
+
       - name: Syntax check
         run: |
           node --check src/index.js

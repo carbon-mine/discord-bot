@@ -13,7 +13,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - id: check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping deploy: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not configured."
+          fi
+
   deploy:
+    needs: preflight
+    if: needs.preflight.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment: production
 
@@ -38,6 +57,9 @@ jobs:
           CARBONPANEL_ROOT: ${{ github.workspace }}/carbonpanel
         run: npm run build:knowledge
 
+      - name: Test
+        run: npm test
+
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@v3
         with:
@@ -49,6 +71,10 @@ jobs:
         env:
           INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
         run: |
+          if [ -z "$INTERNAL_TOKEN" ]; then
+            echo "INTERNAL_TOKEN is not configured; skipping gateway reconnect."
+            exit 0
+          fi
           curl -fsS -X POST https://discord.carbonpanel.dev/connect \
             -H "Authorization: Bearer $INTERNAL_TOKEN"
 
@@ -56,5 +82,9 @@ jobs:
         env:
           INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
         run: |
+          if [ -z "$INTERNAL_TOKEN" ]; then
+            echo "INTERNAL_TOKEN is not configured; skipping smoke test."
+            exit 0
+          fi
           curl -fsS -X POST https://discord.carbonpanel.dev/gateway/status \
             -H "Authorization: Bearer $INTERNAL_TOKEN"

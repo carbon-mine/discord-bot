@@ -53,6 +53,7 @@ previous message from the same author, then the most recent non-bot message.
 ```bash
 npm ci
 npm run build:knowledge
+npm test
 npm run dev
 ```
 
@@ -103,10 +104,13 @@ project keys, guild ID, KV namespace ID and route.
 
 - `npm ci`
 - checks out `athNdev/carbonpanel` and builds the knowledge module
-- runs `npx wrangler deploy --dry-run` to validate the bundle and config
+- `npm test` (`node --test`)
+- syntax checks
+- `npx wrangler deploy --dry-run` to validate the bundle and config
 
 `.github/workflows/deploy.yml` deploys on `main` (or manual dispatch) with
-`cloudflare/wrangler-action`, then reconnects the gateway.
+`cloudflare/wrangler-action`, then reconnects the gateway. It skips the deploy
+instead of failing when the Cloudflare secrets are not configured.
 
 GitHub secrets required for deploy:
 

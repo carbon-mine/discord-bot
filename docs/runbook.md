@@ -100,7 +100,9 @@ and `AI_MAX_OUTPUT_TOKENS` are the two knobs, and the per-model rates live in
 `src/usage.js`.
 
 `AI_TIMEOUT_MS` (20s) bounds a single call. If inference fails or times out, the
-reservation is refunded and the reply quotes documentation excerpts instead.
+reply quotes documentation excerpts instead, and the reservation stays counted: a
+failed call may still have consumed compute, and over-counting is the only safe
+direction for a hard cap.
 
 ## Secret rotation
 

@@ -43,8 +43,8 @@ export class UsageDO extends DurableObject {
     return { ...decision, day, reserved: amount };
   }
 
-  // Correct a reservation once the real token counts are known, or refund it
-  // when the call failed before producing an answer.
+  // Correct a reservation down once the real token counts are known. Callers
+  // never settle upward: over-counting keeps the free-tier cap honest.
   async settle(day, reserved, actual) {
     const delta = Math.ceil(Number(actual) || 0) - Math.ceil(Number(reserved) || 0);
     if (delta !== 0) {

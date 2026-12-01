@@ -303,13 +303,13 @@ async function runWorkersAI(env, messages) {
       Number(env.AI_TIMEOUT_MS) || 20000,
     );
   } catch (error) {
-    await usage.settle(reservation.day, reservation.reserved, 0).catch(() => {});
+    // Keep the reservation. A failed call may still have consumed compute, and
+    // over-counting is the only safe direction for a hard free-tier cap.
     throw error;
   }
 
   const answer = result?.response ?? result?.choices?.[0]?.message?.content;
   if (!answer || !String(answer).trim()) {
-    await usage.settle(reservation.day, reservation.reserved, 0).catch(() => {});
     throw new Error('Workers AI returned an empty answer');
   }
 

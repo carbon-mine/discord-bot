@@ -47,3 +47,16 @@ export function cleanMention(content, botId) {
     .trim()
     .slice(0, 2000);
 }
+
+// Slash-command invocations only show "user used /ask" to the channel, so the
+// reply carries the question to keep it visible and quotable in history.
+export function askLine(user, question) {
+  const name = String(user ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+  const text = String(question ?? '').trim().slice(0, 1500);
+  if (!text) return '';
+  const prefix = name ? `**${name} asked:**` : '**Asked:**';
+  return `${prefix} ${text}`;
+}

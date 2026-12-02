@@ -49,6 +49,10 @@ Discord
 | `/status` | Current focus and known work |
 | `/ask question` | Docs-grounded AI answer |
 
+A slash-command invocation only shows "user used /ask" to the channel, so `/ask`
+posts the question back above its answer. The question therefore stays in the
+channel history, readable and quotable like any other message.
+
 Mention `@Carbon` with a question, or reply to a bot message. A mention with no text uses the
 previous message from the same author, then the most recent non-bot message.
 

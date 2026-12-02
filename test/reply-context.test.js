@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { cleanMention, replyChain } from '../src/reply-context.js';
+import { askLine, cleanMention, replyChain } from '../src/reply-context.js';
 
 const BOT_ID = '900';
 const CHANNEL = '30';
@@ -19,6 +19,29 @@ test('cleanMention removes the bot mention and trims', () => {
 
 test('cleanMention leaves other mentions alone', () => {
   assert.equal(cleanMention('<@901> hello', BOT_ID), '<@901> hello');
+});
+
+test('askLine keeps the question and the asker in the reply', () => {
+  assert.equal(
+    askLine('athNdev', 'how do I install on proxmox'),
+    '**athNdev asked:** how do I install on proxmox',
+  );
+});
+
+test('askLine falls back when the asker is unknown', () => {
+  assert.equal(askLine('', 'what is carbon panel'), '**Asked:** what is carbon panel');
+  assert.equal(askLine(undefined, 'what is carbon panel'), '**Asked:** what is carbon panel');
+});
+
+test('askLine is empty without a question', () => {
+  assert.equal(askLine('athNdev', ''), '');
+  assert.equal(askLine('athNdev', '   '), '');
+});
+
+test('askLine collapses whitespace in names and caps the question', () => {
+  assert.equal(askLine('  a\n b  ', 'q'), '**a b asked:** q');
+  const long = 'x'.repeat(2000);
+  assert.ok(askLine('n', long).length <= '**n asked:** '.length + 1500);
 });
 
 test('replyChain follows references through the provided fetch', async () => {

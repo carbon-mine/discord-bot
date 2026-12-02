@@ -4,6 +4,7 @@ import { LINKS, PRODUCTS, RELEASE_REPOS, ROADMAP } from './data.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
+import { askLine } from './reply-context.js';
 import {
   DEFAULT_DAILY_NEURONS,
   DEFAULT_MODEL,
@@ -360,6 +361,8 @@ async function handleAsk(env, interaction) {
   }
 
   const userId = interaction.member?.user?.id ?? interaction.user?.id;
+  const user = interaction.member?.user ?? interaction.user ?? {};
+  const asker = user.global_name || user.username || '';
   if (userId) {
     const cooldownKey = `cooldown:${userId}`;
     const last = Number(await env.HISTORY.get(cooldownKey));
@@ -381,6 +384,8 @@ async function handleAsk(env, interaction) {
     }
     fields.push({ name: 'Docs', value: `${LINKS.website} · ${LINKS.docs}`, inline: false });
     await editOriginal(interaction, {
+      content: askLine(asker, question),
+      allowed_mentions: { parse: [] },
       embeds: [
         {
           title: 'carbonmine AI',
@@ -393,7 +398,8 @@ async function handleAsk(env, interaction) {
     });
   } catch (error) {
     await editOriginal(interaction, {
-      content: `The AI could not answer right now (${error.message}). Try again later or use the docs: ${LINKS.docs}`,
+      content: `${askLine(asker, question)}\n\nCould not answer right now (${error.message}). Try again later or use the docs: ${LINKS.docs}`,
+      allowed_mentions: { parse: [] },
     });
   }
 }

@@ -156,6 +156,7 @@ test('Wordle handles HTTP and JSON failures truthfully without project sources',
     const result = await wordleAnswer({ now: NOW, fetchImpl: async () => response });
     assert.equal(result.available, false);
     assert.deepEqual(result.sources, []);
+    assert.ok(result.diagnostic);
     assert.match(result.answer, /couldn't verify/);
     assert.doesNotMatch(result.answer, /staged-update|project docs/i);
   }

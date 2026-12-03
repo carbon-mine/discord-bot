@@ -958,7 +958,12 @@ export default {
           answer: result.answer,
           sources: result.sources,
           ...(result.kind === 'wordle'
-            ? { puzzleDate: result.puzzleDate, available: result.available, source: result.source }
+            ? {
+                puzzleDate: result.puzzleDate,
+                available: result.available,
+                source: result.source,
+                ...(result.diagnostic ? { diagnostic: result.diagnostic } : {}),
+              }
             : {}),
         });
       } catch (error) {

@@ -174,7 +174,7 @@ export async function wordleAnswer({ now = new Date(), fetchImpl = fetch, timeou
       puzzleDate: puzzle.date,
       available: true,
     };
-  } catch {
+  } catch (error) {
     return {
       kind: 'wordle',
       answer: [
@@ -186,6 +186,7 @@ export async function wordleAnswer({ now = new Date(), fetchImpl = fetch, timeou
       source: WORDLE_SOURCE,
       puzzleDate: date,
       available: false,
+      diagnostic: (error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown Wordle lookup error').slice(0, 200),
     };
   }
 }

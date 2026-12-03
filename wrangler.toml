@@ -27,8 +27,6 @@ AI_DAILY_NEURONS = 10000
 AI_TIMEOUT_MS = 20000
 # Characters per token used when reserving budget. Lower is more pessimistic.
 AI_CHARS_PER_TOKEN = 3
-CARBONPANEL_REPO = "athNdev/carbonpanel"
-CARBON_DESKTOP_REPO = "carbon-mine/carbon-desktop"
 
 # Public release announcement channels (per project).
 CARBON_PANEL_RELEASE_CHANNEL_ID = "1572635262260084857"

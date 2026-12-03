@@ -70,7 +70,6 @@ export const ROADMAP = {
 };
 
 export const RELEASE_REPOS = [
-  { name: 'Carbon Panel', repo: 'athNdev/carbonpanel', env: 'CARBONPANEL_REPO', channelEnv: 'CARBON_PANEL_RELEASE_CHANNEL_ID' },
-  { name: 'Carbon Desktop', repo: '', env: 'CARBON_DESKTOP_REPO', channelEnv: 'CARBON_DESKTOP_RELEASE_CHANNEL_ID' },
-  { name: 'Carbon Mod Registry', repo: '', env: 'CARBON_MOD_REGISTRY_REPO', channelEnv: 'CARBON_MOD_REGISTRY_RELEASE_CHANNEL_ID' },
+  { name: 'Carbon Panel', repo: 'athNdev/carbonpanel', channelEnv: 'CARBON_PANEL_RELEASE_CHANNEL_ID' },
+  { name: 'Carbon Desktop', repo: 'carbon-mine/carbon-desktop', channelEnv: 'CARBON_DESKTOP_RELEASE_CHANNEL_ID' },
 ];

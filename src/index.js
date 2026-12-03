@@ -1,6 +1,7 @@
 import nacl from 'tweetnacl';
 import { DiscordGatewayDO, getGatewayStub } from './discord-gateway-do.js';
 import { LINKS, PRODUCTS, RELEASE_REPOS, ROADMAP } from './data.js';
+import { pollReleaseUpdates, releaseAnnouncementStatus, configuredReleaseRepos, sanitizeReleaseText, safeHttpUrl } from './releases.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
@@ -16,6 +17,7 @@ import {
 import { UsageDO } from './usage-do.js';
 
 export { DiscordGatewayDO, UsageDO };
+export { pollReleaseUpdates, releaseAnnouncementStatus } from './releases.js';
 
 const knowledge = parseKnowledge(knowledgeText);
 const search = createSearch(knowledge);
@@ -94,21 +96,26 @@ function roadmapEmbed() {
   };
 }
 
+const SAFE_REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
 async function latestRelease(env, repo) {
+  if (!SAFE_REPO.test(repo)) throw new Error(`Invalid repository: ${repo}`);
   const cached = releaseCache.get(repo);
   if (cached && Date.now() - cached.at < 5 * 60_000) return cached.release;
 
+  // Unauthenticated public request only: private repositories return 404 and no
+  // private metadata is exposed through this command.
   const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`, {
     headers: {
       Accept: 'application/vnd.github+json',
       'User-Agent': 'carbonmine-discord-worker',
-      ...(env.GITHUB_TOKEN ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
     },
   });
 
   if (!response.ok) throw new Error(`GitHub ${response.status} for ${repo}`);
   const releases = await response.json();
-  const release = releases[0] ?? null;
+  const release = Array.isArray(releases) && releases.length ? releases[0] : null;
+  if (release?.draft) return null;
   releaseCache.set(repo, { at: Date.now(), release });
   return release;
 }
@@ -123,9 +130,9 @@ async function releasesEmbed(env) {
   };
 
   let found = false;
-  for (const project of RELEASE_REPOS) {
-    const repo = env[project.env] || project.repo;
-    if (!repo) continue;
+  const projects = configuredReleaseRepos(env);
+  for (const project of projects) {
+    const repo = project.repo;
     try {
       const release = await latestRelease(env, repo);
       found = true;
@@ -136,14 +143,16 @@ async function releasesEmbed(env) {
       const published = release.published_at
         ? `<t:${Math.floor(new Date(release.published_at).getTime() / 1000)}:R>`
         : 'unknown date';
-      const summary = release.body ? release.body.slice(0, 500) : 'No release notes.';
+      const summary = release.body ? sanitizeReleaseText(release.body).slice(0, 500) : 'No release notes.';
+      const url = safeHttpUrl(release.html_url);
+      const link = url ? `[View release](${url})` : 'View release';
       embed.fields.push({
-        name: `${project.name} — ${release.tag_name}`,
-        value: `${release.name ? `**${release.name}**\n` : ''}${summary}\n[View release](${release.html_url}) · ${published}`,
+        name: `${project.name} — ${release.tag_name}`.slice(0, 256),
+        value: `${release.name ? `**${sanitizeReleaseText(release.name)}**\n` : ''}${summary}\n${link} · ${published}`,
         inline: false,
       });
     } catch (error) {
-      embed.fields.push({ name: project.name, value: `Could not load releases: ${error.message}`, inline: false });
+      embed.fields.push({ name: project.name, value: `Could not load releases: ${sanitizeReleaseText(error.message)}`, inline: false });
     }
   }
 
@@ -808,6 +817,15 @@ export default {
     } catch (error) {
       console.error('interactions endpoint monitor failed:', String(error));
     }
+
+    try {
+      ctx.waitUntil(
+        pollReleaseUpdates({ env, fetchImpl: fetch })
+          .catch((error) => console.error('release update poll failed:', String(error))),
+      );
+    } catch (error) {
+      console.error('release update scheduling failed:', String(error));
+    }
   },
 
   async fetch(request, env, ctx) {
@@ -889,6 +907,18 @@ export default {
       try {
         const result = await answerQuestion(env, question, history);
         return json({ ok: true, answer: result.answer, sources: result.sources });
+      } catch (error) {
+        return json({ ok: false, error: String(error) }, 500);
+      }
+    }
+
+    if (url.pathname === '/internal/releases/status') {
+      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      try {
+        const result = await releaseAnnouncementStatus(env);
+        return json({ ok: true, ...result });
       } catch (error) {
         return json({ ok: false, error: String(error) }, 500);
       }

@@ -2,6 +2,7 @@ import nacl from 'tweetnacl';
 import { DiscordGatewayDO, getGatewayStub } from './discord-gateway-do.js';
 import { ReleaseAnnouncementsDO } from './release-announcements-do.js';
 import { LINKS, PRODUCTS, ROADMAP } from './data.js';
+import { configuredReleaseRepos, fetchPublishedReleases, safeGithubReleaseUrl } from './releases.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
@@ -15,26 +16,17 @@ import {
   neuronsFromTokens,
 } from './usage.js';
 import { UsageDO } from './usage-do.js';
-import { pollReleaseUpdates, releaseAnnouncementStatus, configuredReleaseRepos, sanitizeReleaseText, safeHttpUrl } from './releases.js';
 
 export { DiscordGatewayDO, UsageDO, ReleaseAnnouncementsDO };
-export { pollReleaseUpdates, releaseAnnouncementStatus } from './releases.js';
 
 const knowledge = parseKnowledge(knowledgeText);
 const search = createSearch(knowledge);
 const releaseCache = new Map();
-let releasePollInFlight = null;
 
-function releaseAnnouncementsStorage(env) {
-  const stub = env.RELEASE_ANNOUNCEMENTS.get(env.RELEASE_ANNOUNCEMENTS.idFromName('global'));
-  return {
-    async get(key) {
-      return stub.get(key);
-    },
-    async put(key, value) {
-      return stub.put(key, value);
-    },
-  };
+function releaseAnnouncementsStub(env) {
+  const namespace = env.RELEASE_ANNOUNCEMENTS;
+  if (!namespace) throw new Error('RELEASE_ANNOUNCEMENTS binding is not configured');
+  return namespace.get(namespace.idFromName('global'));
 }
 
 function json(data, status = 200) {
@@ -110,25 +102,13 @@ function roadmapEmbed() {
   };
 }
 
-const SAFE_REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-
-async function latestRelease(env, repo) {
-  if (!SAFE_REPO.test(repo)) throw new Error(`Invalid repository: ${repo}`);
-  const cached = releaseCache.get(repo);
+async function latestRelease(project) {
+  const cached = releaseCache.get(project.repo);
   if (cached && Date.now() - cached.at < 5 * 60_000) return cached.release;
 
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'carbonmine-discord-worker',
-    },
-  });
-
-  if (!response.ok) throw new Error(`GitHub ${response.status} for ${repo}`);
-  const releases = await response.json();
-  const release = Array.isArray(releases) && releases.length ? releases[0] : null;
-  if (release?.draft) return null;
-  releaseCache.set(repo, { at: Date.now(), release });
+  const releases = await fetchPublishedReleases(project);
+  const release = releases[0] ?? null;
+  releaseCache.set(project.repo, { at: Date.now(), release });
   return release;
 }
 
@@ -141,35 +121,25 @@ async function releasesEmbed(env) {
     footer: { text: 'carbonmine · releases' },
   };
 
-  let found = false;
-  const projects = configuredReleaseRepos(env);
-  for (const project of projects) {
-    const repo = project.repo;
+  for (const project of configuredReleaseRepos(env)) {
     try {
-      const release = await latestRelease(env, repo);
-      found = true;
+      const release = await latestRelease(project);
       if (!release) {
         embed.fields.push({ name: project.name, value: 'No releases published yet.', inline: false });
         continue;
       }
-      const published = release.published_at
-        ? `<t:${Math.floor(new Date(release.published_at).getTime() / 1000)}:R>`
-        : 'unknown date';
-      const summary = release.body ? sanitizeReleaseText(release.body).slice(0, 500) : 'No release notes.';
-      const url = safeHttpUrl(release.html_url);
-      const link = url ? `[View release](${url})` : 'View release';
+      const published = `<t:${Math.floor(new Date(release.published_at).getTime() / 1000)}:R>`;
+      const summary = release.body ? sanitizeInternal(release.body).slice(0, 500) : 'No release notes.';
+      const url = safeGithubReleaseUrl(release.html_url, project.repo);
+      const link = url ? `[View release](${url})` : 'Release link unavailable';
       embed.fields.push({
-        name: `${project.name} — ${release.tag_name}`.slice(0, 256),
-        value: `${release.name ? `**${sanitizeReleaseText(release.name)}**\n` : ''}${summary}\n${link} · ${published}`,
+        name: `${project.name} — ${sanitizeInternal(release.tag_name)}`.slice(0, 256),
+        value: `${release.name ? `**${sanitizeInternal(release.name)}**\n` : ''}${summary}\n${link} · ${published}`,
         inline: false,
       });
     } catch (error) {
-      embed.fields.push({ name: project.name, value: `Could not load releases: ${sanitizeReleaseText(error.message)}`, inline: false });
+      embed.fields.push({ name: project.name, value: `Could not load releases: ${sanitizeInternal(error.message)}`, inline: false });
     }
-  }
-
-  if (!found) {
-    embed.description = 'No project repositories are configured yet. Set CARBON_DESKTOP_REPO or CARBON_MOD_REGISTRY_REPO to include them.';
   }
 
   return embed;
@@ -185,6 +155,7 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
   const chosen = [];
   const used = new Set();
 
+  // Preferred documents first: two sections from the top preferred file, one from each other.
   for (let index = 0; index < preferred.length; index += 1) {
     if (chosen.length >= maxChunks) break;
     const prefix = preferred[index];
@@ -197,6 +168,7 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
     }
   }
 
+  // Then the remaining sections of the best-matching document.
   const topFile = fileKey(ranked[0].source);
   const topSections = ranked
     .filter((result) => fileKey(result.source) === topFile && !used.has(result.source))
@@ -207,6 +179,7 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
     used.add(result.source);
   }
 
+  // Then one strong section from each other document.
   for (const result of ranked) {
     if (chosen.length >= maxChunks) break;
     if (used.has(result.source) || fileKey(result.source) === topFile) continue;
@@ -214,6 +187,7 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
     used.add(result.source);
   }
 
+  // Fill remaining slots if the query is broad.
   for (const result of ranked) {
     if (chosen.length >= maxChunks) break;
     if (used.has(result.source)) continue;
@@ -262,6 +236,7 @@ async function askLLM(env, question, context, history = []) {
     },
   ];
 
+  // Workers AI, charged against a daily neuron budget reserved before the call.
   return runWorkersAI(env, messages);
 }
 
@@ -325,6 +300,8 @@ async function runWorkersAI(env, messages) {
       Number(env.AI_TIMEOUT_MS) || 20000,
     );
   } catch (error) {
+    // Keep the reservation. A failed call may still have consumed compute, and
+    // over-counting is the only safe direction for a hard free-tier cap.
     throw error;
   }
 
@@ -334,6 +311,7 @@ async function runWorkersAI(env, messages) {
     throw new Error('Workers AI returned an empty answer');
   }
 
+  // Best effort: reconcile the pessimistic reservation with the real token counts.
   if (result?.usage) {
     const actual = neuronsFromTokens({
       inputTokens: result.usage.prompt_tokens ?? 0,
@@ -360,9 +338,12 @@ async function editOriginal(interaction, payload) {
 async function handleReleases(env, interaction) {
   try {
     const embed = await releasesEmbed(env);
-    await editOriginal(interaction, { embeds: [embed] });
+    await editOriginal(interaction, { embeds: [embed], allowed_mentions: { parse: [] } });
   } catch (error) {
-    await editOriginal(interaction, { content: `Could not load releases: ${error.message}` });
+    await editOriginal(interaction, {
+      content: `Could not load releases: ${sanitizeInternal(error.message)}`,
+      allowed_mentions: { parse: [] },
+    });
   }
 }
 
@@ -457,7 +438,7 @@ function sanitizeLinks(text) {
       'Open the panel at http://your-host:8080 and create your admin account',
     )
     .replace(
-      /\bOpen\s*\n\s*[-—]?\s*Create admin account\.?/gi,
+      /\bOpen\s*\n\s*[-•]?\s*Create admin account\.?/gi,
       'Open http://your-host:8080 and create your admin account.',
     )
     .replace(
@@ -572,6 +553,8 @@ function dailyCapAnswer(status) {
   ].join('\n\n');
 }
 
+// Every model provider is free tier, so an outage should not turn into "I
+// cannot answer". Quote the best-matching documentation instead.
 function docsFallbackAnswer(results) {
   const excerpts = results.slice(0, 2).map((result) => {
     const body = result.snippet.trim();
@@ -821,30 +804,40 @@ export default {
     }
 
     try {
-      if (!releasePollInFlight) {
-        releasePollInFlight = pollReleaseUpdates({
-          env,
-          storage: releaseAnnouncementsStorage(env),
-          fetchImpl: fetch,
-        }).finally(() => {
-          releasePollInFlight = null;
+      const poll = releaseAnnouncementsStub(env).poll();
+      ctx.waitUntil(poll.then((result) => {
+        console.log('release update poll finished', {
+          baselined: result.baselinedRepos,
+          announced: result.announced.length,
+          errors: result.errors,
         });
-      }
-      ctx.waitUntil(releasePollInFlight.catch((error) => console.error('release update poll failed:', String(error))));
+      }).catch((error) => console.error('release update poll failed:', String(error))));
     } catch (error) {
       console.error('release update scheduling failed:', String(error));
     }
   },
 
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/internal/releases/status') {
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      try {
+        return json({ ok: true, ...(await releaseAnnouncementsStub(env).status()) });
+      } catch (error) {
+        return json({ ok: false, error: String(error) }, 500);
+      }
+    }
+
     if (request.method === 'GET') {
       return Response.redirect('https://discord.gg/b2BmBHbMZK', 302);
     }
     if (request.method !== 'POST') {
       return new Response('Method not allowed', { status: 405 });
     }
-
-    const url = new URL(request.url);
 
     if (url.pathname === '/webhook') {
       const token = request.headers.get('x-discord-gateway-token');
@@ -915,18 +908,6 @@ export default {
       try {
         const result = await answerQuestion(env, question, history);
         return json({ ok: true, answer: result.answer, sources: result.sources });
-      } catch (error) {
-        return json({ ok: false, error: String(error) }, 500);
-      }
-    }
-
-    if (url.pathname === '/internal/releases/status') {
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
-      try {
-        const result = await releaseAnnouncementStatus(env);
-        return json({ ok: true, ...result });
       } catch (error) {
         return json({ ok: false, error: String(error) }, 500);
       }

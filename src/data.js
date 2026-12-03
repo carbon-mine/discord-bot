@@ -18,7 +18,7 @@ export const PRODUCTS = {
       { name: 'Carbon Mod Registry', value: 'A self-hosted mod and modpack registry.', inline: true },
       { name: 'Future projects', value: 'More Minecraft infrastructure tools as the project grows.', inline: true },
     ],
-    footer: 'carbonmine · build, host, and play',
+    footer: 'carbonmine A� build, host, and play',
   },
   'carbon-panel': {
     name: 'Carbon Panel',
@@ -31,7 +31,7 @@ export const PRODUCTS = {
       { name: 'Sleep & wake', value: 'Let empty servers rest. Wake on join when a player connects.', inline: true },
       { name: 'Backups', value: 'World-aware backups with retention and S3-compatible offsite storage.', inline: true },
     ],
-    footer: 'carbon-panel · self-hosted Minecraft server management',
+    footer: 'carbon-panel A� self-hosted Minecraft server management',
     url: LINKS.website,
   },
   'carbon-desktop': {
@@ -45,7 +45,7 @@ export const PRODUCTS = {
       { name: 'Import', value: 'Review a Modrinth .mrpack before creating its own instance.', inline: true },
       { name: 'Workspace', value: 'Native file pickers, keyboard navigation, and System, Light, and Dark appearance.', inline: true },
     ],
-    footer: 'carbon-desktop · in development',
+    footer: 'carbon-desktop A� in development',
   },
   'carbon-mod-registry': {
     name: 'Carbon Mod Registry',
@@ -58,18 +58,19 @@ export const PRODUCTS = {
       { name: 'Verify', value: 'Signed releases, digests, and publisher trust on first use.', inline: true },
       { name: 'Self-host', value: 'Run an independent registry without a Carbon account or game server dependency.', inline: true },
     ],
-    footer: 'carbon-mod-registry · in development',
+    footer: 'carbon-mod-registry A� in development',
   },
 };
 
 export const ROADMAP = {
-  carbonmine: 'Active — shared platform, design system, and community infrastructure.',
-  'carbon-panel': 'Active development — staged updates, backups, access control, and multi-node support.',
-  'carbon-desktop': 'In development — launcher core, instance lifecycle, content management, and protected instances.',
-  'carbon-mod-registry': 'In development — signed releases, publisher trust, and self-hosted registry.',
+  carbonmine: 'Active A� shared platform, design system, and community infrastructure.',
+  'carbon-panel': 'Active development A� staged updates, backups, access control, and multi-node support.',
+  'carbon-desktop': 'In development A� launcher core, instance lifecycle, content management, and protected instances.',
+  'carbon-mod-registry': 'In development A� signed releases, publisher trust, and self-hosted registry.',
 };
 
 export const RELEASE_REPOS = [
-  { name: 'Carbon Panel', repo: 'athNdev/carbonpanel', channelEnv: 'CARBON_PANEL_RELEASE_CHANNEL_ID' },
-  { name: 'Carbon Desktop', repo: 'carbon-mine/carbon-desktop', channelEnv: 'CARBON_DESKTOP_RELEASE_CHANNEL_ID' },
+  { name: 'Carbon Panel', repo: 'athNdev/carbonpanel', env: 'CARBONPANEL_REPO', channelEnv: 'CARBON_PANEL_RELEASE_CHANNEL_ID' },
+  { name: 'Carbon Desktop', repo: 'carbon-mine/carbon-desktop', env: 'CARBON_DESKTOP_REPO', channelEnv: 'CARBON_DESKTOP_RELEASE_CHANNEL_ID' },
+  { name: 'Carbon Mod Registry', repo: '', env: 'CARBON_MOD_REGISTRY_REPO', channelEnv: 'CARBON_MOD_REGISTRY_RELEASE_CHANNEL_ID' },
 ];

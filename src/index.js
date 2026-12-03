@@ -982,8 +982,8 @@ export default {
           guildId: env.GUILD_ID,
         });
         return json({ ok: true, ...result });
-      } catch {
-        return json({ ok: false, error: 'Discord command registration failed' }, 502);
+      } catch (error) {
+        return json({ ok: false, error: error.message }, 502);
       }
     }
 

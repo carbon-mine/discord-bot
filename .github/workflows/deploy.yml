@@ -75,7 +75,7 @@ jobs:
             echo "INTERNAL_TOKEN is not configured; skipping command registration."
             exit 0
           fi
-          curl -fsS -X POST https://discord.carbonpanel.dev/internal/commands/register \
+          curl --fail-with-body -sS -X POST https://discord.carbonpanel.dev/internal/commands/register \
             -H "Authorization: Bearer $INTERNAL_TOKEN"
 
       - name: Reconnect gateway

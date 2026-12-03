@@ -7,6 +7,7 @@ import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
 import { askLine } from './reply-context.js';
+import { registerCommands } from './commands.js';
 import {
   askEmbed,
   generalMessages,
@@ -26,6 +27,7 @@ import {
   neuronsFromTokens,
 } from './usage.js';
 import { UsageDO } from './usage-do.js';
+import { gatewaySearchRoute, searchAnswer } from './search.js';
 
 export { DiscordGatewayDO, UsageDO, ReleaseAnnouncementsDO };
 
@@ -345,6 +347,25 @@ async function handleReleases(env, interaction) {
   }
 }
 
+async function handleSearch(env, interaction) {
+  const query = interaction.data?.options?.find((option) => option.name === 'query')?.value;
+  const userId = interaction.member?.user?.id ?? interaction.user?.id;
+  try {
+    const result = await searchAnswer(env, query, userId);
+    await editOriginal(interaction, {
+      content: result.answer,
+      allowed_mentions: { parse: [] },
+      flags: 4,
+    });
+  } catch {
+    await editOriginal(interaction, {
+      content: 'Public web search is unavailable right now. Please try again later.',
+      allowed_mentions: { parse: [] },
+      flags: 4,
+    });
+  }
+}
+
 async function handleAsk(env, interaction) {
   const question = interaction.data?.options?.find((option) => option.name === 'question')?.value;
   if (!question) {
@@ -654,11 +675,15 @@ async function handleStatus(env, interaction) {
 function helpEmbed() {
   return {
     title: 'carbonmine assistant',
-    description: 'Mention me or reply to one of my messages. I remember the recent conversation in this channel.',
+    description: 'Mention me or reply to one of my messages. Normal answers remember the recent channel conversation; searches do not.',
     color: 0x0f62fe,
     fields: [
       { name: 'Ask', value: '`@Carbon how do staged updates work?`' },
-      { name: 'Commands', value: '`/ask`, `/panel`, `/desktop`, `/registry`, `/status`, `/docs`' },
+      {
+        name: 'Public web search',
+        value: '`/search query: ...` or `@Carbon search: ...`. Direct tagged public/live queries may go to Tavily; only the current query is sent, never conversation history.',
+      },
+      { name: 'Commands', value: '`/ask`, `/search`, `/panel`, `/desktop`, `/registry`, `/status`, `/docs`' },
     ],
     footer: { text: 'carbonmine · build, host, and play' },
   };
@@ -753,12 +778,27 @@ async function handleGatewayMessage(env, data, ctx) {
       data.content?.includes(`<@${botId}>`) ||
       data.content?.includes(`<@!${botId}>`);
     const replyToBot = data.referenced_message?.author?.id === botId;
-    console.log('gateway filter', { mentioned, replyToBot, content: data.content?.slice(0, 80) });
+    const directMention = mentioned && !data.referenced_message && !data.message_reference;
+    console.log('gateway filter', { mentioned, replyToBot });
     if (!mentioned && !replyToBot) return;
 
     let question = String(data.content ?? '')
       .replace(new RegExp(`<@!?${botId}>`, 'g'), '')
       .trim();
+
+    // Search only the current, directly tagged message. This returns before
+    // reply/history lookup, AI cooldowns, Jira, inference, and history writes.
+    const searchRoute = gatewaySearchRoute(question, {
+      mentioned,
+      directMention,
+      inGuild: true,
+    });
+    if (searchRoute) {
+      const result = await searchAnswer(env, searchRoute.query, data.author?.id);
+      await sendDiscordMessage(env, data.channel_id, { content: result.answer }, data.id, true);
+      return;
+    }
+
     if (!question && data.referenced_message && data.referenced_message.author?.id !== botId) {
       question = String(data.referenced_message.content ?? '').trim();
     }
@@ -899,7 +939,6 @@ export default {
           author: event.data.author?.id,
           bot: event.data.author?.bot,
           mentions: event.data.mentions?.map((user) => user.id),
-          content: event.data.content?.slice(0, 80),
         });
         ctx.waitUntil(handleGatewayMessage(env, event.data, ctx));
       }
@@ -932,12 +971,57 @@ export default {
       return json(await gateway.status());
     }
 
+    if (url.pathname === '/internal/commands/register') {
+      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      try {
+        const result = await registerCommands({
+          token: env.DISCORD_BOT_TOKEN,
+          applicationId: env.DISCORD_APPLICATION_ID,
+          guildId: env.GUILD_ID,
+        });
+        return json({ ok: true, ...result });
+      } catch {
+        return json({ ok: false, error: 'Discord command registration failed' }, 502);
+      }
+    }
+
     if (url.pathname === '/internal/usage') {
       if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
         return new Response('Forbidden', { status: 403 });
       }
-      const status = await usageStub(env).status(dailyCap(env));
-      return json({ ok: true, model: aiModel(env), ...status });
+      const usage = usageStub(env);
+      const status = await usage.status(dailyCap(env));
+      const search = await usage.searchStatus();
+      return json({
+        ok: true,
+        model: aiModel(env),
+        ...status,
+        search: { configured: Boolean(env.TAVILY_API_KEY), ...search },
+      });
+    }
+
+    if (url.pathname === '/internal/search') {
+      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      const payload = await request.json().catch(() => ({}));
+      try {
+        const result = await searchAnswer(env, payload.query, 'internal-smoke');
+        const status = result.ok
+          ? 200
+          : result.code === 'not-configured'
+            ? 503
+            : result.code === 'invalid-query'
+              ? 400
+              : result.code === 'rate-limited'
+                ? 429
+                : 502;
+        return json(result, status);
+      } catch {
+        return json({ ok: false, code: 'provider-error', error: 'search failed' }, 502);
+      }
     }
 
     if (url.pathname === '/internal/ask') {
@@ -1010,6 +1094,9 @@ export default {
         return json({ type: 5 });
       case 'releases':
         ctx.waitUntil(handleReleases(env, interaction));
+        return json({ type: 5 });
+      case 'search':
+        ctx.waitUntil(handleSearch(env, interaction));
         return json({ type: 5 });
       case 'ask':
         ctx.waitUntil(handleAsk(env, interaction));

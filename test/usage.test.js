@@ -5,10 +5,13 @@ import {
   DEFAULT_DAILY_NEURONS,
   DEFAULT_MODEL,
   MODEL_RATES,
+  SEARCH_DAILY_CALLS,
+  SEARCH_USER_DAILY_CALLS,
   estimateNeurons,
   hoursUntilReset,
   neuronsFromTokens,
   reserveDecision,
+  reserveSearchDecision,
   utcDay,
 } from '../src/usage.js';
 
@@ -75,6 +78,31 @@ test('reserveDecision allows a call that lands exactly on the cap', () => {
 
 test('the free tier is the default cap', () => {
   assert.equal(DEFAULT_DAILY_NEURONS, 10_000);
+});
+
+test('search has a separate 20-call global cap within 620 calls per 31 days', () => {
+  assert.equal(SEARCH_DAILY_CALLS, 20);
+  assert.equal(SEARCH_DAILY_CALLS * 31 <= 620, true);
+  const allowed = reserveSearchDecision(19, 0);
+  assert.equal(allowed.allowed, true);
+  assert.equal(allowed.used, 20);
+  assert.equal(allowed.remaining, 0);
+  const denied = reserveSearchDecision(20, 0);
+  assert.equal(denied.allowed, false);
+  assert.equal(denied.reason, 'global');
+  assert.equal(denied.used, 20);
+});
+
+test('search per-user limit is independent of AI neurons and the global allowance', () => {
+  assert.equal(SEARCH_USER_DAILY_CALLS, 5);
+  const allowed = reserveSearchDecision(4, 4);
+  assert.equal(allowed.allowed, true);
+  assert.equal(allowed.userUsed, 5);
+  const denied = reserveSearchDecision(4, 5);
+  assert.equal(denied.allowed, false);
+  assert.equal(denied.reason, 'user');
+  assert.equal(denied.used, 4);
+  assert.equal(denied.cap, SEARCH_DAILY_CALLS);
 });
 
 function neuronSum(inputTokens, outputTokens) {

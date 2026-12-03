@@ -104,6 +104,25 @@ reply quotes documentation excerpts instead, and the reservation stays counted: 
 failed call may still have consumed compute, and over-counting is the only safe
 direction for a hard cap.
 
+## Public search
+
+Search remains gated until a bot-dedicated free Researcher key is set:
+
+```bash
+npx wrangler secret put TAVILY_API_KEY
+npx wrangler deploy
+```
+
+Do not enable paid Tavily usage. The fixed basic-search route uses one credit per attempt and
+`UsageDO` reserves at most 20 global calls and 5 calls per user each UTC day, independently of AI
+neurons. `/internal/usage` reports `search.configured` and the global search counter without
+revealing the key. `/internal/search` is an authenticated smoke route; when the key is absent it
+returns HTTP 503 with code `not-configured` before quota or provider access.
+
+The deploy workflow calls `/internal/commands/register`, which preserves unrelated Discord
+commands, changes registrations only when definitions differ, and verifies `/search` with a final
+Discord REST GET. It also checks the production missing-secret gate without using a search credit.
+
 ## Secret rotation
 
 Worker secrets live in Cloudflare:
@@ -112,7 +131,7 @@ Worker secrets live in Cloudflare:
 npx wrangler secret put DISCORD_BOT_TOKEN
 npx wrangler secret put GATEWAY_SECRET
 npx wrangler secret put INTERNAL_TOKEN
-npx wrangler secret put OPENROUTER_API_KEY
+npx wrangler secret put TAVILY_API_KEY
 npx wrangler secret put JIRA_USERNAME
 npx wrangler secret put JIRA_API_TOKEN
 ```

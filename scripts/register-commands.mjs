@@ -1,4 +1,4 @@
-import { commands } from '../src/commands.js';
+import { registerCommands } from '../src/commands.js';
 
 const token = process.env.DISCORD_TOKEN;
 const applicationId = process.env.DISCORD_APPLICATION_ID;
@@ -9,25 +9,12 @@ if (!token || !applicationId) {
   process.exit(1);
 }
 
-const url = guildId
-  ? `https://discord.com/api/v10/applications/${applicationId}/guilds/${guildId}/commands`
-  : `https://discord.com/api/v10/applications/${applicationId}/commands`;
-
-const response = await fetch(url, {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bot ${token}`,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify(commands),
-});
-
-const text = await response.text();
-if (!response.ok) {
-  console.error(`Registration failed (${response.status}): ${text}`);
+try {
+  const result = await registerCommands({ token, applicationId, guildId });
+  console.log(result.changed ? 'Command definitions updated.' : 'Command definitions already current; no writes needed.');
+  console.log(`Verified ${result.commands.length} commands${guildId ? ` in guild ${guildId}` : ' globally'} with Discord REST GET:`);
+  for (const name of result.commands) console.log(`- /${name}`);
+} catch (error) {
+  console.error(error.message);
   process.exit(1);
 }
-
-const registered = JSON.parse(text);
-console.log(`Registered ${registered.length} commands${guildId ? ` in guild ${guildId}` : ' globally'}:`);
-for (const command of registered) console.log(`- /${command.name}`);

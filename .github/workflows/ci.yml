@@ -42,6 +42,9 @@ jobs:
           node --check src/jira.js
           node --check src/knowledge.js
           node --check src/discord-gateway-do.js
+          node --check src/search.js
+          node --check src/commands.js
+          node --check src/usage-do.js
 
       - name: Validate Worker bundle
         run: npx wrangler deploy --dry-run --outdir dist

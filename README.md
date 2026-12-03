@@ -8,6 +8,7 @@ The community bot for the carbonmine Discord server. It runs entirely on Cloudfl
 - replies to `@Carbon` mentions and to replies on bot messages
 - channel-scoped conversation memory
 - docs-grounded answers from the carbonpanel documentation
+- gated public web search through Tavily, without AI or conversation history
 - release, roadmap and status commands
 - Jira-backed status context, without naming the tracker or exposing issue keys in responses
 
@@ -22,13 +23,14 @@ Discord
                                                                   ├─ Jira (status context)
                                                                   ├─ docs knowledge (KV-free, bundled)
                                                                   ├─ Workers AI (daily neuron budget)
-                                                                  └─ KV HISTORY (channel memory)
+                                                                  ├─ Tavily (gated public query-only search)
+                                                                   └─ KV HISTORY (channel memory, never search)
 ```
 
 - **Worker** `carbonmine-discord`: interaction endpoint, webhook receiver and AI backend.
 - **Durable Object** `DiscordGatewayDO`: keeps the Discord Gateway WebSocket open and forwards
   `MESSAGE_CREATE` events. Survives Worker deployments and DO evictions.
-- **Durable Object** `UsageDO`: single global counter for the daily Workers AI neuron budget.
+- **Durable Object** `UsageDO`: independent atomic SQLite counters for the daily Workers AI neuron budget and public search calls.
 - **Binding** `AI`: Workers AI inference, charged against `UsageDO` before every call.
 - **KV namespace** `HISTORY`: last 20 messages per channel, 7-day TTL.
 - **Cron** `*/10 * * * *`: restores the Discord interactions endpoint if it is ever cleared.
@@ -48,6 +50,7 @@ Discord
 | `/roadmap` | Current direction |
 | `/status` | Current focus and known work |
 | `/ask question` | Docs-grounded AI answer |
+| `/search query` | Public web results from Tavily; no AI or channel history |
 
 A slash-command invocation only shows "user used /ask" to the channel, so `/ask`
 posts the question back above its answer. The question therefore stays in the
@@ -55,6 +58,13 @@ channel history, readable and quotable like any other message.
 
 Mention `@Carbon` with a question, or reply to a bot message. A mention with no text uses the
 previous message from the same author, then the most recent non-bot message.
+
+Use `@Carbon search: public query` for explicit search. A direct, standalone guild mention also
+routes to search when the current message asks to look something up or requests public live/fresh
+information such as current news, weather, or non-Carbon releases. Replies, reply-only mentions,
+timeless questions, Carbon documentation questions, and today's official Wordle lookup keep their
+normal routes. Search sends only the validated current query to Tavily—never history, Discord
+metadata, IDs, links, credentials, or private/internal content—and does not save search history.
 
 ## Local setup
 
@@ -98,7 +108,8 @@ Set these with `npx wrangler secret put <name>`; never commit them:
 | --- | --- |
 | `DISCORD_BOT_TOKEN` | Bot token for gateway connect and mention replies |
 | `GATEWAY_SECRET` | Shared secret for gateway webhook forwarding |
-| `INTERNAL_TOKEN` | Protects `/connect`, `/gateway/status`, `/internal/ask`, `/internal/usage` |
+| `INTERNAL_TOKEN` | Protects internal connect, status, ask, search, usage, and command-registration routes |
+| `TAVILY_API_KEY` | Bot-dedicated Tavily Researcher key; required to activate public search |
 | `JIRA_USERNAME` | Atlassian account email |
 | `JIRA_API_TOKEN` | Scoped Jira token |
 
@@ -180,6 +191,22 @@ curl -X POST https://discord.carbonpanel.dev/internal/usage \
 At the default model a typical answer costs about 80 neurons, so the daily
 allowance is roughly 120 answers. When a reply does report the cap, it is not an
 error: the budget is spent and the counter resets at 00:00 UTC.
+
+## Public search budget and activation
+
+Search is unavailable until a bot-dedicated `TAVILY_API_KEY` Worker secret is configured. It uses
+only Tavily's fixed basic-search endpoint with `auto_parameters: false` and three results, so each
+provider call costs one basic-search credit. No answer generation, raw content, images, page
+fetching, redirects, retries, or model calls are enabled. Queries are limited to 300 UTF-8 bytes,
+requests to 8 seconds, and streamed responses to 64 KiB.
+
+`UsageDO` reserves each attempt against independent SQLite counters before Tavily is called: 20
+calls globally per UTC day (at most 620 in a 31-day month) and 5 per user per day. Failed provider
+attempts remain counted. These limits leave headroom within the free Researcher 1,000-credit
+monthly allocation; do not enable paid usage. AI neuron usage is separate and unaffected.
+
+Activate with `npx wrangler secret put TAVILY_API_KEY`, then redeploy. The deploy workflow verifies
+the production missing-secret gate without making a provider call when the key is absent.
 
 ## Jira integration
 

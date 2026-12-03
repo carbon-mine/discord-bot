@@ -3,6 +3,8 @@
 // the bot stops itself instead of running into an overage.
 
 export const DEFAULT_DAILY_NEURONS = 10000;
+export const SEARCH_DAILY_CALLS = 20;
+export const SEARCH_USER_DAILY_CALLS = 5;
 
 // Neurons per million tokens. Public values, mirrored from
 // https://developers.cloudflare.com/workers-ai/platform/pricing/
@@ -49,4 +51,25 @@ export function reserveDecision(used, cost, cap) {
     return { allowed: false, used: current, cap, remaining: Math.max(0, cap - current) };
   }
   return { allowed: true, used: current + amount, cap, remaining: cap - current - amount };
+}
+
+export function reserveSearchDecision(used, userUsed) {
+  const globalCurrent = Number.isFinite(used) && used > 0 ? used : 0;
+  const userCurrent = Number.isFinite(userUsed) && userUsed > 0 ? userUsed : 0;
+  const base = {
+    used: globalCurrent,
+    cap: SEARCH_DAILY_CALLS,
+    remaining: Math.max(0, SEARCH_DAILY_CALLS - globalCurrent),
+    userUsed: userCurrent,
+    userCap: SEARCH_USER_DAILY_CALLS,
+  };
+  if (globalCurrent >= SEARCH_DAILY_CALLS) return { ...base, allowed: false, reason: 'global' };
+  if (userCurrent >= SEARCH_USER_DAILY_CALLS) return { ...base, allowed: false, reason: 'user' };
+  return {
+    ...base,
+    allowed: true,
+    used: globalCurrent + 1,
+    remaining: SEARCH_DAILY_CALLS - globalCurrent - 1,
+    userUsed: userCurrent + 1,
+  };
 }

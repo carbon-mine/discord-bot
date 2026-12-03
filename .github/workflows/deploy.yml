@@ -67,6 +67,17 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
 
+      - name: Register and verify slash commands
+        env:
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+        run: |
+          if [ -z "$INTERNAL_TOKEN" ]; then
+            echo "INTERNAL_TOKEN is not configured; skipping command registration."
+            exit 0
+          fi
+          curl -fsS -X POST https://discord.carbonpanel.dev/internal/commands/register \
+            -H "Authorization: Bearer $INTERNAL_TOKEN"
+
       - name: Reconnect gateway
         env:
           INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
@@ -77,6 +88,38 @@ jobs:
           fi
           curl -fsS -X POST https://discord.carbonpanel.dev/connect \
             -H "Authorization: Bearer $INTERNAL_TOKEN"
+
+      - name: Verify search activation gate
+        env:
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+        run: |
+          if [ -z "$INTERNAL_TOKEN" ]; then
+            echo "INTERNAL_TOKEN is not configured; skipping search gate check."
+            exit 0
+          fi
+          node --input-type=module <<'NODE'
+          const headers = { Authorization: `Bearer ${process.env.INTERNAL_TOKEN}` };
+          const usageResponse = await fetch('https://discord.carbonpanel.dev/internal/usage', {
+            method: 'POST',
+            headers,
+          });
+          if (!usageResponse.ok) throw new Error(`Usage readiness returned HTTP ${usageResponse.status}`);
+          const usage = await usageResponse.json();
+          if (usage.search?.configured) {
+            console.log('Tavily secret is configured; no search credit used by this check.');
+          } else {
+            const response = await fetch('https://discord.carbonpanel.dev/internal/search', {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: 'Cloudflare Workers' }),
+            });
+            const result = await response.json();
+            if (response.status !== 503 || result.ok !== false || result.code !== 'not-configured') {
+              throw new Error('Missing-secret search gate did not return the expected HTTP 503 response');
+            }
+            console.log('Verified production missing-secret search gate (HTTP 503); no provider call made.');
+          }
+          NODE
 
       - name: Smoke test
         env:

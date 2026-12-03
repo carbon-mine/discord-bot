@@ -6,8 +6,9 @@
 | --- | --- |
 | Worker `carbonmine-discord` | Discord interactions, gateway webhook, AI backend, Jira status context |
 | Durable Object `DiscordGatewayDO` | Persistent Discord Gateway WebSocket; forwards `MESSAGE_CREATE` |
-| Durable Object `UsageDO` | Atomic daily Workers AI neuron counter; enforces the free-tier cap |
-| Binding `AI` | Workers AI inference for `/ask` and mentions |
+| Durable Object `UsageDO` | Atomic, independent SQLite counters for Workers AI neurons and public search calls |
+| Binding `AI` | Workers AI inference for `/ask` and normal mentions |
+| Tavily HTTPS API | Optional basic public search; receives only a validated current query |
 | KV `HISTORY` | Channel-scoped conversation history, 20 messages, 7-day TTL |
 | Cron `*/10 * * * *` | Re-sets the Discord interactions endpoint if it is cleared |
 | Custom domain `discord.carbonpanel.dev` | Interaction endpoint; browser GETs redirect to the invite |
@@ -31,6 +32,21 @@
    same author, then the most recent non-bot message.
 5. It sends typing, applies a per-user cooldown, builds the docs/Jira context, calls the model, and
    posts the reply.
+
+### Public search
+
+`/search` and `@Carbon search: ...` explicitly invoke the shared search handler. Direct standalone
+guild mentions also route fresh/public lookup requests there before history, status context, or AI
+is loaded. Replies never trigger inferred searches, and project documentation and today's official
+Wordle lookup take priority. Search queries and results are not written to channel history or logs.
+
+The handler sends only the validated current query to Tavily's fixed basic-search endpoint. It
+rejects links, credentials, private/internal material, and oversized or multiline queries. Requests
+have an 8-second timeout and responses a streaming 64 KiB cap; redirects and non-2xx responses are
+rejected without retries. Only three sanitized text snippets with validated HTTPS links can be
+shown, with Discord mentions and previews disabled. No model, page fetch, raw content, answer
+generation, or image option is used. Independent SQLite quotas reserve 20 global calls and 5 calls
+per user per UTC day before the provider request.
 
 ### AI
 

@@ -45,6 +45,7 @@ GUILD_ID = "1572633448185593876"
 #   npx wrangler secret put DISCORD_BOT_TOKEN
 #   npx wrangler secret put GATEWAY_SECRET
 #   npx wrangler secret put INTERNAL_TOKEN
+#   npx wrangler secret put TAVILY_API_KEY  # bot-dedicated free Researcher key
 
 [ai]
 binding = "AI"

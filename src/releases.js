@@ -4,32 +4,15 @@ export const RELEASE_STATE_PREFIX = 'release-announcements:';
 
 const PRIVATE_REPO_DENYLIST = new Set(['athndev/carboncloud', 'carbon-mine/carboncloud']);
 
-export const RELEASE_ANNOUNCEMENT_CHANNEL_ENV_KEYS = [
-  'DISCORD_RELEASE_CHANNEL_ID',
-  'RELEASE_ANNOUNCEMENT_CHANNEL_ID',
-  'RELEASES_CHANNEL_ID',
-  'RELEASE_CHANNEL_ID',
-  'ANNOUNCEMENTS_CHANNEL_ID',
-];
-
-export function releaseAnnouncementChannelId(env) {
-  for (const key of RELEASE_ANNOUNCEMENT_CHANNEL_ENV_KEYS) {
-    const value = env?.[key];
-    if (value !== undefined && value !== null && String(value).trim() !== '') {
-      return String(value).trim();
-    }
-  }
-  return null;
-}
-
-
 export function configuredReleaseRepos(env) {
   return (RELEASE_REPOS || [])
     .map((project) => ({
       name: project.name,
       repo: String(env?.[project.env] || project.repo || '').trim(),
       channelEnv: project.channelEnv,
-      channelId: project.channelEnv ? String(env?.[project.channelEnv] || '').trim() || null : null,
+      channelId: project.channelEnv
+        ? String(env?.[project.channelEnv] || '').trim() || null
+        : null,
     }))
     .filter((item) => item.repo && isSafeRepo(item.repo) && !isPrivateRepo(item.repo));
 }
@@ -120,34 +103,63 @@ function parseState(raw) {
   };
 }
 
-async function fetchReleases(env, repo, fetchImpl) {
+async function fetchWithTimeout(fetchImpl, url, init, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    // Unauthenticated: only public release metadata can be read, and private
-    // repositories return 404 rather than leaking metadata.
-    const response = await fetchImpl(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'carbonmine-discord-worker',
+    return await fetchImpl(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isAnnounceableRelease(repo, release) {
+  if (!release || release.draft) return false;
+  if (!release.published_at) return false;
+  if (repo === 'athNdev/carbonpanel') {
+    return /^carbonpanel-v/i.test(String(release.tag_name || ''));
+  }
+  return true;
+}
+
+async function fetchReleases(env, repo, fetchImpl, timeoutMs) {
+  try {
+    const response = await fetchWithTimeout(
+      fetchImpl,
+      `https://api.github.com/repos/${repo}/releases?per_page=100`,
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'carbonmine-discord-worker',
+        },
       },
-    });
+      timeoutMs,
+    );
     if (!response || !response.ok) return null;
     const data = await response.json();
-    return Array.isArray(data) ? data.filter((item) => item && !item.draft) : null;
+    return Array.isArray(data)
+      ? data.filter((item) => isAnnounceableRelease(repo, item))
+      : null;
   } catch {
     return null;
   }
 }
 
-async function sendAnnouncement(env, channelId, payload, fetchImpl) {
+async function sendAnnouncement(env, channelId, payload, fetchImpl, timeoutMs) {
   try {
-    const response = await fetchImpl(`https://discord.com/api/v10/channels/${channelId}/messages`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
-        'Content-Type': 'application/json',
+    const response = await fetchWithTimeout(
+      fetchImpl,
+      `https://discord.com/api/v10/channels/${channelId}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ...payload, allowed_mentions: { parse: [] } }),
       },
-      body: JSON.stringify({ ...payload, allowed_mentions: { parse: [] } }),
-    });
+      timeoutMs,
+    );
     return Boolean(response && response.ok);
   } catch {
     return false;
@@ -159,11 +171,11 @@ export async function pollReleaseUpdates(options = {}) {
   const fetchImpl = options.fetch || fetch;
   const now = typeof options.now === 'function' ? options.now : () => Date.now();
   const storage = options.kv || options.storage || env.HISTORY || null;
-  const globalChannelId = options.channelId || releaseAnnouncementChannelId(env);
+  const timeoutMs = Number(options.timeoutMs || options.fetchTimeoutMs || 10000) || 10000;
 
   const result = {
     ok: true,
-    configured: Boolean(env.DISCORD_BOT_TOKEN && storage && globalChannelId),
+    configured: Boolean(env.DISCORD_BOT_TOKEN && storage),
     announced: [],
     baselined: false,
     baselinedRepos: [],
@@ -171,7 +183,7 @@ export async function pollReleaseUpdates(options = {}) {
     repos: [],
   };
 
-  if (!env.DISCORD_BOT_TOKEN || !storage || !globalChannelId) {
+  if (!env.DISCORD_BOT_TOKEN || !storage) {
     result.ok = false;
     result.reason = 'not-configured';
     return result;
@@ -180,7 +192,7 @@ export async function pollReleaseUpdates(options = {}) {
   const repos = configuredReleaseRepos(env);
   for (const project of repos) {
     const repo = project.repo;
-    const channelId = globalChannelId || project.channelId;
+    const channelId = project.channelId;
     const repoResult = {
       repo,
       name: project.name,
@@ -196,7 +208,7 @@ export async function pollReleaseUpdates(options = {}) {
       continue;
     }
 
-    const releases = await fetchReleases(env, repo, fetchImpl);
+    const releases = await fetchReleases(env, repo, fetchImpl, timeoutMs);
     if (!Array.isArray(releases)) {
       repoResult.error = 'release-fetch-failed';
       result.errors.push({ repo, error: repoResult.error });
@@ -213,7 +225,6 @@ export async function pollReleaseUpdates(options = {}) {
     }
     const state = parseState(rawState);
 
-    // Initial baseline: mark everything currently published as seen, announce nothing.
     if (!state) {
       const seen = releases.map((release) => releaseId(release));
       try {
@@ -248,11 +259,11 @@ export async function pollReleaseUpdates(options = {}) {
     for (const release of ordered) {
       const id = releaseId(release);
       if (!id || seen.has(id)) continue;
-      // Only announce releases that have a publication timestamp (published, not draft).
       if (!release.published_at) continue;
 
       const payload = formatReleaseAnnouncement(project.name, release);
-      const ok = await sendAnnouncement(env, channelId, payload, fetchImpl);
+      payload.nonce = `${repo}:${id}`;
+      const ok = await sendAnnouncement(env, channelId, payload, fetchImpl, timeoutMs);
       if (ok) {
         seen.add(id);
         stateChanged = true;
@@ -262,6 +273,7 @@ export async function pollReleaseUpdates(options = {}) {
           id,
           tag: release.tag_name || release.tag || null,
           url: safeHttpUrl(release?.html_url),
+          channelId,
         };
         repoResult.announced.push(announcedItem);
         result.announced.push(announcedItem);
@@ -294,7 +306,18 @@ export async function pollReleaseUpdates(options = {}) {
 }
 
 export async function releaseAnnouncementStatus(env) {
-  const storage = env?.HISTORY || null;
+  let storage = env?.HISTORY || null;
+  if (env?.RELEASE_ANNOUNCEMENTS?.get) {
+    const stub = env.RELEASE_ANNOUNCEMENTS.get(env.RELEASE_ANNOUNCEMENTS.idFromName('global'));
+    storage = {
+      async get(key) {
+        return stub.get(key);
+      },
+      async put(key, value) {
+        return stub.put(key, value);
+      },
+    };
+  }
   const state = {};
   if (storage) {
     for (const project of configuredReleaseRepos(env)) {

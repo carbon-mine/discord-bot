@@ -13,7 +13,7 @@ import {
 const repo = 'athNdev/carbonpanel';
 const releaseA = {
   id: 1,
-  tag_name: 'v1.0.0',
+  tag_name: 'carbonpanel-v1.0.0',
   name: 'Carbon Panel 1.0.0',
   body: 'First release. Fixes OSS-42.',
   html_url: 'https://github.com/athNdev/carbonpanel/releases/tag/v1.0.0',
@@ -21,7 +21,7 @@ const releaseA = {
 };
 const releaseB = {
   id: 2,
-  tag_name: 'v1.1.0',
+  tag_name: 'carbonpanel-v1.1.0',
   name: 'Carbon Panel 1.1.0',
   body: 'Second release.',
   html_url: 'https://github.com/athNdev/carbonpanel/releases/tag/v1.1.0',
@@ -147,7 +147,7 @@ test('second poll announces only new releases', async () => {
   const fetchImpl2 = makeFetch({ [repo]: [releaseA, releaseB] });
   const result = await pollReleaseUpdates({ env, kv, fetch: fetchImpl2, now: () => 2000 });
   assert.equal(result.announced.length, 1);
-  assert.equal(result.announced[0].tag, 'v1.1.0');
+  assert.equal(result.announced[0].tag, 'carbonpanel-v1.1.0');
   const discordCalls = fetchImpl2.calls.filter((call) => call.url.includes('discord.com'));
   assert.equal(discordCalls.length, 1);
 });
@@ -203,8 +203,63 @@ test('multiple new releases announce in chronological order', async () => {
   const fetchImpl2 = makeFetch({ [repo]: [releaseB, releaseA] });
   const result = await pollReleaseUpdates({ env, kv, fetch: fetchImpl2, now: () => 2000 });
   assert.equal(result.announced.length, 2);
-  assert.equal(result.announced[0].tag, 'v1.0.0');
-  assert.equal(result.announced[1].tag, 'v1.1.0');
+  assert.equal(result.announced[0].tag, 'carbonpanel-v1.0.0');
+  assert.equal(result.announced[1].tag, 'carbonpanel-v1.1.0');
+});
+
+test('routes each project to its own channel', async () => {
+  const env = makeEnv({
+    CARBON_DESKTOP_REPO: 'carbon-mine/carbon-desktop',
+    CARBON_DESKTOP_RELEASE_CHANNEL_ID: '9876543210',
+  });
+  const desktopRelease = {
+    id: 7,
+    tag_name: 'v0.1.0',
+    name: 'Carbon Desktop 0.1.0',
+    body: 'Desktop release.',
+    html_url: 'https://github.com/carbon-mine/carbon-desktop/releases/tag/v0.1.0',
+    published_at: '2026-11-03T00:00:00Z',
+  };
+  const kv = makeKv();
+  const fetchImpl = makeFetch({
+    [repo]: [],
+    'carbon-mine/carbon-desktop': [],
+  });
+  await pollReleaseUpdates({ env, kv, fetch: fetchImpl, now: () => 1000 });
+
+  const fetchImpl2 = async (url, init = {}) => {
+    if (url.includes('/releases')) {
+      const requestRepo = url.match(/repos\/([^/]+\/[^/]+)\/releases/)[1];
+      const releases = requestRepo === repo ? [releaseA] : [desktopRelease];
+      return { ok: true, async json() { return releases; } };
+    }
+    if (url.includes('discord.com')) {
+      return { ok: true, async json() { return {}; } };
+    }
+    return { ok: false, status: 404, async json() { return {}; } };
+  };
+  const result = await pollReleaseUpdates({ env, kv, fetch: fetchImpl2, now: () => 2000 });
+  assert.equal(result.announced.length, 2);
+  const channels = result.announced.map((item) => item.channelId);
+  assert.ok(channels.includes('1234567890'));
+  assert.ok(channels.includes('9876543210'));
+});
+
+test('ignores non-product carbon panel tags', async () => {
+  const env = makeEnv();
+  const kv = makeKv();
+  const inherited = {
+    id: 99,
+    tag_name: 'v1.0.40',
+    body: 'Historic',
+    html_url: 'https://github.com/athNdev/carbonpanel/releases/tag/v1.0.40',
+    published_at: '2026-10-01T00:00:00Z',
+  };
+  const fetchImpl = makeFetch({ [repo]: [inherited] });
+  const result = await pollReleaseUpdates({ env, kv, fetch: fetchImpl, now: () => 1000 });
+  assert.equal(result.baselined, true);
+  const stored = JSON.parse(kv.store.get(`release-announcements:${repo}`));
+  assert.deepEqual(stored.seen, []);
 });
 
 test('not configured returns without fetching', async () => {

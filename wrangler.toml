@@ -59,6 +59,10 @@ class_name = "DiscordGatewayDO"
 name = "AI_USAGE"
 class_name = "UsageDO"
 
+[[durable_objects.bindings]]
+name = "RELEASE_ANNOUNCEMENTS"
+class_name = "ReleaseAnnouncementsDO"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["DiscordGatewayDO"]
@@ -66,6 +70,10 @@ new_sqlite_classes = ["DiscordGatewayDO"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["UsageDO"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["ReleaseAnnouncementsDO"]
 
 [[kv_namespaces]]
 binding = "HISTORY"

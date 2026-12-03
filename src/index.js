@@ -1,6 +1,7 @@
 import nacl from 'tweetnacl';
 import { DiscordGatewayDO, getGatewayStub } from './discord-gateway-do.js';
-import { LINKS, PRODUCTS, RELEASE_REPOS, ROADMAP } from './data.js';
+import { ReleaseAnnouncementsDO } from './release-announcements-do.js';
+import { LINKS, PRODUCTS, ROADMAP } from './data.js';
 import { pollReleaseUpdates, releaseAnnouncementStatus, configuredReleaseRepos, sanitizeReleaseText, safeHttpUrl } from './releases.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
@@ -16,12 +17,28 @@ import {
 } from './usage.js';
 import { UsageDO } from './usage-do.js';
 
-export { DiscordGatewayDO, UsageDO };
+export { DiscordGatewayDO, UsageDO, ReleaseAnnouncementsDO };
 export { pollReleaseUpdates, releaseAnnouncementStatus } from './releases.js';
 
 const knowledge = parseKnowledge(knowledgeText);
 const search = createSearch(knowledge);
 const releaseCache = new Map();
+let releasePollInFlight = null;
+
+function releaseAnnouncementsStorage(env) {
+  if (env?.RELEASE_ANNOUNCEMENTS?.get) {
+    const stub = env.RELEASE_ANNOUNCEMENTS.get(env.RELEASE_ANNOUNCEMENTS.idFromName('global'));
+    return {
+      async get(key) {
+        return stub.get(key);
+      },
+      async put(key, value) {
+        return stub.put(key, value);
+      },
+    };
+  }
+  return env?.HISTORY || null;
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -819,10 +836,16 @@ export default {
     }
 
     try {
-      ctx.waitUntil(
-        pollReleaseUpdates({ env, fetchImpl: fetch })
-          .catch((error) => console.error('release update poll failed:', String(error))),
-      );
+      if (!releasePollInFlight) {
+        releasePollInFlight = pollReleaseUpdates({
+          env,
+          storage: releaseAnnouncementsStorage(env),
+          fetchImpl: fetch,
+        }).finally(() => {
+          releasePollInFlight = null;
+        });
+      }
+      ctx.waitUntil(releasePollInFlight.catch((error) => console.error('release update poll failed:', String(error))));
     } catch (error) {
       console.error('release update scheduling failed:', String(error));
     }

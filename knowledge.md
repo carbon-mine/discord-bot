@@ -20,83 +20,188 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 <div align="center">
-  <img src="assets/banner.svg" alt="Carbon Panel. Your Minecraft servers. Your infrastructure." width="100%" />
+  <img src="https://raw.githubusercontent.com/athNdev/carbonpanel/main/assets/readme/hero.png?v=20261118" alt="Carbon Panel. Your worlds. Yours to run." width="100%" />
 
-  <p><strong>Self-hosted Minecraft server management, built around the way you play.</strong></p>
-  <p>Create and share modpacks, find and add datapacks, prepare updates, and let idle servers rest.<br />
-  Run your worlds in Docker containers on infrastructure you control.</p>
+  <p><strong>A home for the worlds you make.</strong></p>
+  <p>Build your modpacks, look after your servers, and keep every block on your own terms.<br />
+  Free, open-source Minecraft server management. Your machines. Your data.</p>
+
+  <p>
+    <a href="#quick-start"><strong>Get started ↗</strong></a> &nbsp; · &nbsp;
+    <a href="https://carbonpanel.dev/">Explore the website</a> &nbsp; · &nbsp;
+    <a href="https://carbonpanel.dev/docs/">Documentation</a> &nbsp; · &nbsp;
+    <a href="https://github.com/athNdev/carbonpanel/releases">Releases</a> &nbsp; · &nbsp;
+    <a href="https://hub.docker.com/r/atharvnaphade/carbonpanel">Docker image</a>
+  </p>
 
   <p>
     <a href="https://github.com/athNdev/carbonpanel/actions/workflows/ci.yml"><img src="https://github.com/athNdev/carbonpanel/actions/workflows/ci.yml/badge.svg" alt="Continuous Integration" /></a>
+    <a href="https://github.com/athNdev/carbonpanel/releases"><img src="https://img.shields.io/github/v/release/athNdev/carbonpanel?include_prereleases&label=release&color=555555" alt="Latest release" /></a>
     <a href="LICENSE.MPL-2.0"><img src="https://img.shields.io/badge/license-MPL--2.0-555555" alt="License: MPL-2.0" /></a>
-    <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.26-555555" alt="Go 1.26" /></a>
-    <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/runtime-Docker-555555" alt="Docker" /></a>
   </p>
 
-  <p>
-    <a href="https://carbonpanel.dev/">Website</a> &bull;
-    <a href="https://carbonpanel.dev/docs/">Documentation</a> &bull;
-    <a href="docs/design-system/index.html">Design system</a> &bull;
-    <a href="#quick-start">Quick start</a> &bull;
-    <a href="#features">Features</a> &bull;
-    <a href="https://github.com/athNdev/carbonpanel/issues">Issues</a>
-  </p>
 </div>
 
+[![Full Carbon Panel dashboard in dark mode with navigation, host resources and named Minecraft servers](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)
 
----
-
-# Source: README.md — Modpack Studio: create, export and share
-
-### Modpack Studio: create, export and share
-
-Create a modpack in one place: choose your Minecraft version and loader, search
-CurseForge and Modrinth for mods, and work with their dependencies. Export your
-pack in formats such as `.mrpack` and packwiz to share with friends or a community,
-or deploy it to a server.
+[Open the full-resolution dashboard ↗](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png) · [View it in light mode ↗](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
 
 
 ---
 
-# Source: README.md — Find datapacks and add them to your server
+# Source: README.md — Modpack Studio. Modpacks, made simple.
 
-### Find datapacks and add them to your server
+## Modpack Studio. Modpacks, made simple.
 
-Search and browse datapacks in the panel, then install them on your server. You
-can also upload your own ZIP and manage the packs in a world's datapacks directory.
-Pack-format warnings help identify compatibility issues.
+Bring your pack together, choose your export format, and get it ready to share
+with your players. **Modpack Studio** keeps the workflow in one place.
 
+- **Find your next addition.** Search Modrinth and CurseForge, choose versions,
+  and work through dependencies.
+- **Shape the pack.** Manage client and server sides, pin versions, and keep
+  overrides and configuration alongside your mods.
+- **Take it with you.** Export `.mrpack`, CurseForge or packwiz formats, share
+  with friends, or deploy to a server.
 
----
+[![Modpack Studio with installed mods, version and side settings, and export controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-studio.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-studio.png)
 
-# Source: README.md — Staged updates
-
-### Staged updates
-
-Prepare compatible configuration and content changes in one update batch. Choose
-the next restart, a scheduled time, or an idle window to apply them.
-
-Staging leaves the live server untouched. Applying a batch to a running server
-includes a restart. Review or discard staged changes before publishing them.
+[Explore Modpack Studio ↗](https://carbonpanel.dev/docs/guides/modpack-studio/)
 
 
 ---
 
-# Source: README.md — Sleep, freeze and wake on join
+# Source: README.md — Look after what you build.
 
-### Sleep, freeze and wake on join
+## Look after what you build.
+
+Give each server its own Docker container. Keep the console, live logs, files,
+backups and settings within reach. Run on a machine at home, a dedicated host,
+or compatible remote Docker nodes, all through one panel.
+
+[![Server overview in dark mode with the running status, rendered World View, resource telemetry and server tabs](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)
+
+[![Live server console with filtered startup logs and command controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-detail.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-detail.png)
+
+
+---
+
+# Source: README.md — Worlds, kept as revisions.
+
+### Worlds, kept as revisions.
+
+Keep a world snapshot as an immutable library revision, then review its
+provenance before binding it to a server.
+
+[![World Library list with a seeded real revision entry](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-library.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library.png)
+
+[![Immutable world revision with version, size and provenance](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-library-revisions.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library-revisions.png)
+
+
+---
+
+# Source: README.md — Look inside a world.
+
+### Look inside a world.
+
+Open a rendered map of a world in the panel, with real terrain tiles and the renderer's own pan and zoom controls.
+
+[![In-app World View with real rendered BlueMap terrain and renderer controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-world-view.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
+
+[View the full-resolution World View capture ↗](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
+
+
+---
+
+# Source: README.md — Decide who connects.
+
+### Decide who connects.
+
+Add a player to a server's allowlist before they have joined, with a typed,
+auditable action.
+
+[![Server Players tab showing an observed player and the allowlist controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
+
+
+---
+
+# Source: README.md — The next update. When you're ready.
+
+### The next update. When you're ready.
+
+Prepare compatible configuration and content changes in one batch. Review
+them together, then choose the next restart, a scheduled time or an idle window.
+Staging leaves the live files alone; applying to a running server includes a restart.
+
+[Read the update guide ↗](https://carbonpanel.dev/docs/guides/staged-updates/)
+
+
+---
+
+# Source: README.md — Small additions. New adventures.
+
+### Small additions. New adventures.
+
+Browse and install datapacks from the panel, or upload your own ZIP. Manage
+the packs in a world's datapacks directory, with pack-format warnings to help
+identify compatibility issues.
+
+[Explore datapacks ↗](https://carbonpanel.dev/docs/guides/server-datapacks/)
+
+
+---
+
+# Source: README.md — Let quiet worlds rest.
+
+### Let quiet worlds rest.
 
 Choose how an empty server rests:
 
-| Mode | What it does |
-| --- | --- |
-| Native pause | Stops ticking on supported Minecraft versions while retaining memory. |
-| Freeze | Suspends the process in memory on supported hosts. |
-| Deep sleep | Stops the JVM to release its memory; a player connection triggers a wake. |
+| Mode         | What it does                                                              |
+| ------------ | ------------------------------------------------------------------------- |
+| Native pause | Stops ticking on supported Minecraft versions while retaining memory.     |
+| Freeze       | Suspends the process in memory on supported hosts.                        |
+| Deep sleep   | Stops the JVM to release its memory; a player connection triggers a wake. |
 
 The panel and proxy continue using their own resources. Cold starts take time,
 and a player may need to retry while a server becomes ready. Support and setup
 depend on the server version, host and idle-mode configuration.
+
+[How sleep and wake work ↗](https://carbonpanel.dev/docs/guides/sleep-and-wake/)
+
+<details>
+<summary><strong>A closer look: dashboard and modpack library</strong></summary>
+
+
+---
+
+# Source: README.md — Dashboard in light mode
+
+### Dashboard in light mode
+
+![Full Carbon Panel dashboard in light mode with navigation, server state and host resources](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
+
+
+---
+
+# Source: README.md — A home for your packs
+
+### A home for your packs
+
+![Modpack browser with provider filters and real catalog results](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-modpacks.png)
+
+</details>
+
+<sub>UI captures come from a packaged build in an isolated installation with seeded review data. Images are published to a dedicated `showcase-assets` branch so these URLs stay stable; [capture notes, manifest and source revision](assets/showcase/README.md).</sub>
+
+
+---
+
+# Source: README.md — Considered down to the controls.
+
+### Considered down to the controls.
+
+Quiet surfaces, clear states and a shared set of foundations.
+[Explore the Carbon design system ↗](https://carbonpanel.dev/design-system/)
 
 
 ---
@@ -105,22 +210,35 @@ depend on the server version, host and idle-mode configuration.
 
 ## Features
 
-| Area | Included capabilities |
-| --- | --- |
-| Server management | Vanilla, Paper, Purpur, Fabric, Quilt, Forge, NeoForge, Bedrock and more; per-server containers and resource limits. |
-| Player routing | Hostname-aware proxy routing, Velocity forwarding, PROXY protocol and Bedrock UDP support. |
-| Modpacks and content | Create and share modpacks in multiple formats; search for and add datapacks. |
-| Updates and scheduling | Staged configuration/content batches, scheduled or idle apply windows, task chains and webhooks. |
-| Everyday operations | Live console and RCON, file browsing/editing, archive handling and resumable transfers. |
-| Backups | World-aware server backups, retention and S3-compatible offsite storage. |
-| Your machines | Place servers on compatible local or remote Docker nodes and manage them through one panel. |
-| Access | Local accounts, roles and server-scoped permissions, OIDC, API tokens and an audit log. |
-| Integrations | Protocol Buffers, Connect RPC/gRPC, an API reference and Prometheus metrics. |
+| Area                   | Included capabilities                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Server management      | Vanilla, Paper, Purpur, Fabric, Quilt, Forge, NeoForge, Bedrock and more; per-server containers and resource limits. |
+| Player routing         | Hostname-aware proxy routing, Velocity forwarding, PROXY protocol and Bedrock UDP support.                           |
+| Modpacks and content   | Create and share modpacks in multiple formats; search for and add datapacks.                                         |
+| Updates and scheduling | Staged configuration/content batches, scheduled or idle apply windows, task chains and webhooks.                     |
+| Everyday operations    | Live console and RCON, file browsing/editing, archive handling and resumable transfers.                              |
+| Backups                | World-aware server backups, retention and S3-compatible offsite storage.                                             |
+| Your machines          | Place servers on compatible local or remote Docker nodes and manage them through one panel.                          |
+| Access                 | Local accounts, roles and server-scoped permissions, OIDC, API tokens and an audit log.                              |
+| Integrations           | Protocol Buffers, Connect RPC/gRPC, an API reference and Prometheus metrics.                                         |
 
-Carbon Panel is under active development. The website documentation displays its
-exact application commit, labelled as a development snapshot. Check
-[the documentation version](https://carbonpanel.dev/docs/versions/) against
-your installation when following a guide.
+
+---
+
+# Source: README.md — Release channels
+
+## Release channels
+
+Carbon Panel publishes two image channels from the same source.
+
+- **Stable** — `:latest` follows tested releases. Pin an immutable version tag
+  for an exact release; see the [Stable documentation](https://carbonpanel.dev/docs/)
+  and [releases](https://github.com/athNdev/carbonpanel/releases).
+- **Nightly** — `:nightly` follows qualified main builds as a preview and may
+  contain changes ahead of Stable; see the [Nightly documentation](https://carbonpanel.dev/docs/nightly/).
+
+The Current Stable shown on the Docker Hub page comes from the verified release
+contract.
 
 
 ---
@@ -132,12 +250,22 @@ your installation when following a guide.
 For the full walkthrough, see
 [Docker Compose setup](https://carbonpanel.dev/docs/getting-started/docker-compose/).
 
+Prefer a prebuilt download? [GitHub Releases](https://github.com/athNdev/carbonpanel/releases)
+provides versioned archives for Linux, macOS and Windows.
+See [release downloads and checksum verification](docs/releases.md) and the
+[release history and tag migration](docs/release-history.md): product releases
+use `carbonpanel-vMAJOR.MINOR.PATCH` tags, while plain `v*` tags remain the
+separate Go/module domain. [Releases](https://github.com/athNdev/carbonpanel/releases)
+publishes the current Stable version and upgrade notes; check the
+[documentation version](https://carbonpanel.dev/docs/versions/) before following
+a guide. Prereleases never move `latest` or a minor alias.
+
 
 ---
 
-# Source: README.md — 1. Download the repository and build the image
+# Source: README.md — 1. Download the repository and build or pull the image
 
-### 1. Download the repository and build the image
+### 1. Download the repository and build or pull the image
 
 Requires Docker with Linux containers and Docker Compose.
 
@@ -145,6 +273,13 @@ Requires Docker with Linux containers and Docker Compose.
 git clone https://github.com/athNdev/carbonpanel.git
 cd carbonpanel
 docker build -f docker/Dockerfile.carbon-panel -t carbon-panel:latest .
+```
+
+Or pull the published multi-architecture image from
+[Docker Hub](https://hub.docker.com/r/atharvnaphade/carbonpanel):
+
+```bash
+docker pull atharvnaphade/carbonpanel:latest
 ```
 
 
@@ -185,20 +320,76 @@ recreating containers.
 
 ---
 
+# Source: README.md — AI assistant integration (MCP)
+
+## AI assistant integration (MCP)
+
+Carbon Panel includes a read-first MCP stdio gateway for self-hosted panels.
+The gateway has its own versioned GHCR image and MCP Registry identity.
+
+**Public installation is pending.** Use the setup template once the registry
+has an exact version with a publicly pullable GHCR digest. The guide includes
+client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
+
+The gateway mounts the generated **218-tool combined catalogue**. The
+controller has 255 declared RPCs across 28 proto services and
+245 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 76 excluded operations
+and their equivalents where available.
+
+Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
+of the account that owns the API token. The compatibility matrix identifies
+the evidence for each published panel build. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx#compatibility-matrix)
+
+Copy this into your assistant once the public package is available.
+
+```text
+Connect my assistant to an authentication-enabled Carbon Panel using the
+official Carbon Panel MCP image.
+
+1. Look up io.github.athNdev/carbon-panel in the official MCP Registry. Pin its
+   exact version and GHCR sha256 digest. Stop if the listing or anonymous pull
+   is unavailable. Follow the guide's Docker setup for my operating system
+   (Windows, macOS or Linux).
+2. Use my existing panel. If I requested a new installation, follow the
+   Carbon Panel Stable installation guide and set up authentication on a
+   separate instance. Preserve all existing services, worlds and databases.
+   Ask before changing the installed panel version or channel.
+3. Use a dedicated account with servers:read for the chosen servers. Add
+   files:read or backups:read on those servers only if I need them. Use that
+   account's expiring dp_ API token through CARBONPANEL_TOKEN. Keep its value
+   out of arguments, logs and source control.
+4. Set CARBONPANEL_URL to a panel address reachable from the MCP container.
+   On a shared Compose bridge network use the service name, for example
+   http://carbon-panel:8080. Container loopback reaches the MCP process's
+   own container. Use no panel data mounts or Docker socket mounts.
+5. From the MCP network check /healthz, /readyz and /health/detail. Call
+   tools/list and then list_servers with the configured token. Report the
+   actual health and tool results. Use only read-only tools during the check.
+6. Use the guide's compatibility matrix for the recorded controller build.
+   If a call returns error.kind=capability_unavailable in structuredContent,
+   report the tool, procedure and minimum_panel_build.
+```
+
+
+---
+
 # Source: README.md — Documentation and help
 
 ## Documentation and help
 
-| You want to... | Start here |
-| --- | --- |
-| Understand the panel | [Introduction](https://carbonpanel.dev/docs/introduction/) |
-| Install it | [Docker Compose](https://carbonpanel.dev/docs/getting-started/docker-compose/) |
-| Configure it | [Configuration](https://carbonpanel.dev/docs/configuration/) and [config.example.yaml](config.example.yaml) |
-| Back up a server | [Server backups](https://carbonpanel.dev/docs/guides/backups/) |
-| Configure sign-in | [OIDC guides](https://carbonpanel.dev/docs/guides/oidc/keycloak/) |
-| Use the API | [API reference](https://carbonpanel.dev/docs/api/); authenticated requests are required for protected operations |
-| Resolve a problem | [Troubleshooting](https://carbonpanel.dev/docs/troubleshooting/) and [FAQ](https://carbonpanel.dev/docs/faq/) |
-| Check what the docs describe | [Documentation version](https://carbonpanel.dev/docs/versions/) |
+| You want to...               | Start here                                                                                                       |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Understand the panel         | [Introduction](https://carbonpanel.dev/docs/introduction/)                                                       |
+| Install it                   | [Docker Compose](https://carbonpanel.dev/docs/getting-started/docker-compose/)                                   |
+| Install on Proxmox           | [Proxmox guide (prepared CT preview / existing guest)](docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx) and [CT archive preview](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst) |
+| Connect an AI assistant      | [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx) (build-bound tool compatibility)     |
+| Configure it                 | [Configuration](https://carbonpanel.dev/docs/configuration/) and [config.example.yaml](config.example.yaml)      |
+| Back up a server             | [Server backups](https://carbonpanel.dev/docs/guides/backups/)                                                   |
+| Configure sign-in            | [OIDC guides](https://carbonpanel.dev/docs/guides/oidc/keycloak/)                                                |
+| Use the API                  | [API reference](https://carbonpanel.dev/docs/api/); authenticated requests are required for protected operations |
+| Resolve a problem            | [Troubleshooting](https://carbonpanel.dev/docs/troubleshooting/) and [FAQ](https://carbonpanel.dev/docs/faq/)    |
+| Check what the docs describe | [Documentation version](https://carbonpanel.dev/docs/versions/)                                                  |
 
 Operator references in this repository include
 [server operations](docs/runbook-server-operations.md),
@@ -218,8 +409,11 @@ addresses and world data out of public reports.
 ## Development
 
 The backend is Go; the console is SvelteKit with Bun. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for contribution and verification guidance.
+[the contributing guide](https://carbonpanel.dev/docs/contributing/) for contribution and verification guidance.
 Current CI uses Go 1.26 and Bun 1.4.2.
+
+<details>
+<summary><strong>Build and run from source</strong></summary>
 
 Build the frontend before compiling a binary that embeds it:
 
@@ -238,6 +432,11 @@ bun run dev
 
 The development frontend runs at <http://localhost:5174> and proxies API/RPC
 requests to the backend at <http://localhost:8080>.
+The default development profile binds to loopback. Use `bun run dev --lan` for
+intentional LAN exposure, and Ctrl+C to stop only that session's process trees.
+See [development commands](docs/development.md) for tool selection and shutdown.
+
+</details>
 
 
 ---
@@ -279,7 +478,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 # Carbon Panel System Architecture & Design Specification
 
-The shared UI design contract and token source for Panel and Cloud are in
+The UI design contract and token source for Carbon Panel are in
 [docs/design-system](docs/design-system/README.md). Existing pages are being
 migrated; this architecture overview does not imply complete adoption.
 
@@ -565,6 +764,25 @@ Carbon Panel supports a distributed, multi-node topology. The architecture disti
 - **Write scaling ceiling**: SQLite's single-writer model caps concurrent control-plane writes (server CRUD, task scheduling, RBAC changes) as node/server count grows.
 - **Deliberate decision (open)**: if multi-controller failover is a real near-term goal, `rqlite`/`dqlite` (Raft-replicated SQLite) are the minimal-change options, with `Litestream` continuous backup to object storage as a cheaper way to bound data loss from the existing single-writer setup; a full move to PostgreSQL is the more conventional path only if genuine multi-writer horizontal write scaling is needed. This decision is intentionally left open and should be revisited before controller HA becomes a requirement.
 
+
+---
+
+# Source: DESIGN.md — 4.5 Runtime, lifecycle and world-data seams
+
+### 4.5 Runtime, lifecycle and world-data seams
+
+Five internal seams concentrate node-to-daemon resolution, lifecycle ownership, idle-power policy, proxy route planning, and world-data snapshot/restore. Call sites must use these modules rather than re-implementing the same rules. The ADRs are authoritative for rationale; this table is the package map.
+
+| Seam | Package path | Owns | ADR |
+| :--- | :--- | :--- | :--- |
+| Locator | `internal/docker/locator.go` | One node-addressed adapter from a logical node to a Docker client or command executor, with typed fail-closed errors (`ErrUnknownNode`, `ErrNoClient`). Never `(nil, nil)`. | [0004-docker-locator](docs/adr/0004-docker-locator.md) |
+| Lifecycle handle | `internal/docker/transition.go` | One `Transition` claim: `TryBeginServerTransition` returns the handle; only that handle can `Release()`, and release is idempotent. | [0005-lifecycle-transitions](docs/adr/0005-lifecycle-transitions.md) |
+| Idle-power module | `internal/docker/idle.go` | Shared idle tracker, mode data and sweep runner. Freeze and deep sleep are `idleMode` values, not a second manager copy. | [0006-idle-modes-are-data](docs/adr/0006-idle-modes-are-data.md) |
+| Route PlanFor | `internal/proxy/plan.go` | Pure `PlanFor` over already-observed server, node and listener views. The proxy manager applies plans; it does not encode route policy under the lock. | [0004-proxy-route-plans](docs/adr/0004-proxy-route-plans.md) |
+| Worldstore | `internal/worldstore` | Quiesce, manifest snapshot, backup and journaled restore of world data. Default scheduled backups and restores use this seam. | [0004-world-data-seam](docs/adr/0004-world-data-seam.md) |
+
+`internal/docscheck` fails CI when a path in this table is renamed or deleted, or when DESIGN.md drops the citation.
+
 ---
 
 
@@ -727,7 +945,7 @@ flowchart LR
     subgraph CD ["Automated Image Publishing"]
         QEMU["Set up QEMU"]
         Buildx["Buildx Multi-Arch\n(linux/amd64, linux/arm64)"]
-        Push["Push to Docker Hub\n(athndev/carbon-panel)"]
+        Push["Push to Docker Hub\n(atharvnaphade/carbonpanel)"]
     end
 
     Tag["Git Tag v*"] --> REL["Release Workflow (release.yml)"]
@@ -737,7 +955,7 @@ flowchart LR
     end
 ```
 
-- **`ci.yml` — Backend Test Suite**: runs on every push to `main` and every PR into `main` against **Go 1.25.0**. It runs the full backend test suite (`make test`, i.e. `go test ./...`), so CI, the Makefile, and local dev all agree on what "the test suite" means. It also runs `go vet ./...` and `golangci-lint` (scoped to new/changed code via `only-new-issues`, since the codebase has a pre-existing baseline of findings that are out of scope to fix en masse).
+- **`ci.yml` — Backend Test Suite**: runs on every push to `main` and every PR into `main` against **Go 1.25.0**. It runs the full backend test suite (`make test`, i.e. `go test ./...`), so CI, the Makefile, and local dev all agree on what "the test suite" means. It also runs `go vet ./...` and `golangci-lint` (scoped to changed lines via `--new-from-rev` against the PR base SHA or the previous push commit, since the codebase has a pre-existing baseline of findings that are out of scope to fix en masse).
 - **`ci.yml` — Proto Lint**: runs `buf lint` against the proto schemas.
 - **`ci.yml` — Frontend Quality Gate**: runs `bun install --frozen-lockfile`, `bun run check` (SvelteKit/TS type diagnostics), `bun run test` (Bun's built-in test runner over `src/**/*.test.ts`), and `bun run build` (production Vite build).
 - **`cd.yml` — Docker Hub CD**: builds and pushes a multi-arch (`linux/amd64`, `linux/arm64`) image via Buildx with GHA layer caching. For pushes to `main` it now triggers on `workflow_run` of `ci.yml` (only when the CI run was a push to `main` that **succeeded**), so a broken `:latest` image can no longer be published from a commit that failed CI. Tag pushes (`v*`) and manual `workflow_dispatch` still publish directly.
@@ -870,7 +1088,7 @@ As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `int
 
 services:
   carbon-panel:
-    image: carbon-panel:latest
+    image: atharvnaphade/carbonpanel:latest
     container_name: carbon-panel
     restart: unless-stopped
 
@@ -902,6 +1120,19 @@ services:
       # environment variable to keep in sync. Startup refuses to run if the data
       # directory is not mounted or not writable, instead of writing worlds into
       # the container's own filesystem.
+      #
+      # `docker compose down` (without --volumes) stops and removes the panel
+      # container and leaves these host bind mounts in place. Worlds and the
+      # controller SQLite file stay on the host. Recreating the container does
+      # not delete them. Do not add `down -v` to routine scripts.
+      # Before an image upgrade, snapshot the database with
+      # scripts/snapshot-panel-db.sh --data-dir <host-data-path>; restore by
+      # copying that file back onto carbon-panel.db with the panel stopped.
+      # Recreate onto a newer image with scripts/compose-upgrade.sh (dry-run
+      # by default; --apply snapshots then `docker compose up -d --pull always`).
+      # A failed snapshot stops before compose up. Copy-back rollback is
+      # scripts/compose-upgrade-rollback.sh (not a volume prune).
+      # Helm and Terraform are not shipped in this repository.
       - /opt/carbon-panel/data:/app/data
       - /opt/carbon-panel/backups:/app/backups
       - /tmp/carbon-panel:/app/tmp
@@ -958,11 +1189,14 @@ server:
   read_timeout: 15
   write_timeout: 15
   idle_timeout: 60
-  user_agent: "CarbonPanel/1.0 (github.com/athNdev/carbon-panel)"
+  user_agent: "CarbonPanel/1.0 (github.com/athNdev/carbonpanel)"
   # Trust X-Forwarded-Host for the WebSocket origin check only behind a proxy you control.
   trust_proxy: false
   # Extra browser origins allowed to open the console. Empty keeps same-host only.
   # allowed_origins: ["https://panel.example.com"]
+  # Reject WebSocket upgrades without an Origin header. Keep false for CLI/native
+  # clients; browsers always send Origin, so browser-only installs can enable it.
+  require_ws_origin: false
 
 # Database configuration
 database:
@@ -997,6 +1231,11 @@ docker:
   # startup. Disabled by default: they are reported and left running (quarantined),
   # and containers from another installation are never touched.
   reconcile_purge_orphans: false
+  # Opt-in strict image provenance (B-09). The resolved registry digest is
+  # recorded for every image regardless; enabling this makes an unpinned
+  # Minecraft tag fail runtime preflight instead of only warning. Existing
+  # tag-based version selection keeps working while this stays false.
+  require_pinned_digests: false
 
 # Storage configuration
 storage:
@@ -1009,6 +1248,10 @@ storage:
   # writes outside /data). It never bounds the world: /data is a bind mount and
   # is measured, not quota-limited. Leave 0 for no cap.
   container_writable_mb: 0
+  # Panel admission: refuse StartServer/create when measured world bytes meet
+  # or exceed this many MiB. 0 disables. Not an xfs/project or volume quota,
+  # and not the writable-layer cap above.
+  world_quota_mb: 0
   # S3-compatible offsite backup upload (MINE-138). Credentials can also come
   # from env: CARBONPANEL_STORAGE_S3_ACCESS_KEY / CARBONPANEL_STORAGE_S3_SECRET_KEY.
   s3:
@@ -1033,17 +1276,31 @@ auth:
     enabled: true  # Enable local
     allow_registration: false  # Allow new users to register themselves via login
 
-  # OIDC authentication (login via OIDC-compliant provider, ie: keycloak, authelia, authentik, etc.)
+  # OIDC authentication (standards-based confidential RP: Authorization Code + PKCE S256).
+  # Provider profiles/examples: oidc/ and docs guides for Keycloak, Authelia, Okta, authentik, Google, Discord.
   oidc:
     enabled: false
-    issuer_uri: ""  # OIDC Provider url (ie: http://authelia.local:9091, http://localhost:8180/realms/carbon-panel, etc.)
-    client_id: ""  # Client ID registered with your OIDC (like "carbon-panel")
-    client_secret: ""  # Client secret registered with your OIDC
-    redirect_url: ""  # Where OIDC sends users after login (ie: "http://localhost:8080/api/v1/auth/oidc/callback")
+    # Exact issuer URL as published by provider discovery; must match the ID token iss claim.
+    issuer_uri: ""  # e.g. https://dev-123456.okta.com/oauth2/default or https://auth.example.com/application/o/carbon-panel/
+    client_id: ""  # Client ID registered with your OIDC provider
+    client_secret: ""  # Client secret registered with your OIDC provider
+    # Exact redirect URI registered with the provider. Carbon Panel callback: /api/v1/auth/oidc/callback
+    # (session token is redeemed via one-time POST /api/v1/auth/oidc/exchange, never placed in a URL).
+    redirect_url: ""  # e.g. https://panel.example.com/api/v1/auth/oidc/callback
     scopes: ["openid", "profile", "email"]
-    role_claim: "groups"  # The token claim that contains the user's groups (usually "groups")
-    role_mapping: {}  # Mapping to groups if they arent the same name as carbon-panel's (ie: {"my-admins": "admin", "my-users": "user"})
-    skip_tls_verify: false  # Skip TLS certificate verification (for self-signed certs)
+    # Role claim value may be a string, string array, or JSON-encoded string array.
+    role_claim: "groups"  # Claim containing group/role values to evaluate (usually "groups")
+    # Mapping keys are matched case-insensitively against claim values.
+    role_mapping: {}  # e.g. {"carbon-admins": "admin", "carbon-users": "user"}
+    reject_unmapped: false  # If true, deny login when no mapped roles are resolved
+    skip_tls_verify: false  # Development only with explicit process escape hatch; prefer valid TLS
+    # Optional hardening defaults (do not put real secrets here)
+    allowed_signing_algs: ["RS256", "ES256"]  # HS256 requires explicit opt-in; verify JWKS-less/client-secret verification separately
+    default_roles: []  # Roles for a brand-new SSO identity or defaults_only policy; never admin
+    absent_claim_policy: "deny"  # deny (revoke OIDC-sourced roles) or defaults_only; no keep_previous
+    # Raw claim values only apply with explicit opt-in and never grant privileged role names.
+    allow_raw_claim_roles: false
+    cookie_secure: false  # Set true behind a TLS-terminating proxy; forwarded headers are never trusted as proof of TLS
 
 # Upload configuration
 upload:
@@ -1051,6 +1308,29 @@ upload:
   default_chunk_size: 5242880  # 5MB default chunk size (client can override)
   max_chunk_size: 10485760  # 10MB max chunk size (server enforced)
   max_upload_size: 0  # Max total upload size in bytes (0 = unlimited)
+
+# Outbound egress policy. Provider APIs use a fixed provider allowlist and
+# webhook receivers are an operator-managed list; neither is affected here.
+# Remote archive URLs are user-supplied, so private RFC1918 targets are refused
+# by default. Set the flag only for a trusted LAN archive host you control.
+# Loopback and cloud-metadata (link-local) targets stay blocked regardless.
+security:
+  allow_private_archive_egress: false
+
+# Explicit opt-in HTTP(S) proxy for the ModOnlineManager provider clients:
+# Modrinth/Hangar/CurseForge browse and plugin/mod downloads. Leave empty to
+# keep the historical direct provider client, which still honours
+# HTTP_PROXY/HTTPS_PROXY exactly as it did before this key existed. When set,
+# those clients use only this endpoint and do not consult the environment proxy
+# variables. The URL may contain proxy credentials and is never logged. Only
+# this endpoint is exempt from the dial guard; every destination still passes
+# the provider egress policy. The proxy resolves each destination again, so use
+# a proxy and resolver that return stable addresses for the same hostname.
+# Other provider-adjacent clients (Fabric optimization lookup, packwiz,
+# loader metadata, datapack downloads) are not routed by this key yet; see
+# ADR 0043.
+# Environment: CARBONPANEL_PROVIDER_EGRESS_PROXY_URL
+provider_egress_proxy_url: ""
 
 # Module configuration
 module:
@@ -1061,6 +1341,7 @@ module:
 # Proxy configuration - ENABLE THIS FOR MINECRAFT ROUTING
 proxy:
   enabled: true
+  bind_host: "" # Empty = all interfaces. Local development uses 127.0.0.1.
   base_url: "mc.example.com" # Your domain for Minecraft servers
   listen_port: 25565 # Primary port to listen on (can also use 443)
   listen_ports: [25565] # Multiple ports to listen on (listen_port will be added if not present)
@@ -1073,22 +1354,34 @@ proxy:
   # Minimum gap between handshakes from one IP on the Gate listen port.
   # Status and login share the budget. 0 disables. Play sessions stay up.
   login_ratelimit_ms: 3000
+  # Only these source ranges may send inbound PROXY protocol v2 headers with a
+  # real player IP. Empty trusts no one; configure your load balancer's CIDR.
+  trusted_proxy_cidrs: []
 
 # Example usage:
 # With proxy enabled and base_url set to "mc.example.com":
-# - Server named "survival" → Connect via: survival.mc.example.com:25565
-# - Server named "creative" → Connect via: creative.mc.example.com:25565
-# - Server named "modded" → Connect via: modded.mc.example.com:25565
+# - Server named "survival" â†’ Connect via: survival.mc.example.com:25565
+# - Server named "creative" â†’ Connect via: creative.mc.example.com:25565
+# - Server named "modded" â†’ Connect via: modded.mc.example.com:25565
 #
 # All servers use the same port (25565) and are routed based on hostname!
 # 
 # DNS Setup Required:
-# Add a wildcard DNS record: *.mc.example.com → Your server's IP
+# Add a wildcard DNS record: *.mc.example.com â†’ Your server's IP
 # Or add individual A records for each server subdomain
 
 
 # Minecraft server global configuration defaults
 minecraft:
+  # Direct moderation connections are scoped to a server ID and its current node.
+  # Use the panel's server ID as the key. Set the named secret in the controller
+  # environment. Unconfigured servers use their node-scoped exec fallback.
+  # player_endpoints:
+  #   your-server-id:
+  #     node_id: default
+  #     management_url: wss://minecraft-node.example.invalid:25585
+  #     management_secret_env: EXAMPLE_SERVER_MANAGEMENT_SECRET
+  #     rcon_host: minecraft-node.example.invalid  # optional direct RCON
   reset_global: false
   global_config: # Specifying any of these settings will override the global config default when it is first made, or existing if `reset_global` is `true`
     # JVM Configuration
@@ -1258,6 +1551,30 @@ minecraft:
     existingWhitelistFile: "SYNC_FILE_MERGE_LIST"
     enforceWhitelist: false
 
+# First-class world viewing (ADR 0015).
+# Empty by default: every world reports ABSENT/onboarding rather than probing a
+# guessed renderer port. The panel proxies renderer assets on its own origin;
+# never publish a renderer port publicly or widen container privileges.
+# world_view:
+#   allowed_hosts: []  # node-local hosts permitted for REMOTE nodes only
+#   endpoints:
+#     # Local node: host must be 127.0.0.1 or ::1 (sidecar, loopback only).
+#     - node_id: ""
+#       server_id: ""
+#       kind: "bluemap"          # bluemap | squaremap | dynmap | static
+#       host: "127.0.0.1"
+#       port: 8100
+#       base_path: "/"
+#       health_path: "/"
+#       player_feed: false       # opt-in; only then is the players capability advertised
+#     # Remote node: host must be in allowed_hosts and be local to that node.
+#     - node_id: "node-2"
+#       server_id: ""
+#       kind: "bluemap"
+#       host: "node-2.internal"
+#       port: 8100
+#       base_path: "/"
+
 # Logging configuration
 logging:
   enabled: true
@@ -1274,11 +1591,11 @@ logging:
 
 # Carbon design system
 
-This is the shared design contract for Carbon Panel and Carbon Cloud. It is
-grounded in their existing IBM Carbon-derived visual language, not Claude's
-branding. The goal is to let people and coding agents inspect, use and evolve
-the same foundations across both products. The [research](research.md) explains
-the reference workflow and source evidence.
+This is the design contract for Carbon Panel. It is grounded in the panel's
+existing IBM Carbon-derived visual language, not Claude's branding. The goal is
+to let people and coding agents inspect, use and evolve the same foundations
+across the application. The [research](research.md) explains the reference
+workflow and source evidence.
 
 
 ---
@@ -1291,10 +1608,10 @@ the reference workflow and source evidence.
    designing a screen. Use existing components before adding new ones.
 2. The canonical machine-readable values are in
    [tokens.css](../../web/carbon-panel/src/lib/design-system/tokens.css).
-   Both applications load those values; Cloud carries a verified snapshot.
+   The panel application and the standalone homepage load those values.
 3. Open the standalone [design-system homepage](index.html), or serve the
    repository root with a static HTTP server and visit /docs/design-system/.
-   It is independent of either application's runtime and authentication.
+   It is independent of the application's runtime and authentication.
    Its example controls are illustrative, not the actual Svelte components.
 4. For a new design, record the screen's purpose, primary task, users and
    permissions, content, states, responsive behavior and keyboard path. Review
@@ -1312,8 +1629,8 @@ the reference workflow and source evidence.
 - **Control with consequences:** make the primary next step clear; explain
   destructive, long-running, billable and permission-sensitive operations.
 - **Consistent foundations, appropriate density:** use the same roles and
-  interaction rules across the self-hosted panel and managed console. A
-  compact table and a mobile form can use different layouts.
+  interaction rules across the panel. A compact table and a mobile form can
+  use different layouts.
 - **Accessible by default:** keyboard, contrast, text alternatives, reduced
   motion and understandable feedback are requirements, not a final polish.
 - **Earn complexity:** reuse a primitive when its behavior fits; extend the
@@ -1335,12 +1652,20 @@ and warning also have text roles. Status tags have dedicated foreground and
 background pairs. Do not convey meaning by color alone. Charts must use labels
 or patterns as well as color and provide a text alternative.
 
-The source provides light and dark palettes. Panel supports both. Cloud
-currently starts with the dark class and does not expose a theme picker; its
-light palette is a foundation for future work, not a claim that Cloud's pages
-have been qualified in light mode. A preview may use data-carbon-theme on a
-container; application themes use the root dark class. Test contrast in the
-actual adjacent surfaces, including hover, selection and focus states.
+Text fields and selects use a quiet field surface and a two-pixel gray edge.
+Hover strengthens the edge. Keyboard focus adds an outer outline that remains
+visible alongside an invalid field’s error edge. Read-only fields retain a
+dashed outline and selectable text. Disabled fields use the secondary surface.
+
+The system preference follows the operating system on first use and when its
+appearance changes. Explicit Light and Dark choices persist in this browser
+and take precedence over the OS. The panel's display preference owner applies
+the effective palette to both the root dark class and `data-carbon-theme`.
+Without JavaScript or a system color preference the underlying tokens use
+dark. Themes can also be previewed on a container with `data-carbon-theme`.
+The CSS fallback is written as `:where(:root)` to yield to those previews.
+Test contrast in the actual adjacent surfaces, including hover, selection and
+focus states.
 
 
 ---
@@ -1349,15 +1674,22 @@ actual adjacent surfaces, including hover, selection and focus states.
 
 ### Type, spacing and geometry
 
-IBM Plex Sans is the interface face and IBM Plex Mono is for code, addresses,
+Inter is the interface face and JetBrains Mono is for code, addresses,
 logs and stable-width technical values. Keep prose in sans and use tabular
 figures for changing metrics. Use normal case for labels; do not put long
 descriptions in all caps. Provide sensible system fallbacks.
+
+Eyebrow kickers are the one place all-caps is correct: 12 px JetBrains Mono,
+uppercase, 0.04em tracking (the `.mono-label` utilities, with `-strong` and
+`-accent` variants). Use them to name sections, tiles and table groups, never
+for sentences.
 
 The shared spacing steps are 4, 8, 12, 16, 24, 32 and 48 CSS pixels
 (expressed as rem). Group related items more tightly than unrelated sections.
 Control heights are 32, 40, 48 and 64 pixels. Prefer the 40-pixel default; a
 compact control must still satisfy the target-size and spacing rules. The
+stored compact-density preference tightens the control-height and spacing
+tokens (`data-carbon-density`); layouts must survive both densities. The
 current system uses square corners, thin structural borders and restrained
 elevation. Match nested spacing and avoid decoration that competes with status
 or actions. These are current defaults and may be revised centrally.
@@ -1406,7 +1738,8 @@ Shared duration and easing tokens define the existing fast, restrained motion
 language. Animate only properties that change; feedback should remain clear
 without animation. Respect prefers-reduced-motion, including route transitions,
 spinners and loading skeletons. A user should never have to wait for a
-decorative animation before proceeding.
+decorative animation before proceeding. The stored reduced-motion preference
+(`data-carbon-motion`) mirrors the media-query kill-switch; test both paths.
 
 
 ---
@@ -1442,24 +1775,28 @@ decorative animation before proceeding.
 
 ## Component inventory
 
-| Need | Panel implementation | Cloud implementation | Contract |
-| --- | --- | --- | --- |
-| Action | CarbonButton | Button | One primary action per task; distinguish secondary and destructive actions. A disabled/loading control must not execute. Labels stay on one line; icon and label are centred with a fixed gap. |
-| Page header | CarbonPageHeader | PageHeader | One title, optional tag, short description and right-aligned actions. The page shell owns the outer gutter; routes do not add their own page padding. |
-| Surface | CarbonTile | Tile | Group related content; a whole tile is interactive only when its destination is clear and keyboard-operable. |
-| Status | CarbonTag | Tag | Include a readable state label; color is supplemental. |
-| Text input | CarbonTextInput / CarbonSelect | Field plus native control | Label, hint, invalid state and error association; retain entered data on recoverable errors. |
-| Table | CarbonDataTable | DataTable | Semantic headers, responsive overflow, honest loading/empty/error states, raw-value sorting. |
-| Dialog | CarbonModal / CarbonConfirm | Modal | Name, focus lifecycle, keyboard support and an explicit cancellation path. Confirm irreversible actions. |
-| Navigation | CarbonShell / CarbonTabs / CarbonBreadcrumbs | AppShell / Tabs | Identify current location and keep navigation predictable; do not expose inaccessible actions as usable. |
-| Feedback | CarbonInlineLoading / CarbonErrorState / CarbonEmptyState | LoadError / EmptyState / Toast | Explain what happened, whether data may be stale, and the next available step. |
+| Need | Implementation | Contract |
+| --- | --- | --- |
+| Action | CarbonButton | One primary action per task; distinguish secondary and destructive actions. Kinds are primary, secondary, tertiary, ghost and danger. Tertiary and ghost stay quiet: accent text, transparent border, hover layer. A disabled/loading control must not execute. Labels stay on one line; icon and label are centred with a fixed gap. |
+| Page header | CarbonPageHeader | One title, optional tag, short description and right-aligned actions. The page shell owns the outer gutter; routes do not add their own page padding. |
+| Surface | CarbonTile | Group related content; a whole tile is interactive only when its destination is clear and keyboard-operable. Metric tiles share one hierarchy: sans semibold uppercase label, one large value, footer strip above a divider. Dividers sit above footers, never under headers. |
+| Status | CarbonTag | Include a readable state label; color is supplemental. |
+| Text input | CarbonTextInput / CarbonSelect | Label, hint, invalid state and error association; retain entered data on recoverable errors. |
+| Table | CarbonDataTable | Semantic headers, responsive overflow, honest loading/empty/error states, raw-value sorting. |
+| Dialog | CarbonModal / CarbonConfirm | Name, focus lifecycle, keyboard support and an explicit cancellation path. Confirm irreversible actions. |
+| Navigation | CarbonShell / CarbonTabs / CarbonBreadcrumbs | Identify current location and keep navigation predictable; do not expose inaccessible actions as usable. Tab selection uses an accent bar that paints above the active tab background; tabs support arrow-key travel. |
+| Feedback | CarbonInlineLoading / CarbonSpinner / CarbonErrorState / CarbonEmptyState | Explain what happened, whether data may be stale, and the next available step. |
+| Pending changes | CarbonFloatingActionBar | One save/undo surface per page while registered sections hold unsaved edits; chips deep-link to their section. Refusing a gated action shakes the bar and names the sections in a toast; the shake is inert under reduced motion and the toast and announcement carry the reason. |
 
 These are separate Svelte implementations, not a shared component package.
-Their props and behavior are not interchangeable. The tokenized Panel button,
-tile, input and tag and Cloud button/tag are initial adoption points. Many
-older Panel views and primitives still contain literal colors; changing a token
-will not yet update those literals. Cloud has its own component-level choices
-and external font loading. Audit and migrate each surface before claiming
+Their props and behavior are not interchangeable. The tokenized button, tile,
+input and tag are initial adoption points. Many older views and primitives still
+contain literal colors; changing a token will not yet update those literals.
+Known remaining literals include the ServerLifecycleActions landing fragment's
+deepsleep purple (`#8a3ffc`, hover `#6929c4`), its start-server green
+(`#198038`, hover `#0e6027`) and its warning hover (`#d2a106`) — none of
+which have a both-theme token equivalent — plus the terminal palettes in the
+console and module-log views. Audit and migrate each surface before claiming
 complete propagation or theme/accessibility conformance.
 
 
@@ -1479,6 +1816,12 @@ complete propagation or theme/accessibility conformance.
 - **Tables and lists:** separate initial loading, no results, a truly empty
   collection, partial results and a failed request. Explain truncation,
   pagination and stale data. Keep per-row actions labelled.
+- **Selection and context menus:** reserve the accent-border space so selecting
+  a row never shifts the layout. Selection survives hover with a distinct shade,
+  right-clicking a row selects it before the menu opens, and menu actions apply
+  to the visible selection. A row click moves keyboard focus to the list so
+  arrow keys work immediately; keep the focused row in view and let Escape
+  dismiss the menu.
 - **Search and filtering:** label the field, describe active filters and allow
   each filter to be removed. Distinguish no matches from a failed request and
   avoid changing focus unexpectedly as results update.
@@ -1497,16 +1840,17 @@ complete propagation or theme/accessibility conformance.
 - **Destructive or expensive actions:** name the affected resource and
   consequences, require proportionate confirmation and make cancellation easy.
   Do not imply completion until the backend confirms it.
+- **Blocked actions:** refuse a gated action in one motion — shake the floating
+  action bar, announce the reason politely, and toast the sections that must be
+  saved or undone. Shake is reserved for that refusal; it never decorates
+  validation errors, and under reduced motion it is inert while the toast and
+  announcement carry the reason.
 - **Server health and metrics:** label units, timestamps and source. A missing
   metric is unavailable, not zero; distinguish disconnected, stale and
   stopped. Use shape/text in addition to color for state.
 - **Files, worlds and backups:** explain overwrite, restore and deletion
   consequences; preserve user data and surface errors without hiding partial
   results. Follow the product's actual data-safety rules.
-- **Cloud tenancy and billing:** always make the active organization and
-  authorization context clear. Display only authoritative prices, capacity,
-  charges and dates; if unknown, say so. Never imply a frontend control grants
-  authorization.
 - **Content:** use direct sentence-case labels and verbs; avoid unexplained
   acronyms. Dates, numbers and units must be localizable. Keep error detail
   useful without revealing credentials or private infrastructure.
@@ -1524,17 +1868,10 @@ complete propagation or theme/accessibility conformance.
 2. Update the Panel source and standalone homepage, run its frontend checks and tests,
    and review the result. Record a breaking change and migration instructions
    when a role or component contract changes.
-3. Update Cloud's committed snapshot using its documented sync script. The
-   script can compare an explicitly selected source file during paired branch
-   work or fetch a full upstream commit after publication. Its lock records the
-   content digest; ordinary Cloud builds and tests need no Panel checkout or
-   network. A local digest check detects modifications to the snapshot; an
-   explicit upstream comparison is needed to detect a newer upstream version.
-4. Verify affected screens in both applications, including keyboard, error,
+3. Verify affected screens in the application, including keyboard, error,
    loading, reduced-motion, theme and narrow-screen states. Tokens alone do
    not propagate through hard-coded colors or prove behavioral equivalence.
-5. Review changes together across the two repositories. Keep the independent
-   build and deployment boundaries intact.
+4. Review changes against the repository's build and deployment boundaries.
 
 
 ---
@@ -1546,7 +1883,7 @@ complete propagation or theme/accessibility conformance.
 The guide, source tokens and real components provide a portable starting point
 for a design system imported into a design tool. Anthropic documents a
 React-oriented code sync; Svelte support and a live round trip have not been
-verified for these repositories. If importing, inspect the resulting colors,
+verified for this repository. If importing, inspect the resulting colors,
 components and states, validate edits against this source, and bring approved
 changes back through the workflow above. Do not treat an imported or generated
 design as proof that the running applications have changed.
@@ -1633,9 +1970,10 @@ Status: Proposed
 
 ## Context
 
-Carbon Panel and Carbon Cloud have related Svelte interfaces but independently
-maintained color and interaction foundations. The products have separate
-repositories and Cloud must build and deploy without a Panel checkout.
+Carbon Panel's Svelte interface needs one maintained source for its color and
+interaction foundations. The design-system guide, canonical tokens, component
+source and standalone homepage serve different purposes and must not make the
+application build depend on a separate checkout or service.
 
 
 ---
@@ -1644,16 +1982,9 @@ repositories and Cloud must build and deploy without a Panel checkout.
 
 ## Decision
 
-The Panel repository owns the shared design-system guide and canonical CSS
-tokens in its frontend source. Both products consume the same token contract.
-The design-system homepage is a standalone repository asset, separate from
-both applications and their authentication or runtime builds.
-Cloud commits a content-hash-verified snapshot and a maintainer sync tool;
-Cloud's normal build and tests use only its own checkout. A sync can be checked
-against a selected source file during coordinated branch work or updated from a
-full upstream commit after it is published. The content hash identifies the
-exact snapshot; a source revision is recorded when available.
-
+The Panel repository owns the design-system guide and canonical CSS tokens in
+its frontend source. The design-system homepage is a standalone repository
+asset, separate from the application and its authentication or runtime builds.
 Components remain product-owned Svelte implementations until a separately
 reviewed shared-component distribution is justified. The guide documents their
 contracts and adoption gaps; a changed token affects only consumers that use it.
@@ -1666,687 +1997,12 @@ Existing direct color literals are migration debt, not evidence of propagation.
 
 ## Consequences
 
-- A reviewed token change must be propagated and verified in both products.
-- The local lock detects a modified snapshot but not an upstream update. An
-  explicit source comparison is needed to check for drift against upstream.
+- A reviewed token change must be verified in the affected application surfaces
+  and standalone homepage examples.
 - No package registry, sibling checkout, network access, or moving branch is a
-  dependency of a production build. The documented remote sync uses a full
-  commit SHA and only runs when a maintainer requests an update.
+  dependency of a production build.
 - Token and guide updates do not by themselves prove accessibility, visual or
   behavioral parity. Review actual affected screens and states.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md
-
-<!-- SPDX-License-Identifier: MPL-2.0 -->
-
-# Carbon Desktop product requirements and development plan
-
-**Status** · Draft for product and engineering review
-
-Carbon Desktop is a general-purpose Minecraft Java Edition launcher for Windows and Linux. Its goal is **feature parity with established Java launchers**. Players should be able to create and manage instances, choose game and mod-loader versions, install and update content, manage accounts and saves, and play singleplayer or multiplayer without connecting to a Carbon server.
-
-Carbon will also adopt quality-of-life features selected by the product owner. Cross-instance deduplication is a requirement: players should download and store identical mod files once while keeping each instance’s settings and saves independent. Carbon’s secure modpack sync is an additional capability for players who subscribe to a managed pack.
-
-Carbon Desktop’s screens and workflows will be designed from scratch using the carbonmine design system currently used by Carbon Panel, with shared desktop patterns for Windows and Linux.
-
-**Settled direction.** Build the Carbon-branded player UI in Svelte, with a Tauri desktop shell and a local Rust core. Carbon owns client sync, state and its own sandbox implementation. A separate Carbon workstream defines the sync protocol. Keep launcher engine reuse optional. Protect setup and game processes for personal, imported and managed instances. This document marks proposed sequencing, layouts and defaults where they remain open.
-
-Standalone play requires neither a Carbon account nor a registry subscription. Feature parity is a standing requirement across play, customization, portability, troubleshooting and recovery. Support will grow in measured increments across game versions, loaders, providers and platforms. The workflow inventory below is a starting point. A prototype or early release qualifies the workflows it actually demonstrates.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Players and product journeys
-
-## Players and product journeys
-
-| Who | What they need to do |
-| --- | --- |
-| Vanilla player | Sign in with an entitled Minecraft account, use the recommended current release, keep a local world, and join a friend's ordinary Java server. Create a separate test instance for an older release or snapshot and return to their usual game without disturbing their saves. |
-| Modded player | Choose a loader and version, discover or import a pack, add and update individual mods and visual packs, tune Java and memory, and troubleshoot a failure. Keep separate configurations for different play styles. |
-| Player moving launchers | Bring over selected instances, content, settings and worlds, review what transferred, and sign in afresh. Confirm the new copy plays before removing anything from the old launcher. |
-| Community player | Add a publisher's subscription to their existing library, review exact changes and requested access, and play a release that matches the server. Keep personal data and a path to recovery when the server changes versions. |
-| Pack author or community operator | Build, test and export a portable pack. Optionally publish an immutable player release and move a managed channel after reviewing the client-side files. Diagnose a player's failure from a willingly shared redacted report. Operate the registry independently of the game server and Carbon Panel if desired. |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Starting, returning and recovering
-
-### Starting, returning and recovering
-
-1. **Start with Play or Create instance.** A fresh install offers a clear vanilla path, an import path and a way to browse authorized content. Use the system browser for approved Microsoft sign-in, identify the selected Minecraft profile and explain problems with entitlement or provider availability. Choose a supported release, prepare approved game files and Java, then open a protected native game window. The player can create a world, close it and return to it later.
-2. **Build a library.** Create additional personal instances from a game version, loader, catalog pack, local archive or supported migration source. Preview content and required setup before importing. Clone an instance to experiment and choose which personal files, including saves, to copy. Select a saved multiplayer destination or launch to Minecraft's menu. The same instance can support single-player and an ordinary server, subject to its qualified game, account and network rules.
-3. **Come back to an installed instance.** Show the local library immediately, including the version installed and last result. Check for relevant catalog or managed updates in the background. Players can continue with the installed version when compatible and authorized. Review changes before an update that changes contents, loaders or grants. Keep library search and the current action available during long work.
-4. **Recover without rebuilding the library.** A failed install identifies the failing phase, affected file or dependency when known, and what the player can do. Allow retry, cancellation, repair and compatible rollback. An offline player can browse the library, view logs and use eligible installed content under the applicable offline policy. Preserve worlds, preferences and usable installed content through network failures, retries and app upgrades.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Launcher requirements and parity tracking
-
-## Launcher requirements and parity tracking
-
-The **initial supported launcher** should cover the everyday journeys below for an explicit, tested matrix. **Proposed sequencing** is to get vanilla and local instance lifecycle working first, add core modded and migration workflows before a supported launcher release, then expand combinations and advanced workflows incrementally. Carbon-managed delivery has a separate qualification path. Its private or public registry availability must not gate standalone work.
-
-| Workflow | Required outcome and representative comparison | Initial release evidence and remaining breadth |
-| --- | --- | --- |
-| Install and manage accounts | Install and update the app. Add, switch, refresh, sign out of and remove multiple eligible Minecraft accounts. Display the active profile and distinguish missing entitlement, expired sessions and provider errors. Track profile customization such as skins and capes where approved. [XMCL account workflows](https://xmcl.app/en/features/) | Clean install and sign-in, account switch and expired-session recovery on both OSes. Verify a separate registry login has no effect on Minecraft entitlement. Profile features and any additional supported account services require their own evidence. |
-| Vanilla play and game versions | Launch reliably into a local world, the game menu or ordinary multiplayer. Choose current and supported older Java releases and opt into supported snapshots separately. Pin any instance to a version. Make experimental versions and potential save incompatibility clear. Keep favorite server addresses and show the target before a direct join where supported. [Prism instance versions](https://prismlauncher.org/wiki/help-pages/instance-version/) · [Minecraft snapshot guidance](https://www.minecraft.net/en-us/article/testing-new-minecraft-features) | Play an entitled current release, a qualified older release and a qualified snapshot in separate instances. Create, reopen and back up a save, then join a normal online-mode server without a Carbon endpoint. Track legacy Java, special network cases, LAN and Realms by compatibility and service requirements. |
-| Instance library and profile lifecycle | Create, rename, clone, edit, duplicate for testing, archive or remove, import and export instances. Search, sort, filter and group by useful local attributes. Keep per-instance game, loader, content and settings references. Make optional save copying and deletion consequences explicit. Support compatible instances running concurrently with independent writable roots. [Prism instance creation](https://prismlauncher.org/wiki/getting-started/create-instance/) · [Prism instance copy](https://prismlauncher.org/wiki/help-pages/instance-copy/) | Build, edit, find and clone a set of instances, then run two together and verify independent writes. Round-trip a supported profile through export and import. Track richer organization, shortcuts and simultaneous-session limits through the parity backlog. |
-| Java, JVM and game settings | Select an appropriate managed runtime automatically, inspect and manage installed runtimes, and support a qualified user-selected Java path. Set global defaults and per-instance overrides for Java, RAM allocation, supported JVM arguments and starting resolution or window mode. Validate before launch and show effective values. [Prism Java settings](https://prismlauncher.org/wiki/help-pages/java-settings/) · [Prism game settings](https://prismlauncher.org/wiki/help-pages/minecraft-settings/) | Prove runtime selection for more than one Java requirement and validate an invalid runtime and RAM configuration. A change to one profile leaves the other profiles intact. Offer only settings the selected version can use. Track advanced JVM options, custom runtimes and native or performance settings by support level. |
-| Loaders, mods and user content | Create a modded instance, choose and change qualified loaders and loader versions, and see whether a mod is compatible. Inspect, enable or disable, add, update, pin and remove mods. Manage resource packs, shaders, datapacks, configuration files and other supported local content from the instance. Show dependency conflicts and distinguish a catalog file from a local file. [Prism loader and mod management](https://prismlauncher.org/wiki/help-pages/loader-mods/) · [XMCL installed mods](https://xmcl.app/en/features/) | Install and play a real modded pack, exercise its setup process, then add, disable and update compatible content and diagnose an incompatible choice. Qualify loader families independently. Include representative Fabric-family and Forge-family cases in the test backlog. |
-| Discover, install and update | Search approved sources for compatible modpacks and individual content, filter by game version, loader and type, and show author, source and version details. Install provider-authorized versions, review dependency and update options, and support a permitted local file import where a provider cannot supply the download. Preserve pins and distinguish a source outage from an empty search. [Modrinth App pack browsing](https://support.modrinth.com/en/articles/8802250-modpacks-on-modrinth) · [XMCL discovery and filters](https://xmcl.app/en/features/) | Traverse search, install, review and update on at least one qualified source, including an unavailable artifact and a permitted local import. Track source access, supported content types, metadata features and update completeness per provider. |
-| Exchange packs and migrate | Import a supported pack archive or existing launcher profile into a new local instance. Map supported settings, optional files and content sources, show omissions, and preserve the source. Export a reusable profile or pack in a documented format with a file preview. Keep saves and other private data opt-in and account secrets out of transfer. [Modrinth pack format](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack) · [Prism archive import](https://prismlauncher.org/wiki/help-pages/zip-import/) · [Prism migration guide](https://prismlauncher.org/wiki/getting-started/migrating-multimc/) | Round-trip a representative pack (proposed first format: `.mrpack`) and import a fixture from another installed launcher with a local config and world. Check the export in an independent launcher. Track packwiz, CurseForge and additional launcher formats and supported fields separately. |
-| Worlds, files and recovery | View, import, export, copy, back up and restore saves per instance. Support browse/open for approved instance folders, and access to screenshots and relevant game files. Explain when a new runtime, mod or game version can affect a world. Preserve protected restore points and require explicit deletion. [Prism world management](https://prismlauncher.org/wiki/help-pages/worlds/) · [Prism screenshots](https://prismlauncher.org/wiki/help-pages/screenshots-management/) | Save and reopen a world, recover a snapshot after an incompatible update, and verify an exported save in another instance. Test removal and reinstall with data retained. Track advanced world and screenshot features as separate jobs. |
-| Offline, repair and support | Use the local library during an outage, play complete eligible instances offline, verify or repair known files, and diagnose corrupt or unavailable inputs. Read live logs and crash output, find a useful failure reason, and preview or export a redacted support bundle. [XMCL launch failure reports](https://xmcl.app/en/features/diagnostics) | Disconnect after an entitled install, reopen the local library and exercise allowed offline play and expired authorization. Corrupt a test artifact, repair it, and recover from interrupted setup. Exercise logs from JVM, loader, sandbox, content and account failures. |
-| Desktop operation and accessibility | Operate the main journeys by keyboard and screen reader, keep settings and data through app updates, and understand where files are stored and what uninstall removes. Follow native window, picker, scaling and focus behavior. | Exercise packaged Windows and Linux builds with the [desktop UI gate](#qualification-and-release-gates). Track additional accessibility, localization and OS integrations with concrete user tasks. |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Feature parity and quality-of-life decisions
-
-### Feature parity and quality-of-life decisions
-
-Keep a versioned workflow inventory based on the official Minecraft Launcher, Prism, Modrinth App, XMCL and useful native references such as Pandora. Cover ordinary tasks and quality-of-life features, including workflows implemented in different ways across launchers. Start with the table above, then add launchers and workflows as benchmark releases, migrations and player reports reveal gaps. Service-bound features and privileged extensions belong in the inventory with their real constraints and any viable equivalent. Borrow useful behaviors and design Carbon's own screens, navigation and interactions.
-
-Keep three separate records for each workflow:
-
-1. **Discovery.** Record the player job, reference launcher, version or dated source, platform, maturity and evidence. Mark unclear behavior **unknown** and identify how to verify it. Finding a feature creates a candidate for review.
-2. **Adoption.** The product owner chooses **accepted**, **proposed**, **deferred**, or **deliberately declined**. Record the rationale, tradeoffs, constraints, and a target milestone or revisit condition. The chosen cross-instance deduplication requirement is already accepted. Decide other quality-of-life features individually, including how closely an equivalent should match the reference workflow.
-3. **Shipping status.** Record **planned**, **partial**, **supported**, or **blocked** independently of adoption. List the Carbon build, platform combinations, test artifacts and limits. A passing fixture qualifies the combinations it covers. Mark affected features blocked when approvals or safety conditions cannot be met.
-
-| Example to evaluate | Player benefit and decision to make |
-| --- | --- |
-| **Cross-instance deduplication · Accepted** | Reusing identical mods reduces repeat downloads and disk usage. Qualify the immutable sharing scheme on both OSes and measure the savings. Keep saves and configs independent. Compare actual disk allocation and throughput, including copy fallback. [Prism copy and link options](https://prismlauncher.org/wiki/help-pages/instance-copy/) · [Carbon reuse research](carbon-mine-desktop-launcher-reuse.md#desktop-ui-and-performance) |
-| **Fine-grained clone options and named groups · Proposed** | Beyond cloning the instance and choosing whether to copy saves, let players pick individual kinds of data such as screenshots or server entries. Compare a simple copy dialog and named groups against the needs of players with large libraries. Decide which items belong in the default view. [Prism copy options](https://prismlauncher.org/wiki/help-pages/instance-copy/) · [XMCL instance grouping](https://xmcl.app/en/features/) |
-| **Runtime and support shortcuts · Proposed** | A Java test action can validate runtime and memory settings before Play. An in-app crash summary can lead to the relevant log and a redacted export. Decide which quick actions save meaningful troubleshooting time. [Prism Java test](https://prismlauncher.org/wiki/help-pages/java-settings/) · [XMCL launch failure reports](https://xmcl.app/en/features/diagnostics) |
-| **Screenshot tools, server lists and mod organization · Proposed** | Compare per-instance screenshot access, pinned server destinations and grouping related mods. Decide whether advanced file editing, server tooling or batch changes merit separate workflows. [Prism screenshots](https://prismlauncher.org/wiki/help-pages/screenshots-management/) · [XMCL server and mod organization](https://xmcl.app/en/features/) |
-
-Maintain a support matrix for game, Java, loader, provider, format, OS and architecture combinations. Keep detailed decisions and progress in the tracker. Review gaps before each release and make the player-facing support claims traceable to packaged acceptance evidence.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Personal and Carbon-managed instances
-
-## Personal and Carbon-managed instances
-
-An **instance** is a local play profile with its own identity, content selection, launch settings and writable state. A personal profile, an imported modpack and a Carbon subscription all appear in the same library and use the same content store, setup, Play, diagnostics and backup workflows. The player chooses the instance type at creation or explicitly when adding a subscription.
-
-| | Personal instance | Carbon-managed instance |
-| --- | --- | --- |
-| Who chooses the content | The player selects versions, loaders, mods and settings. An exported or imported archive is a snapshot unless the player explicitly subscribes to a supported update mechanism. | The player opts into a publisher and channel. The publisher can offer an exact, immutable selection of managed files, loader/game requirements and declared optional variants. Carbon previews, verifies and pins the chosen release before running it. |
-| What updates may change | Change only the selected files or runtime in the approved operation. Retain the player's pins and warn about dependencies and potential world incompatibility. | Change only declared managed paths and release requirements after local authorization. Publisher metadata cannot change the launcher's access policy, account, machine settings or other instances. Server admission can require a version the player has chosen to decline. |
-| Local settings and overrides | The player controls instance preferences, saves and permitted locally imported content. | Keep saves, screenshots, account choices and personal settings under player control. Allow compatible personal mods or override paths where the managed profile permits them. Label local changes. Explain blocked or conflicting overrides and offer a reviewed resolution or a separate personal copy with a new identity. |
-| Leaving or recovering | Repair or restore only the chosen profile. Choose what data to copy, export or delete. | Allow stopping future sync and retaining or exporting eligible local data. A personal copy must still satisfy known safety policy and applicable content rights. Preserve saves even if the subscription or release is unavailable. Restoring an old release does not make a newer world safe to open in it. |
-
-**Managed experience.** The operator publishes a resolved immutable player release, reviews client and server selections and promotes it. The player opens the locator, confirms registry and publisher trust, and reviews the target server, content, required capabilities and size. After approval, Desktop stages the release, reuses files by digest and activates the verified files when safe. Play uses the qualified server route, with the server deciding admission. On return, show installed and offered releases, changed files and added permission requests. Let the player accept, decline or defer. A bad or withdrawn release can be replaced with a corrected release or an authorized earlier version under the protocol's recovery rules. A local rollback honors known withdrawals and world compatibility. [Registry product proposal](../plans/carbon-mine-modpack-registry.md) · [Registry feasibility](carbon-mine-registry-and-client-feasibility.md#where-the-protocol-creates-value) · [Modrinth's documented shared-instance workflow](https://modrinth.com/news/article/shared-instances/)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Desktop interface and shared design system
-
-## Desktop interface and shared design system
-
-Design the launcher from the player's tasks using the current carbonmine design system. Panel owns the canonical shared guide, component reference and CSS. **Carbon Desktop owns and maintains a version-controlled copy inside `carbon-desktop`.** Seed it from one reviewed Panel commit. Copy the tokens and relevant fonts, icons or portable component source after checking file-level terms and retaining credits and notices. Record the full source commit and file mapping. Desktop builds use the checked-in copy without reaching Panel at build or runtime. [Shared guide](../design-system/README.md) · [Component reference](../design-system/index.html) · [Canonical token path](../../web/carbon-panel/src/lib/design-system/tokens.css) · [Shared foundations ADR](../adr/0009-shared-design-system.md)
-
-- **Appearance.** Use the approved Carbon lower-cut block mark, square geometry, thin separators and restrained elevations. Use `--background`, `--sidebar`, `--card` and `--popover` for workspace layers, blue `--primary` for the main action, `--ring` for keyboard focus and semantic tags with readable state text. Use the `--carbon-space-*` scale and start ordinary controls at `--carbon-control-md`. Use `--carbon-font-sans` for UI and `--carbon-font-mono` for versions, addresses and logs. The reviewed Panel main reference uses self-hosted Inter and JetBrains Mono. The saved checkout and the inspected Cloud snapshot use IBM Plex. Package the chosen revision's fonts with fallbacks, follow system appearance by default and persist explicit Light or Dark. [Brand assets](../../assets/branding/README.md) · [Motion and elevation](../design-system/motion-and-elevation.md) · [Reviewed Panel token reference](https://github.com/athNdev/carbonpanel/blob/33650c5e59eea7f6fa3db0b1ac2aaef4dd5318d2/web/carbon-panel/src/lib/design-system/tokens.css)
-- **Controls.** Start from `CarbonButton`, `CarbonPageHeader`, `CarbonSearch`, `CarbonTextInput`, `CarbonTag`, `CarbonTabs`, `CarbonModal`, `CarbonConfirm` and the existing loading, empty and error states. Audit theme, focus, accessibility and dependencies before adoption. The new player workspace can reuse `CarbonShell`'s navigation hierarchy and gutter conventions while composing its own routes. [Panel Svelte component exports](../../web/carbon-panel/src/lib/components/carbon/index.ts)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — UX research and layout decisions
-
-### UX research and layout decisions
-
-Start design research at M0 as a named workstream. Observe released launcher and native desktop workflows on Windows and representative Linux environments, with versions, primary sources or reproducible recordings. Audit the actual Carbon tokens and components for reuse, behavior and gaps. The shared system provides typography, surfaces and control conventions. Desktop still needs decisions about information architecture, navigation, first-launch hierarchy, action placement, density and resizing. Use applicable platform guidance and map webview accessibility choices to specific WCAG 2.2 success criteria. [Windows app design](https://learn.microsoft.com/en-us/windows/apps/design/) · [GNOME HIG](https://developer.gnome.org/hig/) · [KDE HIG](https://develop.kde.org/hig/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-
-Bring the product owner materially different spatial wireframes or prototypes. Compare master-detail with alternatives, persistent versus contextual Play, and how background progress and recovery stay visible while the player does something else. Show empty, small and populated libraries, minimum and wide windows, first use, import, update review, cancel and errors. Annotate keyboard routes, focus, screen-reader behavior, theme contrast, display scaling and reflow. Record the chosen direction and revisions before scaling layout-dependent UI work. Keep approved component, core and platform work moving. Compare packaged Windows and Linux captures and manual keyboard walkthroughs against that direction during S1 and release qualification. Record which cases remain unverified.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Proposed player workspace
-
-### Proposed player workspace
-
-These compositions are starting points for the UX study. Review them alongside the alternatives before choosing layouts.
-
-| Surface | Starting composition |
-| --- | --- |
-| Library and search | Open to all local instances, with **Create** and **Import** both easy to find. Keep the sidebar organized around Library, Discover and Settings, with the active account accessible. Provide search, sort and filters for personal and managed instances. At wider sizes, place an instance list next to the active detail pane. At smaller sizes, use list and detail views that preserve selection and scroll on return. An empty library leads with vanilla creation and offers import, content discovery and subscription as alternatives. |
-| Instance detail and Play | Show the instance name, icon, current state, game and loader, and which account or server will be used. Use one primary action area for Play, Install, Review update or the next safe step. Group **Content**, **Worlds**, **Settings** and **Logs** behind clear sections. Put occasional actions such as Clone, Export, Repair or Remove in a labelled menu. Label managed instances with their publisher and release. Preserve the selected instance after game exit. |
-| Discover and create | Filter content by version, loader, type and authorized source. Retain the selected target instance and show compatible choices. Creation supports vanilla, modded and imported profiles from the same entry point. A subscription locator has its own clear action without interrupting standalone onboarding. |
-| Review and progress | Present identity and source, planned file changes, dependency or save conflicts, disk and transfer estimates and any required grant before confirmation. Show measured bytes or an indeterminate phase while running. An operation summary leads back to long work from another view. Keep Cancel available when safe and show the reason when work is waiting for a running game. Distinguish launch, game running and confirmed join where observable. |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Window, input and accessibility
-
-### Window, input and accessibility
-
-Start with platform decorations. Support native minimize, maximize, restore, close and window-manager snapping or tiling where available. Resize from a wide library to the minimum usable window without hiding primary actions. Clarify what happens on close while an install or game is active. Use Tauri for scoped OS interactions such as browser handoff and native import or export pickers. If native menus are adopted on a supported desktop, route them to the same commands as Svelte controls and keep an in-window path. Shared components exchange data and events with Desktop. Tauri capabilities and file access stay app-owned. [Tauri dialogs](https://v2.tauri.app/plugin/dialog/)
-
-Provide a complete keyboard route, visible focus, proper names and roles, focus return after pickers and dialogs, and useful announcements at phase or error changes. Proposed shortcuts include `Ctrl+F` for library search, arrow keys and Enter in a focused list, and Escape for dismissible menus and dialogs. Preserve platform shortcuts and normal text editing. Apply the shared guide's WCAG 2.2 AA targets. Test both themes, high contrast where available, reduced motion, enlarged text and mixed display scales on real Windows and Linux desktops. Use compact controls only where targets and clarity survive.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Maintaining Desktop's design system copy
-
-### Maintaining Desktop's design system copy
-
-Keep inherited foundations identifiable by their recorded origin and put Desktop-owned additions in a documented layer. Add the portable tokens, components and named interaction or layout patterns the app uses, such as list/detail navigation and persistent progress. Update the local guide and examples in the same change as a new pattern. Document states, usage, theme and resize behavior, accessibility and focused tests. Desktop can use its documented additions immediately. Keep Tauri permissions, commands and native integrations in the app so shared examples and browser consumers stay portable.
-
-For an upstream refresh, compare the new Panel revision with the last imported revision. Review the token, asset and component diffs, retain Desktop additions, reconcile overlapping changes explicitly, update the source record and run visuals and interaction checks. Document deliberate divergence and its rationale. Share a proposal for broadly reusable additions through the existing Carbon review process when authorized. [Shared change workflow](../design-system/README.md#change-and-propagation-workflow)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Architecture and sync handoff
-
-## Architecture and sync handoff
-
-| Component | Responsibility |
-| --- | --- |
-| Svelte player UI | Present library, discovery, settings, content plans, publisher trust, progress and recovery through typed state and explicit requests. Use the design system copy maintained in Desktop, with portable controls kept separate from native commands. Treat remote artwork, descriptions and logs as untrusted display data. |
-| Tauri shell and bridge | Own desktop lifecycle, window and picker integration, browser handoff, signed app distribution integration and a small command and event surface. Expose only the scoped operations the UI needs. |
-| Rust profile, content and storage core | Own instance identity and settings, provider and format adapters, version and dependency resolution, verification, cache, local state and transactions. Convert the player, import, provider or managed release selection into the same internal install and launch inputs. Preserve the source and ownership of each file. Run jobs independently of UI rendering. |
-| Rust launch, sandbox and trusted brokers | Produce and validate the launch plan, control execution for every setup or play phase, supervise process trees, and mediate entitlement and network use. Enforce the same policy contract for all content sources. |
-| Registry, publisher, Panel and providers | Publisher selects and signs content. Registry serves releases and permitted artifact retrieval independently if configured. Panel Modpack Studio can supply an authoring or publishing adapter. Providers control their account, game and artifact access, and the game server controls admission. The desktop launcher owns local capabilities. [Panel pack exporter](../../internal/packwiz/packwiz.go) |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Carbon sync client contract
-
-### Carbon sync client contract
-
-**Desktop owns local sync.** The protocol workstream supplies an authoritative versioned specification, producer and consumer fixtures, and compatibility and recovery rules. Desktop uses a typed, verified selection for an exact immutable release. A channel can advance independently. Define and verify the handoff below with the protocol owner. The [registry proposal](../plans/carbon-mine-modpack-registry.md#first-version-and-division-of-responsibility) includes ideas for static delivery and interoperable payloads. Wire encodings, endpoints, metadata layout, signing and digest schemes, error semantics and transport retries belong in the protocol specification.
-
-| Handoff | Protocol owner supplies | Desktop consumes, validates, stores and reports |
-| --- | --- | --- |
-| Locator, access and trust | Stable pack and channel identity, origin and authority binding, trust bootstrap, signer scope and key rotation, and privacy or read-auth rules for supported profiles. Include wrong key, unauthorized audience and changed-origin fixtures. | Validate locator and transport, origin, trust anchor, signer authority, negotiated features and metadata freshness. Retain scoped subscription and trust state, highest accepted versions and known revocations. Keep scoped registry credentials in protected storage. Show origin, publisher and a recovery reason when trust fails. |
-| Release and artifact selection | An authenticated channel-to-release mapping, immutable release identity, client/platform variants, required and optional features, full dependency and artifact descriptors or reproducible resolution, provenance and retrieval rules, path and size expectations, permitted setup intent and any represented server compatibility. | Resolve the exact release and dependency closure for this client and chosen options. Validate supported features, source, paths, lengths and digests. Verify bytes before use. Store selected features, active and rollback identities, integrity records and the operation journal. Show compatibility, requested grants, diffs and missing dependencies. |
-| Update, recovery and compatibility | Freshness and expiry, withdrawals and rollback policy, expected failure outcomes, fixtures for A → B, rotation, withdrawal, deliberate rollback and incomplete files. Provide an independent reference producer or fixture and expected per-platform results. | Recheck applicable trust before activation and play. Preserve a complete prior generation. Report active, staged, awaiting exit, interrupted, repair, or blocked status and observed transfer/reuse. Classify and surface authorization, trust and availability failures separately. Share reports only by explicit user action or an approved feature. |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Sourcing and immutable reuse
-
-### Sourcing and immutable reuse
-
-Fetch game assets, Java, loader libraries and native components from approved sources under client-owned trust rules. Use approved provider metadata, downloads and mirrors with their real terms and per-artifact rights. For a local file with authenticated expected bytes, verify against them. For an ordinary player-selected file, record source and its observed digest and identify the provenance accurately. A computed digest is useful for reuse and later integrity checking. It does not certify who supplied an unknown file.
-
-Resolve required inputs before starting pack-directed setup. Bound transfers, time, concurrency, archive entries and expanded bytes. Stage privately, confine destinations, and reject ambiguous paths, collisions, special files and unsafe links. Check redirect destinations and keep any credentials scoped to authorized recipients. Parse imported metadata and runtime options as data before use. Never give a pack, origin or imported profile the authority to select a host command, grant access or replace the official source policy. Keep approved JDK discovery and test runs under launcher control. Validate user-selected Java, JVM options and advanced workflows so they fit the same sandbox and launch plan. Provide a scoped alternative or record the compatibility gap for behaviors such as arbitrary host hooks.
-
-Deduplicate verified immutable content by digest across vanilla, personal, imported and managed instances. Keep one verified cached copy of each identical mod file. Qualify both download reuse and shared physical storage for immutable content on the default supported install paths on Windows and Linux. Re-establish integrity on cache hits according to the qualified policy. Give the game read-only access to selected files, or use a verified copy-on-write or private copy when software needs to write. A writable hard link can let one instance modify another's inputs. For other filesystems or tools that require private copies, keep download reuse, explain and measure the additional disk cost, and record this as partial storage support. Protect active, staged and rollback references from eviction. Keep saves, settings and other writable content independent per instance. Treat backups and account storage separately from reclaimable content.
-
-Distribution rights are separate from sync ownership and integrity. Confirm approved game downloads and application registration, Java redistribution terms, provider access for each advertised operation, and mod rights for each actual transfer or export. Use an upstream page or permitted local import when a file cannot be supplied. Track obligations for shipped dependencies, helpers and copied source. PortableMC is Apache-2.0 and the inspected XMCL libraries are MIT. Pandora's MIT project includes a Linux syscall allowlist attributed to Apache-2.0 Moby. Review pinned files and Linux helper binaries individually if shipped. Implementing a feature independently is distinct from distributing upstream code or assets. [Launcher reuse research](carbon-mine-desktop-launcher-reuse.md) · [Pandora attribution](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/unix/linux/bwrap.rs#L397-L398) · [Minecraft EULA](https://www.minecraft.net/en-us/eula) · [CurseForge distribution controls](https://support.curseforge.com/support/solutions/articles/9000207877)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Sandbox and credentials
-
-### Sandbox and credentials
-
-A digest identifies expected bytes. A trusted publisher signature authorizes those bytes within its publication scope. Account and registry authentication establish service access. Only the client, player and operating system can enforce local permissions. A signed or player-imported mod can still be hostile. Native isolation shares host kernel and driver surfaces. Explain that game code can write to the instance state it is allowed to use and send data it can read to destinations it is allowed to reach.
-
-- **Contain the first instruction.** Carbon writes its own sandbox. Modrinth's draft is historical feasibility evidence. Assign a distinct local identity and writable root to every independent install or clone. Apply the effective policy before running loader processors, scripts, Java, native helpers and their descendants. Supervise lifecycle, limit inherited handles and environment, scope display/audio access and IPC, and stop cleanly with bounded cleanup. Keep trusted state, the shared cache and other instances outside writable scope. Block an operation before pack execution if required containment cannot be applied or verified.
-- **Qualify real platform paths.** Proposed starting points are Windows per-install AppContainer with scoped file grants and process-tree supervision, and Carbon's own policy using bubblewrap on Linux with private namespaces, a minimal filesystem view and limited desktop services. Test actual hardware graphics, windowing, input, playback, approved networking and real loader processes on both OSes. Qualify supported Wayland or private Xwayland paths and applicable OS permissions. Keep host files, broad IPC, capture devices and other instances outside the claimed boundary. [Isolation implementation proposal](../plans/carbon-mine-client-isolation.md)
-- **Separate fetching from gameplay network.** The trusted client fetches install inputs. Proposed default is no external game network until a player approves a qualified route such as a selected ordinary or managed server. Allow integrated loopback where scoped to the instance. Revalidate routes as applicable across name resolution, SRV and IPv4/IPv6, and separately qualify LAN, discovery, Realms and mod-specific services. Block unrelated host, private or internet destinations under the approved policy. Revoke grants and clean up broker access on exit. A proxy setting alone cannot enforce the boundary.
-- **Protect active sessions.** Use approved Microsoft sign-in in the browser and OS-protected secret storage. Keep browser credentials, registry credentials, refresh tokens and reusable Minecraft bearers outside the game process, pack and logs. A conventional game bearer handed to the JVM or its arguments can be visible to mods in that JVM. Prototype a per-launch broker for minimum session operations with scope, lifetime and revocation. Test real joins, reconnects, secure chat and other supported services with dedicated test accounts. Where compatibility would expose reusable credentials, block that combination. Offline play requires a complete installed profile and provider-compatible local entitlement policy. Explain expiry, reconnect and applicable content trust. Disconnected clients learn about new withdrawals when they can refresh.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — State, updates and recovery
-
-### State, updates and recovery
-
-- Stage and verify before activation. Write installer output into a private stage without write access to the current generation, shared immutable inputs or live saves. Keep a journal and commit a complete generation atomically while the instance is stopped. Serialize mutations and allow one writable game session per instance. A running instance keeps its current files. Background downloads can stage separately and activation waits for exit.
-- Preserve user data across repair, update, failed installation, revocation and app removal. Keep managed defaults, local config, generated state, saves and backups distinguishable. Proposed default is to preserve edits, surface conflicts for review and take a protected, restorable snapshot before an authorized migration. A compatibility check or explicit protected copy is required before an older version may open a migrated world.
-- Cancel queued and in-flight operations safely. Keep verified reusable downloads and reconcile partial work after interruption or restart. Repair known inputs without silently removing local additions. Offer a previous complete version where policy and data compatibility permit. Make disk shortage, stale metadata, denied permissions, unentitled play, unavailable files and join refusal actionable. Keep temporary directories and logs bounded.
-- A repair or rollback can have a different effect on release files and saves. Tell the player what was restored and offer a separate save restoration or export step. Use an explicit, confirmed removal flow for saves or complete data deletion.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Packaging, diagnostics and privacy
-
-## Packaging, diagnostics and privacy
-
-Provide signed Windows installers and verifiable Linux packages for the configurations in the support matrix. Document desktop/runtime prerequisites, install-time provisioning and standard-user play. Keep launcher updates signed under an app update trust root, independent of pack trust. Test upgrades, invalid or interrupted updates, local state migrations and a supported recovery path on both platforms. Uninstall defaults to retaining instance data and saves in documented per-user locations. Give players an export and confirmed full-removal path. Remove credentials, registrations and sandbox or helper state when appropriate and verify other launchers and unrelated files remain untouched.
-
-Record bounded local logs for download, resolution, install, sandbox, game, session and app update phases. Provide a live view, phase and error code, selected version and optional diagnostic export. Keep tokens, signed URLs, local secrets and identifiers out of diagnostics, including untrusted process and crash output. Let the player preview the content before sharing. Proposed default is local diagnostics with no background telemetry. Account removal clears locally stored credentials and active session access, with provider-side revocation where supported.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Pre-implementation discovery and build handoff
-
-## Pre-implementation discovery and build handoff
-
-M0 starts with two research tracks. Finish the evidence and decisions needed for the first slice before building it. Keep the longer-term feature inventory and briefs open for later milestones.
-
-1. **Survey the launcher landscape.** Use the official Minecraft Launcher's installations and accounts as a baseline, Prism for configurable instances and migration, Modrinth App for content and shared instances, XMCL for discovery and instance tools, and Pandora for native execution and cache ideas. Read first-party docs and release notes, then run the relevant released workflows on Windows and Linux where possible. Use tagged source for behavior the docs leave unclear. Record the exact version or revision, dated source, observed steps, platform, limitations and maturity (such as documented, observed on a released build, preview, or draft). An unresolved question stays **unknown** even when a similar workflow exists elsewhere. Add other representative launchers iteratively when a new workflow or user population warrants comparison. [Launcher reuse research](carbon-mine-desktop-launcher-reuse.md) · [Feature parity and quality-of-life decisions](#feature-parity-and-quality-of-life-decisions)
-2. **Specify Carbon's own features.** For each proposed slice item, write a short feature brief that a builder can act on. Include the player task, intended behavior and scope, alternatives and rationale, data and trust boundaries, relevant UI states and recovery, dependencies and owning contracts, and reproducible positive and negative acceptance fixtures. Include standalone and managed implications where they differ. Record open platform questions as a proposed experiment with a pass/fail check. For managed release behavior, link the sync owner's versioned contract or identify the exact missing handoff. Keep the registry proposal and any provisional fixtures identified as such.
-
-**Build handoff for a single implementation pass.** Supply links to the approved feature briefs, versioned comparison and adoption records, the chosen initial support and dependency matrix, and an ordered set of slice tasks. Include sketches with shared design references, the owned contracts and fixture versions, reproducible setup and verification steps for both desktops, expected outputs, and outstanding decisions with owners. State the slice's entry point, observable completion and scope limits. Identify where a controlled fixture is authorized and where live provider, native behavior or protocol evidence is required.
-
-**Worked example · Cross-instance deduplication.** The brief starts with the accepted requirement and a player who installs two instances with the same immutable mod files. Compare a read-only shared view and copy-on-write on the default target filesystems. Identify how private copies affect reported disk use on other paths. Supply exact-repeat and overlapping fixtures that cover both imports and managed sources. On Windows and Linux, record downloaded payload and allocated bytes, confirm the second instance reuses identical inputs, and verify that writing its config or save cannot affect the first instance or shared blob. Repeat with a corrupt cache, interrupted update and eviction while an instance still holds a reference. Release evidence must show both savings and isolation. The protocol owner supplies artifact identity for the managed fixture. Standalone fixtures can exercise the same store without that dependency. [Measurement plan](#measurement-plan)
-
-**Readiness to code.** Start an agreed slice when its user path and failure behavior are settled, its inputs or sanctioned stubs exist, and a reviewer can run its success and failure checks from the handoff. A platform or account unknown with a defined safe experiment can start a targeted spike. A missing dependency blocks only the work that needs it. An unresolved trust, credential or data-safety question blocks a shipping claim for the affected workflow. Longer-tail discovery proceeds alongside a ready slice. When new evidence arrives, record the user benefit, source, impact on scope and acceptance. The product owner can then accept it into the current slice, schedule it later or decline it with rationale. Update the handoff and tests when an accepted decision changes implementation.
-
-**Implementation.** Build in `carbon-desktop` with one accountable lead and tested, reversible stages. The [Carbon Desktop implementation kickoff](../plans/carbon-desktop-implementation-kickoff.md) defines worker assignments, build stages, manual review and app presentation. Make local development commits there and keep the agent index, architecture decisions, design-system governance and verified runbooks current at each relevant checkpoint. Use the local commit and OS to identify the candidate. Release versioning and publication are separate from this first build.
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Development milestones and exit criteria
-
-## Development milestones and exit criteria
-
-The past Windows AppContainer pilot ran an offline vanilla demo with limited file, process and loopback checks. Audio and smoothness were user observations. Linux evidence covers WSL2 filesystem and child checks. Native Linux gameplay and complete protected loader and session paths still need qualification. The engine survey verified interfaces and source paths. Complete launcher behavior remains to be demonstrated. [Windows pilot](carbon-mine-registry-and-client-feasibility.md#native-windows-pilot-results) · [Linux pilot](carbon-mine-registry-and-client-feasibility.md#linux-filesystem-pilot) · [Launcher engine comparison](carbon-mine-desktop-launcher-reuse.md#prototype-decision)
-
-| Milestone | Work and dependency | Exit evidence |
-| --- | --- | --- |
-| **M0 · Establish the launcher baseline and contracts** | Run both discovery tracks and the dedicated UX and layout study. Choose initial game, Java, loader and import fixtures and two native desktop baselines. Audit Carbon foundations, choose the concrete seed revision, and take distinct layout alternatives to the product owner. Start account and provider access checks and agree on protocol fixtures in parallel. | Review the first build handoff against the scoped readiness test. Record the workflow inventory, feature briefs, approved UI direction, design source revision, initial test and provider access plans, and the shared input model separating a local profile from a verified managed release. |
-| **M1 · De-risk execution, native gameplay and sessions** | Prototype Carbon's runner and check host-observed containment on both OSes with a loader processor, benign child and native gameplay. Prototype scoped game sessions as provider access permits. Compare optional adapter paths against the same trust and command constraints. | Effective file, child, network and credential boundaries, real window/input/playback/graphics evidence and refusal before pack execution when policy cannot apply. Record unresolved online access, loader and platform limits. |
-| **S1 · Standalone end-to-end alpha** | Seed the Desktop-owned design system copy and package the Svelte/Tauri UI on both OSes. From a fresh install with Carbon endpoints disabled, use the approved account path and create a vanilla instance, install managed Java and launch to a native window. Create a second instance from a different supported version or a local profile and exercise clone and repair. Depends on tested runner and entitlement paths. | Play, save, reopen and recover a world. Verify search/select, independent settings and the play path without Carbon infrastructure. Capture wide and narrow views and compare keyboard-only journeys with the reviewed layouts. Verify the local design copy is complete and record additions. Exercise an entitled ordinary multiplayer join before qualifying the standalone online path. Carry parity and service gaps forward explicitly. |
-| **S2 · Initial supported general-purpose launcher** | Build on S1 with the core account, multiplayer, version, runtime, modded content, discovery, migration, export and recovery journeys in the workflow table. Ship the qualified set and publish remaining gaps. | Both OSes pass the standalone release gate below with a representative real modpack and an eligible catalog and import path. Confirm app updates, restore and diagnostics. Broader parity work continues from the checked backlog. |
-| **C1 · First Carbon-managed slice** | In parallel with standalone breadth after S1's shared install and launch seam works, consume signed A and B fixtures from an independently hosted development registry. Reuse the normal library, setup, cache and play paths. Depends on the protocol workstream's reference artifacts and expected outcomes. | Install A, play, stage B with reuse, interrupt and relaunch A under current policy, then apply B with personal data intact. Exercise bad file, wrong trust, unsupported release, denied isolation and revocation fixtures on both OSes. |
-| **C2 · Managed release qualification** | A community maintainer publishes A then B on an independent registry. Players review, update and join a real matching server. Qualify private profiles or Panel publishing only if selected. Depends on C1 and the relevant S2 account, gameplay and recovery paths. | Both packaged OS builds pass the managed release gate below. An independent maintainer and players complete publication, join, update and recovery. Record successes, time, failure reasons and support needs across two releases. Enable and advertise the capability once qualified. |
-| **S3 · Close and expand parity gaps** | Revisit the benchmark backlog each release. Add supported loader/version families, providers, imports, content controls, migration, network and advanced workflows by player need and feasibility. | Each change adds repeatable evidence, updates the support matrix and records unresolved gaps or service restrictions. Run both standalone and managed regressions when shared paths change. |
-
-**Launch adapter decision by S1.** PortableMC is a natural Rust spike. Its inspected Forge path starts processor Java directly, so require a controlled execution hook or separately prepared qualified loader plan. XMCL's inspected modern Forge workflow can take controlled download and Java execution callbacks. Audit metadata resolution and other install paths and measure a separately packaged Node runtime if used. A narrow in-house implementation can compete by passing the same fixtures and maintenance test. Compare cold/warm packaged startup, process and storage footprint, verified behavior across a version change and the patches required. Pandora is a native implementation and feature reference, and Prism is a behavior and interoperability reference. [Library comparison](carbon-mine-desktop-launcher-reuse.md#candidates-for-a-carbon-owned-ui)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Qualification and release gates
-
-## Qualification and release gates
-
-| Gate | Evidence required on both packaged target platforms |
-| --- | --- |
-| **Standalone launcher** | With Carbon endpoints disabled and no subscription, clean install, sign in and select accounts, launch current and representative older/snapshot versions under the support matrix, create and restore a world, and join an ordinary online-mode server. Create and clone settings independently, use authorized discovery and a local import, install and play a representative modpack, export or migrate a profile, and recover after failure and offline transitions. Confirm the documented support and gap status for each workflow. |
-| **Carbon-managed play** | With a standalone library already populated, subscribe from an independent registry without Panel, verify trust and release selection, do an initial install and real authenticated server join. Stage A → B with reusable bytes, preserve personal changes and world data, handle rejected grants, interruption and missing files, and complete the offered update or authorized rollback. Test scope and key rotation, withdrawals and refusal cases. Ordinary profiles still play during a registry outage. |
-| **Containment and account safety** | Use harmless host-observed fixtures for bootstrap, loader processors, scripts, representative native helpers and descendants. Exercise two instances, allowed writes and access denials for other instances, cache, backups, device access, host routes and secrets. Confirm no execution when isolation fails and no reusable credentials exposed in process inputs or diagnostics. Include personal, locally imported and managed content. |
-| **Deduplication, data and recovery** | Measure download and physical disk reuse across standalone and managed installs on the qualified default storage paths. Verify that per-instance config and saves stay independent. Exercise corrupt files, unsafe paths, unsupported formats, concurrent operations, low disk, lost network and restarts at staging and commit boundaries. Observe a complete old or new generation and intact user data. Verify a round-trip pack/profile from independent tools, managed selection and declared differences, backup restore, update deferral during play, and app update and removal with data retained. |
-| **Desktop UI** | Compare packaged screens with the reviewed visual direction and the versioned Desktop design examples. Capture Library, instance detail, Discover, review, progress and Play in both themes at wide and minimum window sizes with enlarged text and representative scaling. Test keyboard-only first use, content changes, Cancel and retry. Check screen-reader names, order, focus return and announcements, and native windows and pickers. Report applicable WCAG checks, deviations, revisions and unverified conditions by desktop environment. |
-| **Native gameplay and distribution** | Test representative integrated, discrete and relevant hybrid GPU systems and the qualified OS, compositor, graphics API, Java and loader categories. Check native renderer, fullscreen, focus, relative input, sleep/wake, playback and supported network routes. Verify signed packages, normal install and recovery, known support limits, approved account/provider access, reviewed distribution inventory and maintenance paths for shipped helpers. |
-
-Use CI fixtures for parsers, policy decisions, cache transactions and UI states. Use physical systems for native gameplay, isolation, account and desktop gates. Attach build, OS, WebView, compositor, filesystem, GPU/driver, runtime, game and pack identities and fixture revisions to the results. A release is eligible when the relevant gate passes on both supported OSes and the supporting safety and packaging gates pass for the claimed matrix. Resolve any weakness that exposes reusable secrets, executes code without claimed isolation, activates unverified inputs or silently loses data before advertising affected workflows.
-
-At the first runnable development checkpoint, open and present the actual app to the product owner on the available review desktop. Walk through the library at two sizes, standalone Play, content import and reuse, and available managed or local recovery. Say which inputs are live and which use fixtures. Record observed behavior, outstanding native checks and the owner's feedback and further instructions for the next iteration. [Guided presentation](../plans/carbon-desktop-implementation-kickoff.md#5-present-the-app-and-take-further-instructions)
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Measurement plan
-
-### Measurement plan
-
-The figures are **illustrative pilot budgets**. Set final thresholds after M1 and S1 baselines and before release qualification. Measure native Windows and Linux release packages and include webviews and helpers in launcher figures. Measure the JVM separately. On matched fixtures report test setup, failures, repeated runs and p50/p95 where applicable.
-
-| Workload | Initial measurement and comparison |
-| --- | --- |
-| Everyday use | Observe first vanilla Play, opening a known instance, moving a real launcher profile, resolving a mod update and recovering from an error. Record task completion, time to playable, missteps and help requests. Compare with the player's current launcher. For managed play, track maintainer time per release, completed joins, missed or failed updates and support requests over two release cycles. |
-| Progressive reuse | Use an illustrative 1 GiB pack across a fresh install, exact repeat, a different instance with 80% overlap, and an update with 95% unchanged bytes. Healthy warm cases should fetch zero duplicate artifact payload, about 20% for the overlapping selection and about 5% for the small update, excluding metadata and new runtimes. Repeat across personal and managed inputs and check corrupt-cache and concurrent download cases. |
-| Disk and interruption | Compare logical bytes, physical allocation per new instance, unique cache size, staging peak, rollback and backups and reclaimed bytes. A qualified read-only or copy-on-write path should add at most 10% of immutable allocation for an exact repeat in the pilot. Measure private-copy fallback separately. Check that cancellation leaves bounded partial data and releases and saves remain recoverable. |
-| Library, startup and footprint | Use 100 mixed personal and managed instances, a 5,000-file fixture and two concurrent jobs on a lower-tier SSD system. Start with p95 search and selection feedback under 100 ms and visible Cancel acknowledgment under one second. Measure actual cancellation time separately. Compare initial budgets of 3 seconds to a cold interactive library, 1 second warm, 300 MiB launcher idle and 450 MiB peak sync memory. Track idle CPU, packaged size, repeated job memory growth and Play-to-window latency. |
-| Gameplay | Compare protected and ordinary native play with the same pack, seed, hardware and settings. For a warm 1080p workload reaching native 60 FPS, start with at least 90% of native displayed throughput, p95 frame intervals within 20% of native and median extra input latency within one 60 Hz refresh. Inspect p99, repeated frames, loading and audio glitches separately. Establish distinct baselines for slower hardware and higher resolutions. [Feasibility measurement design](carbon-mine-registry-and-client-feasibility.md#experiments-that-decide-whether-to-ship) |
-
-
----
-
-# Source: docs/research/carbon-desktop-requirements-and-development-plan.md — Material assumptions and open decisions
-
-## Material assumptions and open decisions
-
-| Decision or dependency | How and when to resolve it |
-| --- | --- |
-| Initial supported combinations and pace of parity expansion | At M0 choose examples of current, legacy and snapshot versions, representative loader families, formats and profiles using actual migrations. By S2 publish the tested combinations, partially supported use cases and next prioritized gaps. Revisit after each release and benchmark update. |
-| Optional quality-of-life adoption and one-shot scope | At M0 review comparison evidence and accept the first slice's feature briefs and fixture checks. Keep unverified findings and longer-tail work visible. By S2, record each reviewed adoption decision separately from shipping evidence. |
-| Service and content access, offline policy and account protection | Start provider and approval checks at M0. Prove entitled local use and safe online session handling during M1 and S1. By S2 confirm authorized providers and operations, offline expiry, account lifecycle, and safe limits for alternate services. Block combinations that require unsafe token handling or unavailable provider access. |
-| Native sandbox, adapter and product extensions | Use M1 processor and graphics evidence and choose an adapter by S1. Test Windows and Linux launch supervision and game networking before S2/C2. Qualify more combinations in S3. Track scoped alternatives for custom hooks and other advanced jobs. |
-| Interchange fidelity and managed interoperability | Test profile import, pack export and source availability before S2. Obtain the protocol contract and producer/consumer fixtures by C1. Prove independent publication and integrate private access, invitations or Panel publishing only after their C2 scope and verification are agreed. |
-| Config conflicts, backups and player agency | Test personal additions and state changes in S1 and C1. Set seed, conflict and rollback policies before S2/C2 with real config, world migration and restore examples. Confirm an allowed exit or personal-copy path for managed users. |
-| Desktop layout, packaging and performance | Decide layout direction with the owner at M0 and refine window size, density and Desktop patterns from S1/S2 captures and walkthroughs. Confirm supported desktops, packages, helper maintenance and final budgets before release. Maintain the same phase and recovery feedback across both paths. |
-
-The plan assumes the first qualified matrix can be small while the launcher grows toward broad parity. The engine, exact loader and version coverage, provider and migration support, offline/session policy, managed protocol profile, Linux packaging and measured performance thresholds remain open at the gates above. The standalone and managed journeys must each demonstrate their own release evidence.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md
-
-<!-- SPDX-License-Identifier: MPL-2.0 -->
-
-# carbonmine — a self-hosted modpack registry and a protected desktop client
-
-Research brief, 26 November 2026. Target platforms are Windows and desktop Linux. The player can run single-player locally or connect to a multiplayer server. The registry publishes content over HTTPS and can be hosted independently of both a game server and Carbon Panel. The conclusions below are design recommendations. Local evidence covers the WSL2 graphics lab, a native Windows AppContainer pilot with a demo world, and Linux filesystem checks with upstream bubblewrap under WSL2.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Product decision
-
-## Product decision
-
-**Build a small interoperable registry and two native runner prototypes. Make broader development conditional on real packs passing both the containment and gameplay tests.** The distinctive offer is that a community can publish *exactly what the player is asked to install*, using infrastructure it controls, and a compatible client independently limits what **all** that code can do. A KubeJS script, Forge installer, arbitrary bootstrap executable, JNI library or subprocess may run from the first pack-supplied instruction, inside the selected boundary. The publisher cannot use the protocol to run a hook in the launcher, change the isolation policy, or gain authority over the player's machine. A client can import an existing pack if its requirements can be represented. A clean refusal should identify which requirement conflicts.
-
-Packwiz already distributes a modpack from static HTTP hosting. AutoModpack cautions that a server can deliver harmful executables and recommends Pandora or a Linux Flatpak. Pandora has native implementations on both target systems. VoxelSprout is testing native sandboxes and documents a brokered Minecraft session. Modrinth ships much of the player-facing sync workflow and is separately developing sandbox support. [Packwiz publishing](https://packwiz.infra.link/tutorials/installing/packwiz-installer/) · [AutoModpack](https://github.com/Skidamek/AutoModpack) · [Pandora](https://github.com/Moulberry/PandoraLauncher) · [VoxelSprout](https://voxelsprout.com/launcher/wiki/sandbox-and-privacy) · [Modrinth Shared Instances](https://modrinth.com/news/article/shared-instances/) · [Modrinth sandbox proposal](https://github.com/modrinth/code/pull/7758)
-
-**Qualify Windows AppContainer first, with one OS sandbox identity per installed Minecraft instance. Follow with Linux bubblewrap under the same registry and permissions contract.** The client assigns a fresh local instance ID on every independent install or clone, including two installs of the same pack. Publisher and pack IDs never determine the OS sandbox identity. Updating an existing instance retains its ID, saves and current grants. Any wider access requires a fresh user grant. The game can use a native GPU driver and create an ordinary window. Avoiding the VM presentation path removes a known source of cost from the first experiment. These native mechanisms share the host kernel, windowing and graphics stack. A hardware VM is a distinct higher-isolation option if its guest, virtual devices, graphics backend and host bridges can be qualified. Every mode must state its boundary, protect sign-in and preserve instance data. A failed or unavailable boundary must stop the launch or offer the user a separately qualified protected option. [Microsoft AppContainer model](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation) · [Bubblewrap security model](https://github.com/containers/bubblewrap) · [QEMU security support and device scope](https://www.qemu.org/docs/master/system/security.html)
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — What Modrinth already does with sync
-
-## What Modrinth already does with sync
-
-* **Shared Instances.** An owner invites players and pushes changes. Players preview the content at acceptance and can review updates when they next play. The app highlights files unavailable on Modrinth, distinguishes owner-managed content from player additions and warns that private shares receive different moderation from published projects. App 0.22.0 lets the owner select files anywhere in the instance, marks executable file types ineligible for upload and skips files a recipient already has. That saves repeated transfers. A mod JAR can still execute code once loaded. An executable-file filter and a review screen therefore answer different questions from runtime containment. [Sharing and review workflow](https://modrinth.com/news/article/shared-instances/) · [0.22.0 file handling](https://modrinth.com/news/changelog/app/0.22.0)
-* **Server Projects.** An operator can list their server and declare vanilla compatibility or specify a published or uploaded modpack. The Modrinth App creates a linked instance. Players can add client-side mods, and must accept a new required version before launching the linked instance again. Publishing a Server Project is distinct from buying Modrinth game-server hosting. The project's announcement describes specifying a minimum set of required mods as a possible future model; its documented launch model uses a required pack for modded servers. [Server Projects and linked-instance rules](https://modrinth.com/news/article/introducing-server-projects/)
-* **Modrinth Hosting.** Its hosting panel lets operators select content for the server, players or both, invite players, and push changes to managed player instances. Other launchers can import an exported player-content `.mrpack`. That is a portable snapshot of the release. The announcement documents ongoing updates through the linked Modrinth instance; it does not establish a public subscription interface that any registry operator and launcher can implement. [Hosting player sync and export](https://modrinth.com/news/article/server-play/)
-* **Runtime containment is active engineering work.** Modrinth's sandbox pull request and Prism's proposed integration were both unmerged drafts when checked. Prism's patch initializes sandboxing off and network access on, and configures one fixed Windows AppContainer name, `PrismLauncherSandbox`, for instances. Its author identifies local hardcoded paths and incomplete behavior. These are implementation comparisons, not evidence about defaults in a released Modrinth or Prism client. [Modrinth sandbox draft](https://github.com/modrinth/code/pull/7758) · [Prism integration draft](https://github.com/PrismLauncher/PrismLauncher/pull/6440) · [Prism proposed settings and profile](https://github.com/PrismLauncher/PrismLauncher/pull/6440/files)
-
-**The competitive test for Carbon is whether an independent client can subscribe to an independent registry, enforce the same bounded installation and update rules, then run arbitrary pack code under a verified per-instance policy.** Invitations, file previews, selective updates, client-side additions and bandwidth savings are already practical expectations. Test whether operators and players value the extra control enough to adopt another client, and whether existing launchers would implement the protocol.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Where the protocol creates value
-
-## Where the protocol creates value
-
-A validly signed pack may deliberately contain hostile code. The digest tells the client which bytes it received. The publisher signature tells it who authorized those bytes. The trusted client determines the local permissions, the owner of the player's saves determines what persists, and the operating system enforces the selected boundary. TUF addresses distribution and update attacks such as replaced content, rollback, freeze and repository-key compromise within its trust assumptions. It does not review mod behavior. [TUF security model](https://theupdateframework.io/docs/security/) · [TUF specification](https://theupdateframework.github.io/specification/latest/)
-
-| Party | Powers to grant | Powers to reserve |
-| --- | --- | --- |
-| Registry operator | Serve signed public metadata and artifacts, mirror authorized content, authenticate private subscriptions. A static host can serve the read-only public protocol. | No command channel to the player and no decision on host permissions. A registry login is separate from Microsoft sign-in, publisher signing and control of a game server. |
-| Publisher | Describe a version, immutable content, supported OS/architecture, required game/loader/JVM versions, optional features, runtime entry points and requested capabilities. Delegate publication to a given pack or namespace. | Cannot select a host interpreter, write to a host path, install a driver, grant a permission, redefine an official download origin or replace Carbon's trusted runner. |
-| Trusted client and OS broker | Validate and stage bytes, choose a compatible protected runner, resolve trusted components, obtain user grants, launch and supervise the instance, commit or roll back the selected release. | Keep credentials, trust metadata, signing keys, installer/updater and other instances outside pack access. Never run downloaded setup code to *discover* the policy needed to contain it. |
-| Pack process tree | Execute Java, scripts, native helpers and pack installers using the selected host-compatible ABI or supported guest environment. Write only to its allotted instance state and use approved channels. | Same boundaries apply to installers, subprocesses and the game. Arbitrary native code implies that paths, extensions and Java class-level restrictions cannot enforce containment. |
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — A minimal read protocol and content profile
-
-### A minimal read protocol and content profile
-
-1. **Subscribe and establish trust.** Import an HTTPS registry locator plus an independently authenticated root or fingerprint. A user-entered fingerprint, trusted publisher invitation or previously installed trust anchor can do this. First-contact trust without independent confirmation needs a visible trust decision. Keep registry scope, TLS, read credentials, publisher keys and the application's own update root separate. A leaked private-registry token should grant at most its published read scope.
-2. **Resolve a release.** Use TUF root, timestamp, snapshot and delegated targets to authenticate a pack/channel index and an immutable version-manifest target. A channel can move. A release resolves to a target digest, dependency closure and explicit per-platform variants. Name semantic pack versions separately from monotonically increasing metadata versions. Use existing TUF client libraries and standard serialized metadata. Define the pack manifest's version, required versus optional fields, duplicate-key rejection, role vocabulary and compatibility rules. Unknown required features fail closed. An OCI registry can optionally store the blobs, but a static HTTP directory should also pass the same read fixtures. [TUF specification](https://theupdateframework.github.io/specification/latest/) · [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md)
-3. **Describe every downloadable input.** Each entry needs a role, destination *inside* the instance, length, a strong digest such as SHA-256 or SHA-512, platform/side selectors, source/provenance and authorized retrieval method. Roles can include mods and nested mods, configs, resources, shaders, pack scripts, loader/installers and native helpers. Payload bytes are unrestricted within those roles. Assign bootstrap entry points to an instance-relative file plus an argument array or a runtime supplied inside the sandbox. Keep the host manifest declarative. A file labelled as config or artwork is still untrusted. Nested archives and embedded code inherit the same boundary. [Modrinth file, environment and override model](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack) · [KubeJS script folders](https://kubejs.com/wiki/tutorials/getting-started)
-4. **Resolve the full transfer before executing.** Apply this rule to transitive loader libraries, native classifiers, nested downloads, optional selections, mod-installed updates and any executable bootstrap. Pin official game/runtimes through a client-controlled resolver, independently of registry content. The host fetcher accepts only allowed origins or a validated local user import, enforces origin and size limits across redirects, verifies lengths/digests and can provide a read-only artifact cache inside the boundary. For dynamically downloading installers, proxy approved immutable artifacts or stage them ahead of time. An undisclosed download blocks the reproducible install with its missing dependency identified. The pack may generate and execute new code *inside* the instance. A running game with an approved network connection can receive arbitrary application data over that connection. Promise control over installation transfers and permitted destinations, never complete knowledge of the contents of an allowed gameplay stream.
-5. **Install transactionally.** Stream to private staging, cap file count, individual/total bytes, expanded bytes, nested depth and time, and check free disk for both install and rollback. Specify one portable, relative path form. Reject ambiguous or colliding names after normalization and case-folding, absolute/parent paths, drive/UNC/alternate streams, device names, symlinks, hard links, reparse points and overwrites outside the destination. Keep mutable working data separate from the trusted staging tree. Use an atomic release pointer and a transaction lock. The last verified install should survive a crash, disk-full condition or concurrent update. Verify a cache hit before trusting it. Never grant the game write access to a deduplicated cache shared with another profile.
-6. **Define revocation and offline operation.** Support publisher-key rotation, target withdrawal, expiry and separately authenticated blocked-digest advisories. Retain the last trusted metadata version to reject stale or mixed updates. A security rollback publishes a *new* signed channel revision pointing at a known-good artifact and honors the blocklist. Specify separately whether and for how long an installed last-verified release can launch offline. A disconnected client cannot know about a new revocation. On reconnect, enforce the current policy before a new launch. Do not delete a player's worlds when a release is revoked. [TUF update workflow](https://theupdateframework.github.io/specification/latest/)
-
-**Example pull.** A plain HTTPS server can expose TUF's conventional metadata paths, with the signed targets naming a channel index, immutable release manifests and content blobs. A client subscribed to `example.org/packs/skyblock` first authenticates fresh metadata and resolves `stable` to release 12's digest. It chooses the Linux or Windows helper declared in release 12, downloads the exact referenced bytes and reports the total before installation. A local preference such as “allow this multiplayer server” lives outside those documents. A static-server implementation and a Carbon Panel adapter should serve the same target objects and pass the same fixtures. [TUF specification](https://theupdateframework.github.io/specification/latest/)
-
-**Reuse existing formats at the edge.** An `.mrpack` carries pinned file hashes and URLs, game/loader dependencies, client/server selection and embedded override trees. Verify the enclosing archive, enumerate the effective overrides and resolve origins before generating the protected release. Packwiz already links `pack.toml`, its hashed index and metafiles, supports side-specific content and can be self-hosted. Its common prelaunch installer flow should become client-controlled resolution or an **in-boundary** bootstrap. Preserve overrides and scripts when representable, and explain unsupported resolution or permissions. Carbon Panel already serves raw packwiz data, supports pack import and exports mrpack, CurseForge and packwiz ZIP. An adapter could publish a verified immutable snapshot from Modpack Studio without making Panel a registry dependency. The repository code provides a starting point for the publisher, with client enforcement and TUF publication still to build. [Modrinth format](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack) · [Packwiz index](https://packwiz.infra.link/reference/pack-format/index-toml/) · [Packwiz install workflow](https://packwiz.infra.link/tutorials/installing/packwiz-installer/) · [Carbon Panel pack export](../../internal/packwiz/packwiz.go) · [Carbon Panel pack handlers](../../internal/rpc/handlers/packwiz.go)
-
-**Distribution rights affect reproducibility.** Preserve origin, upstream version IDs and license information. For a mod with third-party distribution disabled, use the provider-authorized retrieval or manual import when permitted, verify the expected digest and report a missing artifact when it cannot lawfully be supplied. Do not equate an observed download URL with redistribution rights. Obtain the player's entitled Minecraft assets through approved sources. Distribute the registry, client and permitted mods independently of Mojang's game binaries. Confirm third-party authentication registration and terms before committing to a bundled launch flow. [CurseForge distribution controls](https://support.curseforge.com/en/support/solutions/articles/9000207877) · [CurseForge pack export rules](https://support.curseforge.com/support/solutions/articles/9000197908) · [Minecraft EULA](https://www.minecraft.net/en-us/eula) · [Minecraft Java support, including application review](https://help.minecraft.net/hc/en-us/sections/44460521913485)
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Windows — launch the entire process tree in an AppContainer
-
-### Windows — launch the entire process tree in an AppContainer
-
-The trusted launcher creates a per-instance AppContainer profile/SID, supplies an explicit capability list via process startup attributes and launches the installer or game there. Microsoft documents this for unpackaged Win32 processes and documents LPAC as the tighter option that opts out of broad access granted to All Application Packages. Give the instance identity read/execute access to its selected JRE and immutable files, and write access to its private work/save directories. Use a supervised job without breakaway, explicit handle inheritance, a clean environment, validated IPC and resource limits. Start with the narrowest working capabilities and verify *effective* child tokens and access. Windows also offers a separately documented **preview** packaged Win32 isolation workflow on Windows 11 24H2 or newer. Ordinary MSIX packaging can run a desktop process at normal trust. Microsoft's newer MXC interface may reduce policy plumbing, subject to backend/build-specific controls and equivalent gaming tests. [Unpackaged AppContainer and LPAC](https://learn.microsoft.com/en-us/windows/win32/secauthz/implementing-an-appcontainer) · [Win32 isolation preview](https://learn.microsoft.com/en-us/windows/win32/secauthz/app-isolation-overview) · [MSIX process models](https://learn.microsoft.com/en-us/windows/msix/msix-containerization-overview) · [Job objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) · [MXC backend support](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/platform-support)
-
-Let the sandboxed game's GLFW or SDL create the Windows game window and render to the vendor GL/Vulkan driver. Verify JVM JIT, LWJGL/JNI extraction, child loaders, OpenAL audio output, keyboard layouts, fullscreen and raw/relative mouse against each supported driver. Pandora's implementation specifically grants its AppContainer `WINSTA_WRITEATTRIBUTES` for cursor clipping and positioning. That is a concrete interoperability cost. Reproduce the minimum needed, scope grants to the instance and test what those grants also enable. Check clipboard, cross-window capture/input, record/loopback audio, shell/URI activation, inherited file and IPC handles, COM and named pipes in the real profile. Broker operations must be narrow and authenticated. Separate the privileged setup service, if needed, from game-facing code. If a necessary GPU/window grant exposes unacceptable host data on a supported build, restrict that profile or use a qualified VM. [Pandora's Windows implementation](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/windows/appcontainer.rs) · [AppContainer device and window isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Linux — give each launch a private filesystem and display
-
-### Linux — give each launch a private filesystem and display
-
-Build a game-specific bubblewrap profile, or an equivalently constrained child sandbox created through Flatpak. A Flatpak containing both the launcher and game can share app-private files, tokens and sockets unless the child is isolated again. Start with a minimal root, read-only runtime, private home and temporary directories, separate mount, PID and network namespaces, no unnecessary capabilities, a compatible seccomp policy and resource limits. Pass only the tested graphics devices and driver libraries. Qualify distributions that restrict unprivileged user namespaces and check the actual installed sandbox policy. Bubblewrap deliberately leaves the policy to its caller. [Bubblewrap](https://github.com/containers/bubblewrap) · [Flatpak sandbox permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html) · [Flatpak child sandbox and overrides](https://docs.flatpak.org/en/latest/flatpak-command-reference.html)
-
-Present the game using a restricted Wayland connection or a nested game compositor exporting one normal host window. Give legacy X11 clients a **private per-instance Xwayland**, no host Xauthority, no shared X socket, and no access to other X clients via abstract Unix sockets. Valve's nested gamescope provides the personal Xwayland/display precedent. Pandora's Linux implementation binds an X socket and Xauthority when present, illustrating the difference between UI compatibility and separation from other desktop clients. Isolate the game from the session/system bus, desktop portals that grant unintended access, agent sockets and the host runtime directory. Accept save imports/exports only through an explicit, narrow user-selected operation. Verify clipboard isolation, monitor reconfiguration, changing focus, alt-tab, relative pointer lock and multi-monitor DPI on the target compositors. [Gamescope](https://github.com/ValveSoftware/gamescope) · [Xwayland architecture](https://wayland.freedesktop.org/docs/book/Xwayland.html) · [Pandora's Linux implementation](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/unix/linux/bwrap.rs) · [Flatpak permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html)
-
-For sound, provide a playback-only broker or a restricted PipeWire connection with a verified sink-only policy. Flatpak describes its broad PulseAudio permission as including microphone input and other sound devices. Prove that the game cannot enumerate or capture microphones, desktop monitor audio or screens unless the player expressly grants the relevant capability. Test hot-plug and default-device changes. Render nodes expose the GPU driver to the process. A Linux kernel/driver compromise remains inside the native runner's threat model. [Flatpak sound and graphics permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html) · [XDG portal and PipeWire access control](https://flatpak.github.io/xdg-desktop-portal/docs/pipewire.html)
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Sessions, network and persistent data
-
-### Sessions, network and persistent data
-
-* **Identity.** Perform Microsoft authentication and entitlement checks in the trusted client using its own registered application and platform-protected secret storage. Keep refresh tokens, browser cookies, launcher account files, service tokens and signing secrets out of the pack environment, command logs and crash uploads. A conventional Minecraft bearer handed to the game can be read and used by a mod in the same JVM, including inside a VM. Prototype a dummy session value and narrow per-launch broker, with typed provider operations, bound instance, expiry, destination/connection authorization and rate limits. Validate licensed single-player, online-mode join, reconnect, profiles, secure chat and supported versions/loaders. Treat Realms and mods that call different auth services as explicit compatibility cases. VoxelSprout describes a four-provider proxy with denied account changes and unavailable Realms, and says Windows/Linux are still under test. An authorized malicious game can still use permitted operations during its session. Never silently give it the reusable token to recover compatibility. [Modrinth authentication stages](https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues) · [VoxelSprout's documented tradeoffs](https://voxelsprout.com/launcher/wiki/sandbox-and-privacy)
-* **Network.** Separate trusted installation fetches from the game. Offline launch can use a private network namespace or no network capability. The integrated single-player server may need loopback *inside the instance*. Multiplayer needs an approved game endpoint, optional service-specific capabilities and an explicit local/private-address grant for a LAN server. Broker connections through a constrained endpoint or enforce the instance identity, destination and protocol in a firewall. A proxy environment variable, broad Internet capability or NAT alone cannot enforce this. Resolve and revalidate addresses, SRV results, redirects, IPv4/IPv6 and lifecycle changes. Deny unrelated host loopback, LAN, link-local, multicast/discovery, inbound listeners and DNS egress by default. An allowlisted multiplayer endpoint can receive anything the game already knows. Windows Filtering Platform exposes package-ID and remote address/port conditions on relevant filtering layers. On Linux, a private network namespace plus a narrow broker or filtered network interface is a candidate. Validate with ordinary allow/deny probes on each OS. [Windows Filtering Platform conditions](https://learn.microsoft.com/en-us/windows/win32/fwp/filtering-conditions-available-at-each-filtering-layer) · [Flatpak network and abstract-socket caveats](https://docs.flatpak.org/en/latest/sandbox-permissions.html)
-* **Persistence.** Keep each pack's saves and settings in a separate writable location with quotas and crash recovery. The authorized mod can alter or destroy the world it is allowed to play. Have the trusted client keep a recoverable snapshot outside the sandbox before migration or opening important worlds with an updated pack. Preserve old worlds on rollback, uninstall or revocation, and do not automatically open a world with an older incompatible game. Recreate scratch/install state from the signed closure. No host profile mounts, shared launcher databases, clipboard/file transfer, microphone, camera, USB, controller passthrough or unrestricted shell by default. Explicit grants are local, narrow, revocable and shown to the player. Keep account state, backups and other instances out of any grant.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Hardware-isolated options and graphics reality
-
-## Hardware-isolated options and graphics reality
-
-**Version the graphics requirement per pack.** Vanilla 1.17 moved to OpenGL 3.2 core. Vanilla 1.21.9 raised the runtime floor to GL 3.3, relevant to the 1.21.11 lab. Sodium officially supports up-to-date OpenGL 4.5-capable devices, while its maintainers say many older GL 3.3 devices may work. Iris compute shader programs require GL 4.3. In 26.2, Mojang shipped an experimental Vulkan backend requiring Vulkan 1.2, dynamic rendering and push descriptors, alongside OpenGL. Its July 2026 published minimum **hardware** target uses Vulkan 1.3 and 1080p/30 Fast. Release 26.3 moved windowing and input from GLFW to SDL3, uses relative mouse in gameplay and defaults to borderless fullscreen. The 26.4 snapshot 9/10 notes made Vulkan the default and the team planned that for release. The 24 November build was explicitly a 26.4 pre-release. Distinguish a retail release, a prerelease default, a published hardware target and a mod's supported driver range. A physical RTX label or one successful GL context answers none of those per-guest questions. [1.17 notes](https://feedback.minecraft.net/hc/en-us/articles/4402626897165-Minecraft-Caves-Cliffs-Part-1-1-17-Java) · [1.21.9 notes](https://feedback.minecraft.net/hc/en-us/articles/39966147272589-Minecraft-Java-Edition-1-21-9-The-Copper-Age) · [Sodium](https://github.com/CaffeineMC/sodium) · [Iris shader stages](https://shaders.properties/current/reference/programs/overview/) · [26.2](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-2) · [system requirements](https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements) · [26.3](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3) · [26.4 snapshot](https://www.minecraft.net/en-us/article/minecraft-26-4-snapshot-9) · [26.4 pre-release](https://www.minecraft.net/en-us/article/minecraft-26-4-pre-release-1)
-
-| Candidate | Evidence | Decision for Carbon |
-| --- | --- | --- |
-| VirtualBox on Windows, Linux guest | Oracle documents guest VMSVGA/Mesa OpenGL 4.1 and a seamless mode that masks the guest desktop. Its 7.2 CLI lists the SDL frontend. The SDK exposes framebuffer attachment, keyboard and mouse interfaces. The SDL frontend source contains its own fullscreen/window handling. [Guest graphics](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/guestadditions.html) · [CLI](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/vboxmanage.html) · [SDK](https://download.virtualbox.org/virtualbox/7.2.6/SDKRef.pdf) · [SDL code](https://github.com/VirtualBox/virtualbox/blob/main/src/VBox/Frontends/VBoxSDL/VBoxSDL.cpp) | Plausible short older-OpenGL comparison with a single-app guest compositor. A Carbon-owned frontend could own a window and send input, but accelerated frame delivery in that frontend, packaged SDL availability, raw mouse and gameplay cadence need proof. The documented GL ceiling is below Iris compute and Sodium's supported range. The guide does not document guest Vulkan. Oracle 7.1 explicitly cautioned against enabling 3D for untrusted guests. That wording is absent from the reviewed 7.2 Guest Additions/Security sections and the 7.2.22 manual. Treat the renderer/device attack surface as a security gate. Base package GPLv3 obligations and Extension Pack redistribution need separate review. Oracle's ordinary PUEL and Enterprise Extension Pack terms do not authorize redistributing its binaries. [7.1 warning](https://download.virtualbox.org/virtualbox/7.1.0/UserManual.pdf) · [7.2 security](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Security.html) · [7.2.22 manual](https://download.virtualbox.org/virtualbox/7.2.22/UserManual.pdf) · [Oracle licensing FAQ](https://github.com/VirtualBox/virtualbox-website/blob/main/wiki/Licensing_FAQ.md) |
-| Windows-native crosvm/WHPX, gfxstream, Linux guest | Windows build instructions, WHPX, graphics and display build flags exist. Google Play Games on PC ships a sandboxed Vulkan/ANGLE path with pointer capture for Android games. ChromeOS Crostini uses crosvm and Sommelier to integrate guest applications. Mesa Zink can provide **desktop** OpenGL over Vulkan when the virtual GPU exposes the necessary features. [crosvm Windows build](https://crosvm.dev/book/building_crosvm/windows.html) · [crosvm features](https://crosvm.dev/doc/crosvm/) · [Google Play Games](https://developer.android.com/games/playgames/pg-emulator) · [Crostini](https://www.chromium.org/chromium-os/developer-library/guides/containers/containers-and-vms/) · [Zink requirements](https://docs.mesa3d.org/drivers/zink.html) | Best architectural precedent for a custom Windows VMM investigation. Google's Android GLES path is a different guest/API. A Windows/Linux experiment on Intel Arc reported that patched gfxstream ran vkcube/vkmark in its host window, while Zink hung and mouse input failed. The same author's **different** QEMU/Venus fork reports working virgl and Zink, with a game benchmark and a desktop SDL display. Treat both as author reports. Test guest desktop GL/Vulkan, mouse, no persistent/full-frame copy bottleneck, isolation of the host renderer, disabled unneeded devices and a reproducibly distributable build. No public turnkey Minecraft runtime follows from either. [crosvm experiment](https://github.com/cmspam/crosvm-gfxstream-windows-host) · [WINQ-EMU experiment](https://github.com/cmspam/winq-emu) · [upstream QEMU graphics](https://www.qemu.org/docs/master/system/devices/virtio/virtio-gpu.html) |
-| Windows Sandbox or general Hyper-V GPU-P/DDA | Windows Sandbox has vGPU on compatible hardware and supported editions (including Pro, Enterprise and Education, excluding Home). Its CLI can start, execute and connect. Microsoft describes the remoted full desktop, without VAIL graphics for this path. vGPU can increase attack surface. Generic Hyper-V GPU-P/DDA support guidance excludes desktop-class hardware and client OSs. [Sandbox editions](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-sandbox/windows-sandbox-overview) · [Sandbox CLI](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli) · [WSB settings](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) · [WDDM graphics](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/gpu-paravirtualization) · [Hyper-V support](https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/troubleshoot-hyper-v-gpu-assignment-partitioning-passthrough-issues) | Useful disposable compatibility lab. Built-in desktop remoting and a vGPU do not establish a per-game presentation API, hardware desktop GL/Vulkan driver, audio/input quality or support for consumer GPU-P provisioning. Avoid a product dependency on copied driver files, a particular host edition or host security settings weakened to start the VM. |
-| WSLg/WSL2 plus a nested isolated guest | Microsoft's shipped WSLg integrates Linux windows using Weston, RDP/RAIL or VAIL, accelerates OpenGL via Mesa D3D12 and bridges sound. Its documentation describes discrete-GPU presentation transfers. WSL distributions share VM/kernel infrastructure and opt into Windows integration. [WSLg architecture and performance](https://github.com/microsoft/wslg) · [WSL distribution architecture](https://learn.microsoft.com/en-us/windows/wsl/about) | Valuable prototype and UI precedent. Keep hostile code out of a normal user's integrated distro. Nesting adds another boundary and a second path to get frames out. Retain only if profiled game presentation materially improves while host mounts, interop, shared sockets and credentials remain inaccessible. |
-| Linux KVM/QEMU or crosvm with virtio-gpu; VMware Workstation comparison | Upstream QEMU documents virgl, Venus and rutabaga/gfxstream, with host/guest requirements. Mesa documents GL 4.3 for Linux guests on VMware Workstation 17/Fusion 13. [QEMU virtio-gpu](https://www.qemu.org/docs/master/system/devices/virtio/virtio-gpu.html) · [Mesa SVGA3D](https://docs.mesa3d.org/drivers/svga3d.html) | Linux is a sensible first VM host for comparing native, virgl and Vulkan-backed paths with the same workload. Workstation is a comparison for older packs, subject to license/deployment and UI ownership. Neither this version number nor a host Vulkan renderer establishes guest Vulkan compatibility. |
-
-The VM can boot a supervised compositor directly into the game, offer a single game surface to a Carbon-owned host window and keep boot, launcher and shutdown screens under Carbon control. A hidden VM with SPICE/VNC/RDP/SDL visibly exposing a guest desktop fails the user experience. Treat the guest as able to draw anything *inside* the game surface. Draw account prompts and security grants exclusively in trusted host UI that the game cannot invoke or imitate as an authorization. Send relative motion while pointer-locked, absolute motion and IME/text in menus, key-up events on focus loss and audio output through distinct channels. Recreate fullscreen on the **host** display and propagate new size/DPI to the guest. Compare shared GPU surfaces with a bounded hardware encode/decode path if direct sharing fails. A codec adds encode/decode latency and visual tradeoffs even for a local player. Never use synchronous full-frame CPU readback as the default without measuring displayed gameplay. [WSLg](https://github.com/microsoft/wslg) · [Google's pointer capture and renderer precedent](https://developer.android.com/games/playgames/pg-emulator) · [Minecraft 26.3 windowing](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3)
-
-**What the Carbon lab established.** The reported Prism session launched unmodded Java 1.21.11 in libkrun under WSL2 on an RTX 3050 Ti Laptop. Dedicated X11 and GPU relays carried the session. Virpipe submitted rendering to host Mesa D3D12. At 2560 Ã— 1440 a synthetic isolated measurement reported a 1.6 ms median draw and 66.9 ms median pixel readback. The latter is about four 60 Hz frame intervals, so a blocking readback every frame is a credible cause to investigate. The player reported choppiness. There was no Minecraft FPS, displayed-frame-time trace or input latency measurement. Those medians cannot be converted into measured game FPS, nor do they establish that the real game used the same readback path. A real account signed into this lab guest. That setup does not qualify hostile mods and must not be reused as the account design.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Native Windows pilot results
-
-## Native Windows pilot results
-
-A direct test harness used the first public Modrinth draft-backend revision identified in the pilot that matched Prism’s helper interface. Prism’s proof of concept hardcodes a local path and pins no library commit, and the upstream Windows CI run checked for the pilot did not provide a working binary. The harness created a separate AppContainer identity for each test instance. The Prism patch uses one fixed Windows profile. The pilot exercised the adapted backend directly; a completed Prism GUI build and installation of a published modpack remain separate milestones. [Modrinth draft backend](https://github.com/modrinth/code/pull/7758) · [Prism integration draft](https://github.com/PrismLauncher/PrismLauncher/pull/6440) · [Prism patch](https://github.com/PrismLauncher/PrismLauncher/pull/6440/files)
-
-* **Gameplay.** Vanilla Minecraft Java 1.21.11 ran with Mojang’s Java 21 OpenJDK runtime and Intel hardware OpenGL. The game window’s owner was confirmed to be the JVM process carrying the AppContainer token. A demo world loaded and saved. The player reported that gameplay felt essentially native and smooth, and that audio worked. FPS, frame times and a matched native baseline were unmeasured. The game ran without online credentials.
-* **Isolation.** Two purpose-created identities used disposable files. Each bootstrap child carried its parent’s AppContainer SID, could read and write its own instance, and could read a staged artifact. Attempts to write the artifact or access the other test instance were denied. Only the host control connected to the disposable loopback listener. General Internet and LAN restrictions, account brokerage, broader Windows security and other Windows configurations still need their own tests.
-
-Advance the Windows runner to a published pack with a real bootstrap and repeat the same tests for its children. Extend the Linux filesystem checks below to cover the same portable contract with a real game. The offline tests require no primary account. Reserve a dedicated test account for the later online authentication gate.
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Linux filesystem pilot
-
-## Linux filesystem pilot
-
-On Ubuntu under WSL2 with Linux 6.6 and upstream bubblewrap 0.9, an ordinary user (UID 1000) ran two separate `bwrap --unshare-all` invocations. Each received its own writable instance mount and the same read-only staged file. In each sandbox the parent shell wrote its own file and confirmed that the sibling instance path was absent. Its child shell read the permitted files, could not access the sibling instance and could not modify the staged file. The host verified both permitted changes and that the staged file stayed unchanged.
-
-This establishes the tested filesystem behavior, including inheritance by a child. Both launches used the same ordinary host UID; the separate mount views enforced the observed separation. Modrinth's Linux integration, native Linux desktop gameplay and the wider security boundary remain untested. [Bubblewrap](https://github.com/containers/bubblewrap)
-
-
----
-
-# Source: docs/research/carbon-mine-registry-and-client-feasibility.md — Experiments that decide whether to ship
-
-## Experiments that decide whether to ship
-
-| Gate | Experiment | Evidence required |
-| --- | --- | --- |
-| 1. Protocol interoperability and adoption | Publish one signed static registry with independent authoring and reading implementations. Exercise identical fixtures on Linux and Windows, including mirrored and provider-direct files, private subscriptions, wrong keys, stale/expired metadata, withdrawn releases, unsupported features, interrupted installs and attempted out-of-instance destinations. Import a real mrpack and a packwiz pack and compare the resolved trees. | Identical portable release and dependency digests, predictable platform variants and failure reasons, working key rotation and last-good recovery. Ask unaffiliated server/pack owners to publish without installing Carbon Panel; ask an independent client implementer to reproduce a release from the spec. Record import fidelity, workarounds, install time and whether a switched launcher saved enough support work to keep it. |
-| 2. Launch and isolation | Test native Windows and Linux externally from installation through all children. Use harmless sentinel files/services and grant/revoke tests for other instance data, tokens, backup, LAN/loopback, clipboard, capture devices and IPC. Include a pack-controlled installer, child binary, KubeJS and a JNI mod. Also test offline, crash, restart and two concurrent instances. | Host-verified denials, narrowly approved actions that work, no uncontained startup even when a dependency fails, no shared writable executable cache, and preserved worlds after interruption. Any access outside a claimed boundary blocks that profile. Record kernel, runtime, tool and policy versions. |
-| 3. Gaming and graphics | On the same hardware/settings/world seed compare ordinary native Minecraft, protected native Minecraft, then any VM contender. Include older OpenGL pack, 1.21.11, a supported current release, a Vulkan case, Sodium/Iris with a representative compute shader, a heavy Forge/NeoForge/KubeJS pack and a native helper. Test Intel/AMD/NVIDIA, integrated/discrete/hybrid laptops, Windows Home/Pro and representative Wayland environments. | Record actual GPU/renderer, GL/Vulkan version/extensions, chosen game backend, virtual/physical adapter, RAM/VRAM, loading and shader compilation times. Capture game-side and host-displayed frame intervals (median/p95/p99), dropped/repeated presents, and input-to-display latency. Test 1080p and 1440p, fixed and uncapped, on AC with matching render distance/settings. Sample warm play plus chunk loading separately. No software fallback can count as hardware qualification. [PresentMon metric definitions](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md) |
-| 4. Presentation and accounts | Exercise F11/borderless, exclusive requests, alt-tab, drag/resize, suspend/resume, display change, mixed DPI, high-rate mouse, text entry, copy boundaries, playback/device switching and optional mic/voice chat. Verify licensed offline play and real online-mode joins with a dedicated test account kept in the trusted launcher. | One normal game window and no exposed guest desktop, stable camera motion, clean focus release, usable audio and clear grant prompts. Capture frame pacing plus physical input latency when instrumentation lacks coverage. Confirm no reusable login material in the game, logs or other instance. Publish known limitations for Realms, chat signing and mod-specific auth. |
-| 5. Distribution and support | Install and update on fresh supported machines, standard-user play after any disclosed provisioning, concurrent launchers, driver/OS updates, failed updates and recovery with previous user data. Review license/redistribution terms, dependencies, provenance, OS prerequisites and security-maintenance ownership. | A reproducible signed client build with versioned policy, supported hardware/OS matrix, a rollback path and an operator who can patch the launcher, sandbox and any guest image. Any required manual hypervisor driver copying or disabling of host protection eliminates that configuration from the consumer default. |
-
-**Initial performance decision rule, proposed for the pilot.** Select packs that can sustain native 60 FPS at 1080p on the chosen test PC. In a predefined warm-play path, aim for at least 90% of the native displayed-frame rate, p95 frame interval within 20% of native and no more than one additional 60 Hz refresh (16.7 ms) of median input-to-display latency. Inspect p99, audio glitches and chunk-generation stalls separately. Set lower-tier and 1440p targets against the same machine's baseline rather than promising 60 FPS for every pack. Treat these as engineering targets, publish the traces, and re-evaluate them with players. A presenter reporting 60 repeated frames/sec while the game updates 15 times/sec fails.
-
-**Proceed first with an independently consumable registry and the native sandboxes.** They can deliver value before a hardware-backed mode exists. The go/no-go point is whether an unrelated publisher can ship an expressive pack, including scripts and native helpers, and players on both platforms can play it without granting access to their host or reusable credentials beyond the documented boundary. A GPU-backed VM earns a place once it produces a credible extra security boundary and meets the same presentation, compatibility and distribution gates.
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md
-
-<!-- SPDX-License-Identifier: MPL-2.0 -->
-
-# carbonmine desktop launcher reuse
-
-Source review, 26 November 2026. Scope is Minecraft Java Edition on Windows and desktop Linux. The engine runs on the player's computer, behind Carbon's own desktop UI or as part of a rebranded launcher. The [registry feasibility brief](carbon-mine-registry-and-client-feasibility.md) supplies the trust model. This review treats the sync protocol as an input and compares how launchers would consume its verified releases. The findings come from published packages, upstream source and release records. They describe integration candidates pending runtime qualification.
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Recommendation
-
-## Recommendation
-
-**Prototype a Carbon-owned UI with XMCL's published local libraries first.** `@xmcl/core` can produce Java arguments without starting the game. `@xmcl/installer` can execute a modern Forge installation workflow with caller-supplied download and Java execution functions. These are both points where Carbon must control execution. Use a native helper informed by Pandora for AppContainer and bubblewrap. Keep Prism as the full-launcher comparison and PortableMC as a Rust-only fallback if the Node runtime becomes a material constraint. This ranking assumes the launcher needs Carbon's own install, permission and update experience. [XMCL launch API](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/core/launch.ts#L654-L781) · [XMCL installer runtime](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/installer/installManifest.ts#L630-L652) · [Pandora process API](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/command.rs#L80-L98) · [PortableMC library](https://docs.rs/portablemc/5.0.6/portablemc/)
-
-The deciding test is whether Carbon can replace **every pack-controlled execution path**, starting with the installer. This includes loader processors, scripts, native helpers and game descendants. A game launch wrapper alone leaves earlier installers outside its boundary. Carbon also needs to keep its separate local instance ID, immutable release selection, update transaction, snapshots, account broker and permissions authoritative. The local engine can resolve the launcher-approved Java runtime, game files, loader metadata, version rules, native libraries and structured arguments. The native runner owns process creation and supervision.
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Desktop UI and performance
-
-## Desktop UI and performance
-
-Build the GUI around a community's shared pack, its current release, changes awaiting approval and one protected Play action. Existing launchers provide individual patterns for those jobs. Their whole-app layouts are built around different instance, provider and permission models.
-
-Keep the first GUI independent of the launch adapter. The XMCL route can load the launcher libraries in a local Node helper when needed and stop it after preparation. A native Rust route could use the same UI and runner with PortableMC or a narrower resolver. A Tauri shell is one packaging option for either route and supports bundling a Node sidecar. A full XMCL desktop fork would carry Electron. Compare the actual processes and installer artefacts on both target platforms before selecting a shell. [Tauri sidecar support](https://v2.tauri.app/develop/sidecar/) · [Tauri Node example](https://v2.tauri.app/learn/sidecar-nodejs/) · [Desktop XMCL repository](https://github.com/Voxelum/x-minecraft-launcher)
-
-**Official Minecraft Launcher.** Mojang's published desktop component manifests list a native launcher library alongside the Chromium Embedded Framework (CEF) on Windows and Linux, which establishes embedded Chromium for those published builds. A Microsoft posting for the launcher team lists C++ for core work and React, Node.js and TypeScript as preferred UI experience. That is evidence for the team's UI stack. The manifests and the posting do not establish the exact frontend dependency set in the current Microsoft Store release. [Windows component manifest](https://piston-meta.mojang.com/v1/packages/0a34eb09b9fa59c38e5e41be67ec046153da7e16/manifest.json) · [Linux component manifest](https://piston-meta.mojang.com/v1/packages/0f5faa36de53cc2883b501a7a18e402966930f2b/manifest.json) · [Microsoft launcher team posting](https://work180.com/en-us/for-women/employer/microsoft/job/409336/senior-software-engineer---minecraft-launcher)
-
-| Feature | Source to borrow from | Carbon's version |
-| --- | --- | --- |
-| One-click play with a clear update preview | Modrinth shows shared-instance contents before acceptance and offers a change review when players come back to play. | Show the verified release, material file changes and requested rights before activation. Surface the last playable release and give install progress and concrete failure reasons. [Shared-instance workflow](https://modrinth.com/news/article/shared-instances/) |
-| Skip duplicate transfers | Modrinth 0.22.0 skips files the recipient already has. | Look up verified blobs by digest and fetch only missing ones. Measure downloaded bytes and warm sync time when a new version changes only a few files. [Modrinth App changelog](https://modrinth.com/news/changelog/app/0.22.0) |
-| Reduce disk use across instances | Pandora stores identical installed mods using reflinks or hard links. | Keep one client-owned immutable blob per digest. Map shared files read-only, or create independent copy-on-write copies with a normal-copy fallback where necessary. An ordinary hard link in a writable instance can write through to the original file. Keep saves, personal config and generated files independent, with backups outside the process boundary. Measure actual disk use after installing two packs that share most of their content. [Pandora deduplication](https://github.com/Moulberry/PandoraLauncher#features) · [Carbon staging and update rules](carbon-mine-registry-and-client-feasibility.md#a-minimal-read-protocol-and-content-profile) |
-| Familiar instance and diagnostic tools | Prism provides import and instance editing. Pandora provides a live redacted game log. XMCL shows launch failure and exit details. | Keep import and advanced settings available from the instance screen. Show whether a failure occurred during download, verification, installation, runner setup or gameplay. Keep the default launch flow short. [Prism instance workflow](https://prismlauncher.org/wiki/getting-started/create-instance/) · [Pandora features](https://github.com/Moulberry/PandoraLauncher#features) · [XMCL diagnostics](https://xmcl.app/en/features/#crash-and-launch-failure-reports) |
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — XMCL libraries and desktop app
-
-### XMCL libraries and desktop app
-
-X Minecraft Launcher is an MIT-licensed TypeScript/Electron launcher with a maintained desktop release channel. The active app monorepo owns the packages now. The older standalone core repository is archived. The independently published `@xmcl/core` 2.16.3 and `@xmcl/installer` 6.3.7 contain the documented entry points in their shipped declarations and JavaScript. The desktop app can serve as a source example for instance lifecycle and provider integrations, or a secondary full-fork candidate if Carbon adopts its Electron stack. Consuming the packages lets Carbon choose its own frontend. The packages run in a trusted Node process or sidecar. [Desktop release](https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.1) · [Archived core repository](https://github.com/Voxelum/minecraft-launcher-core-node) · [Core package](https://www.npmjs.com/package/@xmcl/core/v/2.16.3) · [Installer package](https://www.npmjs.com/package/@xmcl/installer/v/6.3.7)
-
-- **Game.** `generateArguments` returns an argument vector. The `launch` convenience API also takes a `spawn` override, but its prechecks run separately and the callback must satisfy the expected `ChildProcess` interface. Use the argument-only path in the first prototype and account explicitly for native extraction, asset preparation, Java selection, working directory and environment. Treat every input as a value in the launch plan, with Carbon retaining authority over the corresponding executable and paths. [Launch preparation and spawn](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/core/launch.ts#L654-L781)
-- **Installation.** The modern Forge workflow returns download, filesystem and Java tasks, including processor commands. `executeInstallWorkflow` accepts an `InstallRuntime`, and `createNodeInstallRuntime` lets Carbon supply `download` and `runJava`. The default runtime starts Java itself. Prefer the explicit workflow and check each task's inputs and outputs. The download override controls download tasks in that runtime. Audit metadata retrieval during workflow construction and other installer helpers separately. NeoForge, legacy Forge and the convenience APIs require their own path checks. The Java discovery helper invokes the selected executable, so restrict discovery to trusted JVMs. [Forge workflow](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/installer/forgeWorkflow.ts#L70-L130) · [Execution interface](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/installer/installManifest.ts#L465-L497) · [Runtime overrides](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/installer/installManifest.ts#L630-L652) · [Java discovery](https://github.com/Voxelum/x-minecraft-launcher/blob/829c3f26c8ef635908921088812e1ef95ca76f86/packages/installer/java.ts#L43-L70)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — PortableMC and other embeddable engines
-
-### PortableMC and other embeddable engines
-
-**PortableMC** publishes an Apache-2.0 Rust library and a CLI. The 5.0.6 release documents vanilla, Fabric-family loaders, Forge and NeoForge. Its installer returns a `Game` and `Game::command()` gives the caller a configurable process command. The Forge installation path constructs and executes its own Java process before returning the game. Its processor event reports progress and the caller cannot replace that spawn through the event. For a Rust-first design, reuse resolution and command preparation where verified and adapt the Forge executor or supply independently prepared loader profiles. Budget integration work for its synchronous API, runtime distribution and Carbon-owned instance/account state. The CLI remains useful as an offline compatibility reference. [Published Rust API](https://docs.rs/portablemc/5.0.6/portablemc/) · [Install entry point](https://github.com/theorzr/portablemc/blob/v5.0.6/portablemc/src/base/mod.rs#L301-L328) · [Game command](https://github.com/theorzr/portablemc/blob/v5.0.6/portablemc/src/base/mod.rs#L2152-L2197) · [Forge processor start](https://github.com/theorzr/portablemc/blob/v5.0.6/portablemc/src/forge/mod.rs#L1139-L1168)
-
-**CmlLib.Core** is a NuGet library for a .NET client. Its `BuildProcessAsync` can return an unstarted game process. It documents Java runtime installation, vanilla/Fabric setup and launching existing custom versions. Its separately documented Forge installer lists tests through Minecraft 1.20.1. Treat recent Forge/NeoForge installation and its process control as a separate qualification. It becomes a plausible candidate if Carbon chooses .NET. [Core documentation](https://github.com/CmlLib/CmlLib.Core/blob/master/README.md) · [Forge installer](https://github.com/CmlLib/CmlLib.Core.Installer.Forge)
-
-**`mc-launcher-core`** is a smaller MIT Rust SDK. It exposes structured Java command preparation and declares that its Forge and NeoForge install paths invoke Java directly. Its pinned manifest reports 0.1.2. That makes it a useful source comparison for a narrow Rust design, with the same installer seam to replace and a thinner release record to qualify. [SDK and limits](https://github.com/Star-tears/mc-launcher-core/blob/838daff3e04cfd04b77796f61a6d7d68a36b8aa6/README.md) · [Package metadata](https://github.com/Star-tears/mc-launcher-core/blob/838daff3e04cfd04b77796f61a6d7d68a36b8aa6/Cargo.toml)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Full launcher forks and native runner sources
-
-## Full launcher forks and native runner sources
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Pandora Launcher
-
-### Pandora Launcher
-
-The MIT-licensed native Rust desktop launcher ships Windows and Linux builds. Its v6.0.0 release provides a starting reference for multi-instance UI, Modrinth and CurseForge browsing, Java/runtime setup, account keyring integration, redacted logs and an optional sandbox. For a Carbon UI, start at the workspace `command` crate and `PandoraCommand::spawn_sandboxed`. This is a source-reuse point, with a desktop-specific integration and no independent package contract identified in this review. The caller supplies sandbox settings, including the Windows profile name. [Code and features](https://github.com/Moulberry/PandoraLauncher) · [Release](https://github.com/Moulberry/PandoraLauncher/releases/tag/v6.0.0) · [Command crate](https://github.com/Moulberry/PandoraLauncher/tree/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command) · [AppContainer profile creation](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/windows/appcontainer.rs#L219-L240)
-
-For a full fork, the inspected launch path runs modern Forge-like processors with a regular process before the game. The optional game sandbox passes one fixed Windows profile name, enables network access, includes shared writable paths and allows a regular launch when disabled. Its Linux implementation binds the host X11 socket and Xauthority where available. Its account argument expansion can give the game the Minecraft access token. A Carbon fork would have to redirect the installer, create unique per-install profiles, revise the mounts and service grants, and change game session handling. Evaluate the operating system code on its own merits against Carbon's tests. [Forge processor](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/backend/src/launch/mod.rs#L758-L798) · [Game spawn policy](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/backend/src/launch/mod.rs#L2242-L2289) · [Display binding](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/command/src/unix/linux/bwrap.rs#L319-L335) · [Game token arguments](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/crates/backend/src/launch/mod.rs#L2415-L2427)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Prism Launcher
-
-### Prism Launcher
-
-Prism is the strongest whole-launcher comparison for Windows and Linux due to its existing multi-instance, import and loader workflows. It supports Fabric, Quilt, Forge, NeoForge and LiteLoader, with automatic Java installation in supported packages. The stable release checked was 11.1.1. Version 12 was still in prerelease. A true fork means maintaining its C++/Qt frontend and packaging, metadata dependencies and downstream integration. Its launcher code is GPL-3.0-only. Prism asks modified forks to distinguish their identity and use their own API keys or disable those features. [Project and redistribution](https://github.com/PrismLauncher/PrismLauncher#forkingredistributingcustom-builds-policy) · [Stable release](https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.1) · [Prerelease](https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0-pre1) · [Loaders](https://prismlauncher.org/wiki/help-pages/loader-mods/) · [Java management](https://prismlauncher.org/wiki/getting-started/installing-java/)
-
-The existing `--launch` command submits an instance-launch request to the desktop program, which owns accounts and lifecycle. It gives Carbon no supported interface to mediate its child process creation. In a source fork, `MinecraftInstance::createLaunchTask` assembles Java checks, pre-launch hooks, update tasks, native extraction, `LauncherPartLaunch` and post-exit hooks. Change the launch pipeline and audit each step instead of attaching a wrapper to the final JVM. The proposed Prism integration with Modrinth's sandbox was still a draft with documented implementation limitations. The Carbon Windows pilot used the adapted draft backend directly, outside a shipped Prism client. [Desktop command handler](https://github.com/PrismLauncher/PrismLauncher/blob/d2095469e22ed260cc1b2dd9121cb6e4a1069b02/launcher/Application.cpp) · [Launch task](https://github.com/PrismLauncher/PrismLauncher/blob/d2095469e22ed260cc1b2dd9121cb6e4a1069b02/launcher/minecraft/MinecraftInstance.cpp#L1199-L1270) · [Sandbox draft](https://github.com/PrismLauncher/PrismLauncher/pull/6440) · [Carbon pilot](carbon-mine-registry-and-client-feasibility.md#native-windows-pilot-results)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Modrinth App and Theseus
-
-### Modrinth App and Theseus
-
-Modrinth App 0.23.5 is a useful comparison for a Rust/Tauri app with Vue, SQLite, instance creation and import, install jobs and service-linked pack updates. `packages/app-lib` (`theseus`) holds core logic and exposes Rust APIs. Its consumers are built in the upstream workspace. The public Modrinth content API serves a different purpose. Reusing Theseus would mean taking on parts of its state, metadata, resources and release workflow, with a pinned source adaptation. The app wrapper and frontend carry GPLv3 licensing, and the repository gives package-specific license and branding instructions. The app-lib Cargo manifest has no license field. Confirm the notices for each extracted file before committing to reuse. [Architecture](https://docs.modrinth.com/contributing/theseus/) · [Release](https://github.com/modrinth/code/releases/tag/v0.23.5) · [Install job API](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/apps/app/src/api/install.rs#L232-L293) · [Copying guidelines](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/COPYING.md) · [App license and branding](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/apps/app/COPYING.md) · [Library manifest](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/packages/app-lib/Cargo.toml)
-
-The inspected install path directly executes a Java processor, and the instance run path directly starts a configured pre-launch hook before game launch. Both are adaptation points. The multiplayer and service-linked workflows provide UI and lifecycle examples. The upstream sandbox proposal remains a draft. Its code can be evaluated independently of a full Modrinth fork, as Carbon's native Windows pilot did. [Installer process](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/packages/app-lib/src/launcher/mod.rs#L684-L717) · [Pre-launch hook](https://github.com/modrinth/code/blob/a34b3935795cd46baa23ec427db4ebb0718210bb/packages/app-lib/src/api/instance/run.rs#L174-L203) · [Sandbox draft](https://github.com/modrinth/code/pull/7758)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Other full-launcher and design references
-
-### Other full-launcher and design references
-
-| Candidate | What it offers Carbon | Decision for the shortlist |
-| --- | --- | --- |
-| VoxelSprout | The vendor documents a per-launch stand-in token, a constrained local proxy and explicit permission UX. It describes Windows/Linux testing, optional unprotected fallback under one setting and unavailable Realms inside its sandbox. | Design reference for an account broker. The FAQ says the client is unreleased, download unavailable, and licensing undecided. Verify its eventual implementation if released. [Sandbox and privacy](https://voxelsprout.com/launcher/wiki/sandbox-and-privacy) · [Release and license FAQ](https://voxelsprout.com/launcher/faq) |
-| HMCL | GPLv3 Java launcher with a separate `HMCLCore` source module, Windows/Linux coverage and wide loader support including Forge, NeoForge, Fabric and Quilt. | Secondary Java fork candidate. Review its Gradle module boundary and JVM process creation if a Java desktop client becomes the preferred stack. [Project](https://github.com/HMCL-dev/HMCL) · [Platform matrix](https://github.com/HMCL-dev/HMCL/blob/main/docs/PLATFORM.md) · [Core launcher](https://github.com/HMCL-dev/HMCL/blob/v3.17.2/HMCLCore/src/main/java/org/jackhuang/hmcl/launch/DefaultLauncher.java) |
-| ATLauncher | GPLv3 Java launcher with documented fork setup and established modpack import paths. | Useful format reference and secondary fork. Upstream's code license does not grant its CDN, assets, packs or credentials. [Fork setup and license](https://github.com/ATLauncher/ATLauncher) |
-| MultiMC | The ancestor of Prism, with a maintained instance model and documented restrictions on branding, accounts and upstream operational assets. | Use as a file-format and compatibility reference. Prism brings a broader practical comparison for this project. [MultiMC source and distribution](https://github.com/MultiMC/Launcher#forkingredistributingcustom-builds-policy) |
-| GDLauncher Carbon | A separate product with a Rust/SolidJS codebase and Windows/Linux builds. | Architecture reference. Its BSL 1.1 terms grant non-production use before a version-specific change date with no additional production grant. Check the exact release and license before any reuse. [Source and build notes](https://github.com/gorilla-devs/GDLauncher-Carbon) · [License](https://github.com/gorilla-devs/GDLauncher-Carbon/blob/develop/LICENSE) |
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — What Carbon would still own
-
-## What Carbon would still own
-
-1. **The verified release and update.** The client consumes the protocol resolver's pinned release and selected platform artifacts. A pack cannot set global Java paths, wrapper commands, auth endpoints or grants. Keep official game and runtime retrieval under the client's own rules. Stage the release, authenticate its files and activate it only after installation completes. Instance IDs and writable saves survive updates. An independent install receives a separate ID and process policy. Save backups and release rollback state live outside the pack's write scope.
-2. **All runner calls.** Define a launcher-internal process request carrying the local instance ID, verified release, approved executable, argument vector, working directory, clean environment and phase. A process request never grants its own access. The native runner applies the local policy before launch and supervises the process tree. The same policy governs Java processors, game bootstrap and gameplay. Keep caches containing shared executables read-only to the process tree. Treat inability to apply the policy as an installation or launch failure, with a clear status for the player.
-3. **Entitlement and online play.** Carbon needs its own Microsoft application registration and Minecraft Java game service approval. Existing launcher OAuth IDs, provider keys and account data do not transfer with source. Keep long-lived credentials in trusted storage and qualify a narrow per-session sign-in interface with a dedicated test account. A restricted filesystem and a keyring do not protect a live Minecraft bearer passed to the game's JVM from mods inside that JVM. For catalog access, acquire provider permissions separately and respect per-artifact distribution rights. [Mojang Java API review](https://help.minecraft.net/hc/es-es/articles/16254801392141-New-Java-Edition-Game-Service-API-Review-or-Application-Process) · [Minecraft EULA](https://www.minecraft.net/en-us/eula) · [CurseForge third-party API terms](https://support.curseforge.com/en/support/solutions/articles/9000207405-curse-forge-3rd-party-api-terms-and-conditions) · [CurseForge distribution controls](https://support.curseforge.com/en/support/solutions/articles/9000207877)
-
-
----
-
-# Source: docs/research/carbon-mine-desktop-launcher-reuse.md — Prototype decision
-
-## Prototype decision
-
-1. Pin the XMCL packages above. Use an authorized vanilla fixture for Java and launch-plan preparation. Exercise one modern Forge fixture whose Java processor must call Carbon's runner, then qualify NeoForge and Fabric independently. Record every subprocess and which policy starts it. A missing runner must stop the same path before the first fixture instruction runs.
-2. Run a representative published pack under the native runner on Windows and then desktop Linux. Compare with unprotected Prism on the same pack and hardware for installation compatibility and gameplay. Use harmless host-verified probes for instance separation, read-only runtime, permitted output, and failure or rollback behavior. The [registry feasibility brief](carbon-mine-registry-and-client-feasibility.md#experiments-that-decide-whether-to-ship) defines the wider gameplay and account gates.
-3. Compare an on-demand XMCL helper plus the native runner with a Rust-only launcher backend under the same minimal UI and runner. On the same Windows and Linux test machines, record cold and warm time to an interactive window, whole-launcher idle memory and CPU, installer size and installed footprint, cached Play-to-game-window time, and sync/apply time for the same changed files. Include sidecars and UI runtime in launcher measurements. Record JVM and game performance separately. Shared Java, game files and pack downloads should be counted identically on both routes. Retain XMCL if its integration savings justify any measured footprint or latency. Advance the Rust route if the packaged measurements show a material cost and its installer can meet the same containment and compatibility gates.
-4. Measure maintenance across a game or loader update. Check whether the unmodified package APIs still cover installation and game preparation, and track the patches a pinned PortableMC adapter or a Prism source fork would have to carry. Select the integration that passes the same install, launch, update and recovery tests with the smallest ongoing maintenance burden.
-
-The package inspection verified API availability. No launcher was built, signed in to, or run for this source review. No candidate has yet demonstrated Carbon's complete install-to-game policy in runtime tests.
 
 
 ---
@@ -2845,264 +2501,6 @@ Internet → :25565 → Go proxy ─┤                                         
 
 ---
 
-# Source: docs/plans/carbon-mine-modpack-registry.md
-
-<!-- SPDX-License-Identifier: MPL-2.0 -->
-
-# carbonmine mod and modpack registry
-
-Product and feasibility proposal · 26 November 2026
-
-A server owner shares a link once. Months later, a returning player can open their launcher, see exactly which pack the community is playing, update and join. The same self-hosted registry gives authors a home for their own mods and helps owners find mods, modpacks and server plugins from other registries. The long-term aim is a useful Carbon page for every project an instance can lawfully cover, with its author and source visible. Start with communities that maintain custom packs and regularly help players through updates.
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — The experience to build
-
-## The experience to build
-
-**Server owner.** Open the community pack in Modpack Studio, prepare a release and preview the files players will receive. For example, a release might update a shared mod, add a client performance mod and leave a server administration mod out. Include only explicitly selected pack files. Worlds, credentials and server administration files stay outside the publication input. Test the release, deploy the matching server version through the usual process, then mark that release current and share the community link. Preparing the next release leaves subscribers on the current one. If the server returns to an older build, the owner can recommend the matching earlier player release through the same link.
-
-**Player.** Open the link in Carbon Desktop, review the community, publisher, Minecraft and loader versions, content and download size, then install and join. On returning, see what changed since the installed release and choose when to update. Desktop downloads missing files, switches after verification and preserves player-owned settings and saves. If a required mod disappears upstream, the player sees its name and the previous installation stays usable where compatible. The server decides which clients may join.
-
-**Mod author.** Publish a versioned mod on a chosen Carbon instance, credit contributors, specify supported Minecraft versions and loaders, and state the terms for its files and page materials. A pack owner can pin that exact version and review later releases. An author who already publishes elsewhere can supply a link to their original project or explicitly authorize a Carbon publication. Only an authorized publication appears as published on Carbon.
-
-**Browsing the catalog.** Search the sources enabled on this instance, filter by content type and game version, and open a stable Carbon project page. Show the author, original project link, publication source, compatible releases, source of each download, and when the information was last checked. A page can also show which local packs use the mod and which release each has pinned. A new upstream release prompts the owner to review it. Subscribers receive it when the owner promotes a new pack release. Server and proxy plugins belong in the server workflow.
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — What already exists
-
-## What already exists
-
-| Implementation | What it shows | Implication for Carbon |
-| --- | --- | --- |
-| Modrinth Server Projects and Hosting | A server project can name a published pack or an uploaded custom pack. The app installs a linked instance and receives updates. Modrinth Hosting also offers player/server content selection, invitations and an export for other launchers. | This is the closest player and owner experience. A community happy with Modrinth has a ready-made option. Carbon has to earn adoption through operator-controlled hosting and the owner's release workflow. [Server Projects](https://modrinth.com/news/article/introducing-server-projects/) · [Hosting player sync](https://modrinth.com/news/article/server-play/) |
-| packwiz | An owner serves the pack over HTTP(S). Players import a prepared launcher instance whose pre-launch installer checks for updates. It supports client-only and optional mods. | Start here for a community comfortable preparing an instance. Compare Carbon against this working self-hosted workflow in the pilot. [packwiz distribution guide](https://packwiz.infra.link/tutorials/installing/packwiz-installer/) |
-| Technic Solder and SKCraft | Solder exposes separate recommended and latest builds and supports per-mod cache reuse. SKCraft can publish a package list and manifests to a static website. | Keep a deliberate owner-controlled current release. Ordinary static hosting can serve a first version. [Solder build selection](https://docs.solder.io/api/read/modpacks/) · [Solder downloads](https://docs.solder.io/) · [SKCraft publishing](https://github.com/SKCraft/Launcher/wiki/Creating-Modpacks) |
-| AutoModpack | With its mod installed on both server and client, players can connect and sync the server's pack. | A good existing choice for groups happy to install that mod. Carbon's launcher can prepare the instance before the first game launch, even while the server is offline. [AutoModpack workflow](https://github.com/Skidamek/AutoModpack#%EF%B8%8F-how-the-magic-happens) |
-| Prism Launcher | Prism imports a hosted `.mrpack`. Version 11 added a user-triggered update from a URL for compatible local packs. A server owner separately requested automatic updates from a single community link. | A portable archive gives existing players an immediate option. Automatic following of Carbon releases requires a launcher integration. The request gives us a pilot use case, with demand still to measure. [Prism import](https://prismlauncher.org/wiki/help-pages/zip-import/) · [Update implementation](https://github.com/PrismLauncher/PrismLauncher/pull/4474) · [Owner request](https://github.com/PrismLauncher/PrismLauncher/issues/4378) |
-| Modpack Index and Repology | Modpack Index's Sodium page links both upstream registries, lists loaders and shows pack usage. Repology gives one software project a page comparing versions across repositories. | Carbon can add community-specific value by identifying the packs an update affects. These examples demonstrate the user experience. Each operator's access and redistribution rights depend on its own arrangements. [Sodium on Modpack Index](https://www.modpackindex.com/mod/17335/sodium) · [zlib on Repology](https://repology.org/project/zlib/versions) |
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — First version and division of responsibility
-
-## First version and division of responsibility
-
-- **Publisher and registry.** Start with one Java pack, one qualified loader, one publisher and one current release per community link. Let Studio call a small publisher that can also run independently of Panel. Have it write immutable, validated player releases, release notes and a signed record naming the current release and its digest to a directory an ordinary HTTPS host can serve. Publish the selection last so an interrupted upload keeps the previous release current. An owner can withdraw a bad release and explicitly select an earlier one. That changes what is offered to players. Server deployment and world recovery remain operator actions.
-- **Carbon Desktop.** Desktop owns publisher trust on first use, verification, local file reuse, update consent, recovery, Microsoft sign-in and containment of setup code, mods and game processes. A publisher signature identifies who approved a set of bytes. Only the launcher and player grant local permissions. Another launcher consuming the registry owns its own execution policy. [Carbon Desktop requirements](../research/carbon-desktop-requirements-and-development-plan.md) · [Client isolation plan](carbon-mine-client-isolation.md)
-- **Other launchers.** Start with a valid client-side `.mrpack` as the release payload wherever it represents the pack. It already describes Minecraft, loader, files, sources, hashes and overrides. Document the small, versioned public read interface and share example releases with the Desktop team. Test the archive and its real download URLs in Prism, since launchers can restrict download hosts. Read the current release with a tiny independent client. Public reads should work without a Carbon account, Panel session or running game server. Revisit a standalone sync standard when a second launcher has real integration needs. [Modrinth pack format](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack)
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — Self-hosting, mirrors and registry modules
-
-### Self-hosting, mirrors and registry modules
-
-Anyone can run an independent Carbon instance, choose its publishers and sources, and operate without the main Carbon instance. A read-only mirror can serve authorized copies of specific releases. Preserve the original publisher, release signature and digest, and identify the serving mirror separately. An independent operator can publish their own releases under their own identity.
-
-Give each external registry its own optional module. Record which content it supplies and whether it supports project links, live search and display, update checks, metadata caching, history retention, upstream downloads, and mirroring. Enable each operation only to the extent the provider terms and applicable content rights allow. Keep source project and release identifiers distinct. Combine cross-posted projects only when the author or an authoritative link confirms the match. When a provider is unavailable, show which results are missing or stale and keep the native catalog usable.
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — Licensing and source coverage
-
-### Licensing and source coverage
-
-| Source | Proposed first integration | What needs to be settled before expansion |
-| --- | --- | --- |
-| Carbon authors | Allow trusted authors to publish mods and packs. Keep the author, license or grant, notices, scope and version with each release. Distinguish publishing on one instance from permission for third-party mirrors. | Cover descriptions, artwork, third-party assets and compiled files under their applicable terms. Offer a correction, withdrawal and takedown path. Open uploads to the public when an operator can handle those requests and moderate submissions. |
-| Modrinth | Use stable project references and the official API for the proposed on-demand display of project and release details. Link to the author and upstream download. Modrinth grants conditional API query and display rights and recommends stable IDs for long-lived references. | The API grant is revocable and cannot be sublicensed. The general terms restrict automated copying and describe use as personal and non-commercial. I found no published cache duration for descriptions or blanket grant for copying the catalog. Ask about commercial instances, bulk update tracking, field-level retention and onward distribution before relying on them. [Terms](https://modrinth.com/legal/terms/) · [Developer guidance](https://docs.modrinth.com/api/) |
-| CurseForge | Start with project-page links supplied by the author or pack owner. Its published third-party API terms prohibit caching API-derived data and using the API to build a competing service. Authors can also disable third-party distribution. | Seek separate written terms for a Carbon registry integration before enabling API-backed search or indexing. Establish what independent operators may do and how author opt-outs affect availability. An author can separately supply their own files directly to Carbon under an appropriate grant. [API terms](https://support.curseforge.com/support/solutions/articles/9000207405-curseforge-3rd-party-api-terms-and-conditions) · [Author controls](https://support.curseforge.com/support/solutions/articles/9000207877) |
-| PaperMC Hangar | Use Hangar as the second module to evaluate. Show a server or proxy plugin with its supported platform and an action to open the upstream project. Hangar documents an API and supports platform-specific releases. | Review permitted metadata use, update checks and retention before enabling them. Hangar's terms give it rights to distribute through its service, and authors retain rights in their work. Check the specific grant for copying descriptions, artwork or plugin files to Carbon and its mirrors. [Hangar overview](https://papermc.io/news/hangar-papermcs-plugin-repository/) · [Hangar terms](https://hangar.papermc.io/terms) |
-
-**What to agree with each provider.** Explain that independent operators will run public searchable catalogs with permanent project URLs and optional mirrors. Seek written clarification where existing terms leave gaps. Record which fields can be displayed, cached temporarily, retained as history or redistributed to another operator. Cover descriptions, changelogs, images, release metadata and file downloads separately. Agree how to refresh data, handle edits and deletions, credit creators and respond to withdrawals. Record the source and review date for each permission, including applicable author licenses. Attribution remains visible regardless of the permitted storage method.
-
-**Default while rights are unclear.** Keep Carbon's own records of the community's choices, including authorized project references and pinned versions. For permitted on-demand display, respect response cache directives and replace or remove stale descriptions when the source changes. A missing cache lifetime supplies no grant to retain a permanent copy. Use original or author-supplied page content where appropriate. For an external file, offer an authorized upstream download or an upstream project link. Enable mirror storage only for releases with documented redistribution rights, observing attribution, notices and any further license obligations.
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — Feasibility and operating costs
-
-## Feasibility and operating costs
-
-The cheapest useful experiment serves signed pack releases over static HTTPS. Live provider search, scheduled update tracking and moderation add operating costs as an instance enables them. Keep pack installation independent of the catalog search service. The owner needs a durable address, backups of releases and signing material, and a recovery procedure for a lost or changed key. Use an established update-signing implementation and exercise trust, freshness and recovery with Desktop. Retain authorized releases for retries and deliberate rollback. Access-controlled distribution also requires authenticating reads to protected metadata and files. [Update security model](https://theupdateframework.io/docs/security/)
-
-**Content availability is the main publishing constraint.** Prefer authorized upstream downloads pinned to exact bytes. Host community-authored configs and files the operator may redistribute. CurseForge authors can disable third-party distribution. Flag an unavailable required file by name before promotion and keep the previous release current. A provider can also remove a file after publication. An illustrative cold install of 1 GB of operator-hosted content by 50 players costs about 50 GB of operator egress before retries. Provider-direct files and reuse of unchanged files reduce that bill. [CurseForge distribution controls](https://support.curseforge.com/en/support/solutions/articles/9000207877)
-
-**Studio gives Carbon an authoring path, but its export needs qualification.** In the reviewed main revision, the exporter can omit entries with no download URL, and the per-file hash helper returns at most one digest. The published `.mrpack` definition requires both SHA-1 and SHA-512 for downloaded files. Validate the intended player file list against the export and verify the actual bytes before offering an install. [Reviewed exporter](https://github.com/athNdev/carbon-panel/blob/33650c5e59eea7f6fa3db0b1ac2aaef4dd5318d2/internal/packwiz/packwiz.go#L1085-L1141) · [Hash handling](https://github.com/athNdev/carbon-panel/blob/33650c5e59eea7f6fa3db0b1ac2aaef4dd5318d2/internal/packwiz/packwiz.go#L988-L1011) · [Archive requirements](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack)
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — What would justify shipping it?
-
-## What would justify shipping it?
-
-Start the registry and Desktop together with two releases of a real community pack and one deliberately unavailable dependency. Compare two ordinary update cycles with the community's current method. Record owner minutes per release, players who join without help, update-related support requests, and how many players will use Desktop again. Demonstrate a clean install and multiplayer join, an update through the original link, a failed download that preserves the prior instance, an owner-directed return to the earlier release, and a Prism import of the same player content.
-
-**Pilot.** Include a trusted author's own mod and an externally referenced project in the pack. Test a permanent page for each, an owner-selected update and installation from an independently hosted registry. Exercise a permitted mirror with the author's release and check that the launcher still identifies its original publisher. Expand pack delivery if owners can publish unaided and players need less support than with their current workflow. If a simple export works as well, direct pack delivery investment there.
-
-**Catalog expansion.** Add a second provider with a different content type, starting with Hangar once its permitted uses are established. Demonstrate a search across enabled sources and a useful project page when a source is offline, edited or withdrawn. Expand toward full permitted coverage as sources authorize indexing and history. Measure whether maintainers discover compatible updates and identify affected packs. Wider mirror networks, open public submissions and a standalone sync standard each need separate evidence of demand.
-
-
----
-
-# Source: docs/plans/carbon-mine-modpack-registry.md — Decisions for the owner
-
-## Decisions for the owner
-
-1. **Which community and pack should go first?** Prefer a group maintaining a customized Java pack that updates regularly. Its actual mod sources, loader and current launcher determine how representative the pilot is.
-2. **Can anyone with the link download the player pack, or must downloads be restricted to members?** Start with an unlisted, publicly readable link if the pilot permits it. Member-only access changes hosting, invitations and third-party launcher compatibility. The game's allowlist remains a separate decision.
-3. **Should the intended provider agreements cover commercial operators from the start?** I would ask for both community and commercial self-hosting, including the right for independent operators to serve approved metadata. The answer may affect which sources an operator can enable.
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md
-
-# carbonmine client isolation implementation plan
-
-**Proposed desktop architecture · 26 November 2026**
-
-Build a protected Minecraft Java launcher for Windows first, then desktop Linux.
-The first deliverable installs a signed test pack, runs its bootstrap and game
-under one instance boundary, and saves a playable world in a native game window.
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md — Trust boundary
-
-## Trust boundary
-
-~~~text
-Self-hosted registry → Carbon Desktop verifies and stages → OS runner starts instance
-                                                            â””â”€ bootstrap, loader, game and children
-Carbon Desktop retains account state, network policy and protected save snapshots.
-~~~
-
-Carbon Desktop owns release resolution, downloads, updates and process
-supervision. Authentication, network and save brokers run on the host outside
-the pack’s process tree. Registry responses, archives and all pack code are
-untrusted input. A valid signature identifies the publisher and release bytes.
-Carbon and the local user determine the permissions.
-
-- **One boundary per installed instance.** Generate and persist a random local
-  instance ID on install. Cloning or installing the same pack again creates a
-  new ID, filesystem root and OS isolation identity. Each launch gets a fresh
-  process tree and scratch space. Updating retains the installed ID, saves and
-  grants. Wider access requires a new explicit local grant.
-- **Verify before activation.** Resolve the channel to a signed, immutable
-  release authenticated against a locally trusted publisher key and freshness
-  policy. Resolve platform-specific digests. Bound artifact count, network
-  time and bytes, and archive expansion. Validate URLs, redirects and output
-  paths. Reject path traversal, ambiguous platform paths and symlink or reparse
-  targets that cross the staging root. Verify size and digest before atomically
-  publishing files to a launcher-owned cache exposed read-only to instances.
-- **Contain the first instruction.** Establish the filesystem, process, display,
-  IPC and network policy before starting any pack-directed code. This includes
-  setup scripts, Forge installers, KubeJS, native libraries and descendants.
-  Pass a clean environment and only the handles, descriptors and broker
-  endpoints the launch needs. Keep generated loader files inside the instance.
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md — Runner contract
-
-## Runner contract
-
-Both backends probe host support, prepare and start an instance, report
-readiness and exit, stop its process tree, and remove its resources on explicit
-request. A launch request carries the local ID, verified release digest, resolved
-paths, entry point and locally approved capabilities. The runner reports the
-effective policy and unavailable capabilities. If a required policy cannot be
-applied or verified, stop before executing pack code and explain the blocker.
-
-| Backend | Enforcement and presentation |
-| --- | --- |
-| Windows | Bind the install to a unique AppContainer profile and scope ACL grants to its directories and file roles. Start the root process with the AppContainer token and place it in a Job Object before it can run. Restrict inherited handles, prevent job breakaway and use job limits and teardown for the full tree. Qualify native window, graphics, input and audio access under that profile. |
-| Linux | Use bubblewrap with private mount, PID, user and network namespaces, a minimal root, seccomp and explicit read-only and writable mounts. Each launch builds fresh namespaces from its persistent instance policy. Use scoped Wayland access or a private per-instance Xwayland display. Pass only required device, audio and IPC resources. Use cgroups where supported and report the limits actually applied. |
-
-Use Pandora’s MIT-licensed implementation as a reference. Before vendoring the
-Modrinth draft, confirm reusable licensing for the pinned code and dependencies
-and identify who will maintain the integration. [Pandora license](https://github.com/Moulberry/PandoraLauncher/blob/2d83d6f22c43e804d9b544e8dc98d49d4874e3af/LICENSE) · [Modrinth sandbox draft](https://github.com/modrinth/code/pull/7758)
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md — Connections and saves
-
-## Connections and saves
-
-**Default to offline.** Block raw host network access and allow internal
-loopback only where the sandbox can scope it to the instance. For multiplayer,
-broker only approved game-server routes with local destination rules and a
-per-launch identity. Revalidate resolved destinations before connecting and
-require an explicit grant for LAN access. Keep long-lived Microsoft tokens and reusable Minecraft
-bearers in the trusted launcher. Give the game short-lived, scoped access to
-the minimum session operations it needs. Mods share the game session’s authority
-and can send data the instance can read to any permitted destination.
-
-| Data | Lifetime and access |
-| --- | --- |
-| Verified releases and runtimes | Shared immutable cache. Carbon writes verified entries. The instance reads its selected release and runtime. |
-| Temporary files and pipes | Private to the launch. Close and clean up after the tree exits. |
-| Saves, settings and generated loader files | Writable by that instance. Preserve across launches and updates. |
-| Save snapshots and credentials | Stored outside instance access. Carbon brokers explicit backup, restore, import or export. |
-
-Hold one writable launch lease per instance. Stage updates beside the active
-release and switch the release pointer atomically while the instance is stopped.
-Take a protected, restorable snapshot before a world migration. An interrupted
-update leaves the last verified release active if local policy still permits it.
-Check world format compatibility before rollback. On shutdown, allow a bounded
-normal save, then terminate leftover children, close broker access and clean up
-scratch space. Reconcile interrupted operations on restart. Reclaim persistent
-profiles and grants on explicit removal or disposable-instance teardown. Make
-keeping, exporting or deleting saves an explicit choice.
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md — Build sequence and acceptance gates
-
-## Build sequence and acceptance gates
-
-| Milestone | Deliverable and gate |
-| --- | --- |
-| 1. Windows developer slice | Implement the common runner contract and Windows backend. Use a developer-signed static registry fixture with approved Minecraft assets, a benign bootstrap that spawns a child, and an offline demo. Install the same release twice. Verify distinct AppContainer identities, inherited containment, own-instance writes, sibling and read-only artifact denials, and a successful save and relaunch in a normal window. Bad signatures, unsafe paths and unavailable isolation must stop the launch. Interrupted updates must preserve existing data. |
-| 2. Native Linux and loader compatibility | Run the same contract suite on supported native Linux desktops. Qualify display, input, audio and process cleanup. Exercise representative Forge setup, KubeJS and JNI fixtures on both OSes, plus concurrent instances, crashes, grant changes and save restoration. |
-| 3. Brokered online play | Verify approved online-mode joins and reconnects, then test denied host, LAN and Internet routes unless explicitly permitted. Check the game, descendants, logs and crash output for reusable credentials. Qualify secure chat, Realms and mod-specific services individually before advertising them. |
-| 4. Release qualification | Test clean installs, updates and rollback across the supported OS, driver and compositor matrix. Record effective controls, negative probes, frame pacing and input and audio results. Publish profile capabilities and release only profiles that pass their claimed gates. |
-
-
----
-
-# Source: docs/plans/carbon-mine-client-isolation.md — Pilot evidence
-
-## Pilot evidence
-
-- **Windows.** The direct Modrinth harness used revision 3582fb7. Two
-  AppContainer identities passed child-inheritance, own-instance, sibling and
-  read-only file probes. Network evidence covers a disposable loopback listener.
-  Minecraft Java 1.21.11 opened a normal window and saved a demo world. The player
-  reported smooth gameplay and working audio. FPS was unmeasured. The Prism
-  draft built after path adjustments and passed a version smoke test. The live
-  game ran through the harness. [Windows evidence](../research/carbon-mine-registry-and-client-feasibility.md#native-windows-pilot-results) · [Backend revision](https://github.com/modrinth/code/commit/3582fb7583a94c58ee0a4ed67ffc9d45102d2de3)
-- **Linux.** Two upstream bubblewrap instances under WSL2 passed targeted file
-  and child-process checks. Native Linux desktop gameplay is deferred. [Linux evidence](../research/carbon-mine-registry-and-client-feasibility.md#linux-filesystem-pilot)
-
-
----
-
 # Source: docs/runbook-server-operations.md
 
 # Server lifecycle operations
@@ -3113,7 +2511,29 @@ the mutation finishes or startup has observed the container.
 
 A repeat of the same client `request_id` for the same server and action does
 not run that mutation twice. A new attempt after a failure uses a new
-`request_id`.
+`request_id`. The same id is stored on the matching activity-feed row so the
+journal and the audit trail join.
+
+Open the server’s **Activity** tab to see both sources. **Lifecycle operations**
+shows operation outcomes and recovery steps. **Audit log** shows recorded
+actions, actors and any explicit outcomes. Expand **Details** to see the
+request ID when present. An entry labeled **Recorded** carries no explicit
+result. The log includes server-scoped player activity written after the
+server ID was added to those audit records. Older player audit entries with
+no server ID remain in the global audit API.
+
+Each lifecycle row also shows its node, endpoint generation, request key and
+durable phase, so it can be joined to a server or node. Where daemon identity
+matters the row shows a derived correlation state: **matched**, **unmatched**
+or **unknown**. A raw Docker daemon id is never shown. Recorded error text can
+include a host or socket as evidence; credentials in it are still redacted. An
+**unknown** correlation means the panel could not compare daemon identity, not
+that the operation failed.
+
+An **unknown** outcome with reason code `executing_stale` or
+`uncertain_external_effect` may already have changed the world. Do not retry it
+blindly. Check the container and world on the node first, then use **Release
+lock** (or `-operations resolve`) if the lock still needs releasing.
 
 
 ---
@@ -3142,9 +2562,26 @@ carbon-panel -config config.yaml -operations list
 carbon-panel -config config.yaml -operations resolve -operation-id <id> -operation-note "container was already stopped"
 ```
 
+`list` prints the node, generation, request key and derived correlation state.
+It never prints the Docker daemon id.
+
 `resolve` is the operator escape hatch when the daemon will not return and the
 container has been checked by hand. It records the note, marks the row
 recovered, and clears the lock. It does not stop, remove, or prune containers.
+
+An active staged discard (`discard-update-batch`) is the exception. Every
+resolve surface refuses it: the CLI, the operation RPC and UI, and the world
+RPC, UI and MCP tool. Clearing the lock cannot finish the discard or sweep the
+bytes it left staged, so restart the panel and let startup reconciliation
+finish the discard. If you have checked the batch by hand and accept releasing
+without reconciliation, use the CLI force override:
+
+```sh
+carbon-panel -config config.yaml -operations resolve \
+  -operation-id <id> -operation-note "checked the discarded batch by hand" -force
+```
+
+The RPC, UI and MCP paths have no force option.
 
 
 ---
@@ -3325,9 +2762,82 @@ system for worlds, and ship panel snapshots with your own tooling if needed.
 
 ---
 
-# Source: docs/runbook-panel-db-restore.md — Restoring
+# Source: docs/runbook-panel-db-restore.md — Upgrade snapshot (named operator script)
 
-## Restoring
+## Upgrade snapshot (named operator script)
+
+Daily `VACUUM INTO` snapshots are the in-process durability mode (ADR 0007).
+Before a controller image or schema upgrade, take an extra on-demand copy with
+the named operator script. Ordinary `make test`, `scripts/web-build.sh`,
+`make clean`, `docker compose up` and `docker compose down` never invoke it.
+The named Compose image recreate is `scripts/compose-upgrade.sh` (see
+`docs/deployment-modes.md`); that script snapshots first when you pass `--apply`.
+
+```sh
+scripts/snapshot-panel-db.sh --data-dir /opt/carbon-panel/data
+```
+
+From a repo checkout with the default `./data` directory:
+
+```sh
+make snapshot-panel-db
+```
+
+The script writes `carbon-panel-db-<UTC timestamp>.sqlite` **beside** the data
+directory (sibling of `data/`, not inside it). Worlds, backups and other bind
+mounts are not read or written.
+
+
+---
+
+# Source: docs/runbook-panel-db-restore.md — Restoring an upgrade snapshot
+
+## Restoring an upgrade snapshot
+
+1. **Stop the panel** (`docker compose stop`, or `docker compose down` without
+   a volumes-delete flag). Bind mounts and world directories stay on the host.
+
+2. **Copy the snapshot over the live database file only** with the named
+   rollback script (preferred) or by hand:
+
+   ```sh
+   scripts/compose-upgrade-rollback.sh \
+     --data-dir /opt/carbon-panel/data \
+     --snapshot /opt/carbon-panel/carbon-panel-db-YYYYMMDDTHHMMSSZ.sqlite \
+     --apply
+   ```
+
+   Equivalent copy-back:
+
+   ```sh
+   cp /opt/carbon-panel/carbon-panel-db-YYYYMMDDTHHMMSSZ.sqlite \
+      /opt/carbon-panel/data/carbon-panel.db
+   rm -f /opt/carbon-panel/data/carbon-panel.db-wal \
+         /opt/carbon-panel/data/carbon-panel.db-shm
+   ```
+
+   Do not copy the snapshot onto worlds, `servers/`, or the backups mount.
+   Do not `docker volume prune`. Rollback is this copy-back, not a destructive
+   compose down.
+
+3. **Start the panel** and confirm the server list matches the snapshot.
+
+Interrupted upgrade / disk-full: `scripts/compose-upgrade.sh --apply` does not
+run `compose up` if the snapshot failed. The previous panel image is still the
+one that is running (or last running). Use copy-back only if the live SQLite
+file is damaged; worlds stay on the bind mount either way.
+
+You can also feed the same file to `carbon-panel -restore-panel-backup` if the
+binary is available; that path keeps the previous database at
+`<database.path>.pre-restore`. Copy-back is the documented rollback when you
+only have the snapshot file.
+
+
+---
+
+# Source: docs/runbook-panel-db-restore.md — Restoring a daily snapshot
+
+## Restoring a daily snapshot
 
 1. **Stop the panel.** The restore swaps database files and must not race a
    running process.
@@ -3459,19 +2969,30 @@ description: Release history for Carbon Panel.
 
 # Changelog
 
-See the project [CHANGELOG.md](https://github.com/athNdev/carbon-panel/blob/main/CHANGELOG.md) for the full release history.
+See the project [CHANGELOG.md](https://github.com/athNdev/carbonpanel/blob/main/CHANGELOG.md) for the full release history.
+
+:::note[Versioned documentation]
+Published `/docs/` and `/docs/versions/<version>/` pages are built from the exact
+peeled commit named in the shared version index; this working-tree changelog is
+a development preview only. `v3.0.0-beta.4` is an excluded upstream name collision (not a Carbon Panel release) and `v1.0.38` is excluded because its
+local and authoritative remote tag ancestry differ. The verified stable is
+`1.0.40` (`v1.0.40`).
+:::
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/changelog.md — Unreleased
+# Source: docs/carbon-panel/src/content/docs/changelog.md — 3.0.0-beta.4 - 2026-11-07
 
-## Unreleased
+## 3.0.0-beta.4 - 2026-11-07
 
-- Global error boundary with retry/home affordances.
-- Server list error state with retry.
-- ConnectRPC `buf breaking` CI check.
-- Accessibility and robustness improvements.
+- Modpack Studio tabs for datapacks, resource packs and shader packs, with Modrinth search, direct URLs, validated uploads, and every packwiz metafile option.
+- Server bakes install datapacks into the world and report client-only content; CurseForge export refuses a partial pack instead of dropping entries.
+- Fullscreen server console fills the viewport and keeps its toolbar and command bar.
+- Creating a server from a modpack keeps the RAM value you enter; the pack recommendation is a hint.
+- Open Graph and Twitter previews on every website page, with dedicated cards for the main entry points.
+- New guides for Modpack Studio, server datapacks, staged updates, sleep and wake, and proxy routing.
+- Global error boundary with retry and home affordances, plus accessibility and robustness fixes.
 
 
 ---
@@ -3584,7 +3105,7 @@ CARBONPANEL_SERVER_PORT="8080"
 
 ---
 title: Contributing
-description: Guidelines for contributing to Carbon Panel.
+description: Build, test and submit changes to Carbon Panel.
 ---
 <!--
 SPDX-License-Identifier: MIT AND MPL-2.0
@@ -3597,9 +3118,159 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 
-Guidelines for developers making pull requests to Carbon Panel.
+Carbon Panel is an open-source project. Contributions, bug reports and
+documentation fixes are welcome.
 
-*This section is a work in progress.*
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Prerequisites
+
+## Prerequisites
+
+- Go 1.26 for the backend.
+- Node.js and Bun 1.4.2 for the console.
+- Docker for anything that starts a server container or exercises the daemon.
+- Buf 1.50.0 for protobuf changes.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Repository layout
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `cmd/`, `internal/`, `pkg/` | Go backend: RPC services, Docker runtime, storage, scheduler, proxy. |
+| `proto/` | Protobuf definitions and the generated Connect surface. |
+| `web/carbon-panel/` | SvelteKit console (Svelte 5, Bun, Carbon design tokens). |
+| `landing/`, `docs/` | Website and documentation sources. |
+| `knowledge/` | Agent-facing context base. |
+| `scripts/` | Build, review and verification tooling. |
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Build and verify
+
+## Build and verify
+
+Run the narrowest check while iterating, then every affected surface before
+opening a pull request.
+
+```bash
+go build ./...
+go vet ./...
+make test
+
+cd web/carbon-panel
+bun install --frozen-lockfile
+bun run check
+bun run test
+```
+
+Build the embedded console before producing a binary:
+
+```bash
+bash scripts/web-build.sh
+go build -o carbon-panel ./cmd/carbon-panel
+```
+
+Protobuf changes also need `make proto` and `make proto-lint`. The knowledge
+base has its own lint:
+
+```bash
+make knowledge-index
+make knowledge-lint
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Development loop
+
+## Development loop
+
+`make dev` (or `bun run dev`, `scripts/dev.sh`, `scripts/dev.ps1`) starts the
+backend and the console together. The frontend runs at
+<http://localhost:5174> and proxies API and RPC requests to the backend at
+<http://localhost:8080>. `make clean`, the production web build, and Compose
+up/down keep `./data` (worlds and the controller database). Resetting a
+disposable review stack is the separately named
+`scripts/review/devstack.sh clean`. Snapshot the controller database before an
+upgrade with `make snapshot-panel-db`.
+
+The default development profile binds controller, proxy and Vite listeners to
+loopback. Use `bun run dev --lan` only for intentional LAN exposure. Ctrl+C
+stops the owning session's process trees; child startup/exit failure stops its
+peer and returns failure. `make kill-dev` no longer kills tools by process name
+across unrelated checkouts. Test the launcher with `bun test scripts/dev.test.ts`.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — What a change needs
+
+## What a change needs
+
+- A regression test at the closest practical seam for any fixed bug.
+- Authentication and authorization fail closed. A new RPC without a permission
+  mapping is incomplete.
+- No secrets, credentials, generated state, customer data, server worlds or
+  workstation paths in tracked source.
+- Container privileges stay at what the server image needs, including operator
+  overrides.
+- Configuration instead of machine-specific paths or addresses.
+- Compose, Docker, Helm, Terraform and release documentation updated when their
+  behavior changes. OSS does not currently ship Helm or Terraform; see
+  `docs/deployment-modes.md`.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Documentation
+
+## Documentation
+
+- Stable architectural decisions go in `docs/adr/`; user-facing operations go in
+  `docs/`.
+- Agent-facing context lives in `knowledge/`. Update the governing concept in the
+  same commit as a behavior change, then run the knowledge lint.
+- The published documentation under `docs/carbon-panel/src/content/docs/` is
+  pinned to an application commit in `docs/website-source.json`. The site build
+  takes most documentation content from that commit and the presentation from
+  the current branch, so a content change needs the pin advanced by a
+  maintainer. Website changes are validated with:
+
+```bash
+python3 -m unittest scripts.test_website scripts.test_landing_page scripts.test_design_system_page
+python3 scripts/build_website.py
+python3 scripts/check_website.py
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — Pull requests
+
+## Pull requests
+
+- Keep commits focused and use an imperative subject line.
+- Say what changed for users and how you verified it.
+- Let CI finish; backend, frontend, prototype and website checks all gate the
+  merge.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/contributing.md — License
+
+## License
+
+Carbon Panel is licensed under the Mozilla Public License 2.0. Parts inherited
+from the DiscoPanel project remain under the MIT License; see `LICENSE` and
+`LICENSING.md`. New source files carry an SPDX header.
 
 
 ---
@@ -3629,27 +3300,37 @@ Answers to the questions that get asked over and over.
   <details>
     <summary>Docker Compose</summary>
 
-In the folder where your `compose.yml` file is, run:
+In the folder where your `compose.yml` file is:
 
-1. `docker compose down`
-2. `docker pull nickheyer/carbon-panel`
+1. `git pull`
+2. `docker build -f docker/Dockerfile.carbon-panel -t carbon-panel:latest .`
 3. `docker compose up -d`
 
-  </details>
-
-  <details>
-    <summary>Proxmox Helper Script</summary>
-
-Open the console for the container and enter `update`.
+Your data and backups stay on the host paths named in the compose file; recreating the container does not delete them.
 
   </details>
 
   <details>
-    <summary>Source</summary>
+    <summary>Proxmox (existing guest, first-party script)</summary>
 
-Download the new binary and run it.
+If you installed the controller inside an existing Proxmox guest using Carbon Panel's [first-party installer script](/getting-started/proxmox/), run from the guest in the directory that holds the script:
 
-*Needs more specific documentation.*
+```bash
+curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+less install-carbon-panel.sh
+sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
+```
+
+`--dir` defaults to `/opt/carbon-panel` (or `$CARBON_PANEL_DIR`), so it can be omitted for a default install. The script detects the standard Compose names (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`), verifies that the selected file defines `carbon-panel`, and pulls/recreates only that service while preserving bind-mounted data, backups, tmp, and your existing compose/config. If detection is ambiguous or your file lives elsewhere, pass `--compose FILE` (relative paths resolve from `--dir`). If no Compose config is found but a native systemd unit is evidenced, the script gives a safe native diagnostic instead of installing or migrating anything. The older third-party Proxmox VE Community Scripts `carbon-panel.sh` helper now returns HTTP 404; do not download or execute it. See the [Proxmox guide](/getting-started/proxmox/) for the full update path.
+
+For a prepared Debian 13 system CT, verify the archive with `sha256sum -c carbonpanel-controller-ct.tar.zst.sha256`, then create an unprivileged CT with `--ostype debian`, `nesting` and `keyctl` enabled. The `carbon-panel-ct-firstboot.service` unit installs the controller and pins the Stable image digest from the release receipt/manifest in `compose.yml`; check readiness with `docker compose -f /opt/carbon-panel/compose.yml ps carbon-panel`. To change that pin, back up `compose.yml`, edit its image value to the newly verified digest, then run the bundled `/usr/local/share/carbon-panel/install-carbon-panel.sh update --dir /opt/carbon-panel` — the updater itself preserves the existing compose file. The tagged release is [`controller-ct-v0.1.0`](https://github.com/athNdev/carbonpanel/releases/tag/controller-ct-v0.1.0); see the [Proxmox guide](/getting-started/proxmox/) for the exact archive/checksum links, the receipt command, full commands and a VM-isolation note.
+
+  </details>
+
+  <details>
+    <summary>Source or prebuilt binary</summary>
+
+Stop the panel, replace the binary, and start it again. See [Building from source](/getting-started/build-from-source/) or [Prebuilt binaries](/getting-started/prebuilt-binaries/) for the full layout.
 
   </details>
 </details>
@@ -3671,7 +3352,49 @@ Or set the `CARBONPANEL_SERVER_PORT` environment variable to whatever port you w
 <details>
   <summary>How do I set up the proxy for my servers?</summary>
 
-*TODO*
+Enable the proxy block in `config.yaml`, point `base_url` at your domain, and add a wildcard DNS record for it. Each server then gets `<server-name>.<base_url>` on the proxy port, which you can change on its **Routing** tab.
+
+```yaml
+proxy:
+  enabled: true
+  base_url: "mc.example.com"
+  listen_port: 25565
+```
+
+See [Proxy routing](/guides/proxy-routing/) for DNS, transfers, rate limiting and troubleshooting.
+
+</details>
+
+<details>
+  <summary>How do I add datapacks, resource packs or shaders to a modpack?</summary>
+
+Open the pack in [Modpack Studio](/guides/modpack-studio/) and use the **Datapacks**, **Resource Packs** or **Shaders** tab. Each tab can search Modrinth, take a direct URL, or accept an uploaded archive. Installed entries expose the full packwiz option set: side, pin, optional, default and description.
+
+To install a datapack into one server without a pack, use the server's **Datapacks** tab instead. See [Server datapacks](/guides/server-datapacks/).
+
+</details>
+
+<details>
+  <summary>What is the difference between sync and bake when deploying a pack?</summary>
+
+- **Sync** sets `PACKWIZ_URL` on the server; the server image fetches the pack on every start. Mods, datapacks, resource packs, shaders and overrides all arrive, and `side` is honored.
+- **Bake** downloads the pack into the server's data directory. Mods go to `mods/` and datapacks to `<world>/datapacks/`. Client-side content is not written to the server.
+
+See [Deploy to a server](/guides/modpack-studio/#deploy-to-a-server).
+
+</details>
+
+<details>
+  <summary>Why did CurseForge export refuse to build?</summary>
+
+CurseForge manifests need numeric project and file IDs. If any mod or content entry has no CurseForge ID, Carbon Panel refuses instead of shipping a partial pack and lists every item it cannot carry. Remove those entries or export as `.mrpack`, packwiz or an instance archive, which do not need CurseForge IDs.
+
+</details>
+
+<details>
+  <summary>Why does my empty server freeze or stop?</summary>
+
+That is the sleep configuration on the server's **Settings** page. **Freeze on Idle** suspends the container in memory; **Deep Sleep on Idle** stops it and releases the memory. Both wake on a player join through the proxy. Disable the option or raise the timeout if you want the server to stay up. See [Sleep and wake](/guides/sleep-and-wake/).
 
 </details>
 
@@ -3797,8 +3520,6 @@ See the community widget link above for its current appearance and setup instruc
 
 </details>
 
-*This section is a work in progress.*
-
 
 ---
 
@@ -3827,8 +3548,8 @@ one at https://mozilla.org/MPL/2.0/.
 
 Carbon Panel manages Minecraft servers as Docker containers, so Docker is required both at build time and runtime.
 
-- **Go** 1.24+
-- **Bun** 1.2+
+- **Go** at the version declared by `go.mod`
+- **Bun** at the version recorded in `toolchain-versions.json`
 - **Docker** (also used to run [buf](https://buf.build/) for protobuf code generation)
 - **Make**
 
@@ -3844,17 +3565,24 @@ Carbon Panel manages Minecraft servers as Docker containers, so Docker is requir
 git clone https://github.com/athNdev/carbon-panel.git
 cd carbon-panel
 
-# Generate protobuf code (Go + TypeScript) via Docker buf
-make gen
+# Install the pinned frontend dependencies used to format generated code
+cd web/carbon-panel && bun install --frozen-lockfile && cd ../..
 
-# Install frontend dependencies and build
-cd web/carbon-panel && bun install && bun run build && cd ../..
+# Generate protobuf code (Go + TypeScript) via Docker buf, then build frontend
+make gen
+cd web/carbon-panel && bun run build && cd ../..
 
 # Build the Go binary with embedded frontend
-go build -o carbon-panel cmd/carbon-panel/main.go
+go build -o carbon-panel ./cmd/carbon-panel
 ```
 
 The `//go:embed` directives bake the frontend build into the binary so it serves the UI without a separate web server.
+
+The container build defaults to the Go, Bun and Buf versions recorded in
+`toolchain-versions.json`. Operators can explicitly select compatible images
+using the `GO_IMAGE`, `BUN_IMAGE` and `BUF_IMAGE` Docker build arguments.
+Version tags are not immutable digests; use digest-pinned image references when
+your deployment requires immutable inputs.
 
 
 ---
@@ -3881,6 +3609,10 @@ make dev
 
 - **Frontend (Vite HMR)**: `http://localhost:5174`
 - **Backend API**: `http://localhost:8080`
+
+The development profile binds to loopback by default. Select `bun run dev --lan`
+explicitly to expose development listeners to the LAN. Ctrl+C stops only the
+process trees owned by that session; a child failure stops its peer.
 
 
 ---
@@ -4000,6 +3732,51 @@ On Fedora, RHEL, CentOS, etc., append `:z` to volume mounts:
 
 Once running, open **http://\<your-host\>:8080** and create your admin account.
 
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Stopping, upgrades and rollback
+
+## Stopping, upgrades and rollback
+
+`docker compose down` stops and removes the panel container. It does **not**
+delete the host bind mounts (`/opt/carbon-panel/data`, `/opt/carbon-panel/backups`
+in the shipped file). Worlds and the controller SQLite database stay on the
+host. Recreating the container, `docker compose up`, `make test`,
+`scripts/web-build.sh` and `make clean` also leave that data in place.
+
+Do not pass `--volumes` / `-v` on routine shutdown. The shipped file uses bind
+mounts, so host world directories still survive `down -v`, but that flag is the
+destructive form for any named volumes you add later.
+
+Before upgrading the panel image, snapshot the controller database on the host
+(this is a named operator step, not part of compose up):
+
+```bash
+scripts/snapshot-panel-db.sh --data-dir /opt/carbon-panel/data
+```
+
+Then recreate the panel container onto the newer image **without** deleting
+bind mounts:
+
+```bash
+scripts/compose-upgrade.sh --data-dir /opt/carbon-panel/data
+scripts/compose-upgrade.sh --data-dir /opt/carbon-panel/data --apply
+```
+
+`--apply` runs the snapshot (if you skip the first command) and
+`docker compose up -d --pull always`. It never deletes named volumes on
+shutdown. Worlds and the controller SQLite file stay on the host bind mounts.
+
+The snapshot script writes `carbon-panel-db-<UTC timestamp>.sqlite` beside the
+data directory. Restore by stopping the panel and copying that file back onto
+`carbon-panel.db`, then removing leftover `-wal` / `-shm` sidecars. Do not copy
+over worlds, backups or other bind-mounted files. See
+`docs/runbook-panel-db-restore.md` and `docs/deployment-modes.md`.
+
+Helm and Terraform are not shipped; this is the Compose path only. A live
+create→join after upgrade still needs a disposable host.
+
 For all available configuration options, see [Configuration](/configuration/).
 
 
@@ -4091,8 +3868,8 @@ For all available configuration options, see [Configuration](/configuration/).
 # Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx
 
 ---
-title: Proxmox LXC
-description: Deploy Carbon Panel in a Proxmox LXC container using the community helper script.
+title: Proxmox (prepared CT or existing guest)
+description: Install the Carbon Panel controller in an existing Proxmox LXC or VM or in a prepared Debian system CT, using the first-party installer script.
 ---
 {/*
 SPDX-License-Identifier: MIT AND MPL-2.0
@@ -4104,6 +3881,8 @@ If a copy of the MPL was not distributed with this file, You can obtain
 one at https://mozilla.org/MPL/2.0/.
 */}
 
+This guide covers two paths: a **prepared Debian 13 system CT** that you import and boot, and an **existing Linux guest** (Proxmox LXC or VM, including Ubuntu) where you run Carbon Panel's first-party installer script yourself. Both use the same installer and the same data-preserving update flow. This guide does **not** provision a Proxmox host, create the guest, or change host security settings; you prepare and secure the guest yourself.
+
 
 ---
 
@@ -4111,24 +3890,196 @@ one at https://mozilla.org/MPL/2.0/.
 
 ## Prerequisites
 
-- A [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview) host
+- A [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview) host where you can create and manage a guest
+- An existing Debian or Ubuntu LXC/VM (or another compatible Linux guest) with:
+  - [Docker Engine](https://docs.docker.com/engine/install/) and Docker Compose v2 (`docker compose`)
+  - Network access to pull `atharvnaphade/carbonpanel` images
+  - Persistent storage for `/opt/carbon-panel` (or your chosen install directory)
+  - Permission to run Docker commands (typically root or a user in the `docker` group)
+
+:::note[Docker inside LXC]
+Running Docker inside an LXC depends on your Proxmox/LXC configuration and kernel features. Carbon Panel does not require or apply privileged LXC settings, nesting changes, or AppArmor/seccomp relaxations. Use a guest configuration that meets your security requirements and supports Docker.
+:::
+
+:::caution[Guest-local Docker socket]
+The generated `compose.yml` mounts `/var/run/docker.sock` because Carbon Panel manages Minecraft server containers through the guest-local Docker daemon. Control of the panel container therefore implies control of Docker on that guest. Keep the panel on a trusted network, set strong credentials, and treat the guest as dedicated to Carbon Panel.
+:::
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Installation
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Prepared Debian 13 system CT (controller-ct)
 
-## Installation
+## Prepared Debian 13 system CT (controller-ct)
 
-The [Proxmox VE Community Scripts](https://community-scripts.github.io/ProxmoxVE/) project maintains a [Carbon Panel helper script](https://community-scripts.github.io/ProxmoxVE/scripts?id=carbon-panel) that creates a Debian 13 LXC container with everything pre-installed (Docker, Go, Node.js, Carbon Panel built from source) and managed as a systemd service.
+A prebuilt **system container template** is an ordinary Debian 13 amd64 LXC root filesystem archive, not an OCI application image. The current controller CT ships with a **pinned Stable controller image**, not a moving tag. The embedded `metadata.json` records the exact controller image digest and the CT artifact version; it does not declare a Stable release number field. Read that receipt for the build you downloaded instead of relying on a digest copied into a guide. A VM remains the stronger-isolation choice when you need live migration, a different kernel or storage layout, or maximum separation. Docker and Proxmox configurations vary — verify the feature requirements below against your own host rather than assuming every combination is supported.
 
-From your **Proxmox host shell**:
+:::note[Template availability]
+This is a **preview** artifact under the [`controller-ct-v0.1.0` release](https://github.com/athNdev/carbonpanel/releases/tag/controller-ct-v0.1.0); native Proxmox boot qualification is pending. Download these assets from that release before importing:
+
+- [Template archive](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst)
+- [SHA-256 sidecar](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst.sha256)
+- [Package receipt](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/package-receipt.json) — Debian/Docker package provenance for the guest
+
+Use only these tagged assets; do not substitute an unversioned or locally built file for a published release. This guide does not claim that a native `pct` import or boot was tested — verify the checksum, the package receipt and the CT yourself on your Proxmox host. Source and general downloads remain on the [repository](https://github.com/athNdev/carbonpanel).
+:::
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Verify and import the template
+
+### Verify and import the template
+
+Check the archive against its sidecar on the Proxmox host before importing anything. Run this from the directory containing both files; do not import a template whose checksum is missing or disagrees.
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/carbon-panel.sh)"
+sha256sum -c carbonpanel-controller-ct.tar.zst.sha256
 ```
 
-The interactive wizard lets you adjust the default container resources. Set these based on what you expect your servers to need.
+Read the embedded receipt to confirm the exact controller pin this build ships. This reads one file from the archive without extracting it:
+
+```bash
+tar --zstd -xOf carbonpanel-controller-ct.tar.zst ./usr/share/carbon-panel/metadata.json
+```
+
+Import the archive into a Proxmox storage. The easiest GUI path is *Datacenter → storage → CT Templates → Download from URL*: paste the verified release asset URL
+
+```text
+https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst
+```
+
+Expand the advanced options, select **SHA-256**, and paste the digest from the sidecar (for example, `cut -d' ' -f1 carbonpanel-controller-ct.tar.zst.sha256`) rather than a digest copied from prose. Proxmox implements URL download for CT template content and the SHA-256 checksum field in its storage UI/API ([ContentView.js](https://github.com/proxmox/pve-manager/blob/master/www/manager6/storage/ContentView.js), [Storage/Status.pm](https://github.com/proxmox/pve-storage/blob/master/src/PVE/API2/Storage/Status.pm)). If manual transfer is required, use *CT Templates → Upload* with the same archive and sidecar instead. There is no `pvesm download-url` CLI subcommand.
+
+In the GUI create a CT from that template with **Unprivileged** enabled and **Nesting** and **keyctl** enabled in *Options → Features* before first start, set an SSH public key for root, attach the network, then start the CT. These two features are required for Docker inside an unprivileged LXC; do not enable privileged mode, do not disable AppArmor or seccomp, and do not add broad mount or FUSE permissions.
+
+Equivalent CLI. Assign the four variables for your site, then the commands are pasteable:
+
+```bash
+CTID=100                       # your unique, cluster-wide CT ID (>= 100)
+CT_STORAGE=local-lvm           # storage that holds the CT root disk
+CT_BRIDGE=vmbr0                # your Proxmox host bridge
+CT_SSH_KEY=/root/.ssh/id_rsa.pub   # public key installed for root
+
+pct create "$CTID" local:vztmpl/carbonpanel-controller-ct.tar.zst \
+  --ostype debian --unprivileged 1 \
+  --features keyctl=1,nesting=1 \
+  --ssh-public-keys "$CT_SSH_KEY" \
+  --rootfs "${CT_STORAGE}:16" --memory 2048 --swap 512 \
+  --net0 "name=eth0,bridge=${CT_BRIDGE},ip=dhcp" \
+  --hostname carbon-panel --start 1
+pct status "$CTID"
+```
+
+`--ostype debian` must match the guest's `/etc/os-release`; Proxmox refuses to start a CT when the configured OS type disagrees with the detected one.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — First boot and readiness
+
+### First boot and readiness
+
+The built CT's first boot runs `carbon-panel-ct-firstboot.service`, which installs the controller from the bundled first-party installer and pins the verified Stable image reference in `/opt/carbon-panel/compose.yml`. Check the unit, then the controller:
+
+```bash
+pct exec "$CTID" -- systemctl status carbon-panel-ct-firstboot.service
+pct exec "$CTID" -- journalctl -u carbon-panel-ct-firstboot.service -n 50 --no-pager
+pct exec "$CTID" -- docker compose -f /opt/carbon-panel/compose.yml ps carbon-panel
+curl -fsS "http://${CT_GUEST_IP}:8080/"   # set CT_GUEST_IP to the CT address
+```
+
+Confirm that the `image:` value in `compose.yml` matches the digest in the receipt you verified before first boot. Keep the controller's data on the CT's storage-backed root filesystem or a managed mount point with `backup=1`. Proxmox `vzdump` does not back up bind or device mount points, and their host source paths must not contain symlinks.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Upgrade and preservation
+
+### Upgrade and preservation
+
+Controller upgrades stay version-neutral and data-preserving, but the first-party updater **preserves an existing `compose.yml`** and only pulls/recreates the `carbon-panel` service. To move to a newer verified pin, you must intentionally replace the image reference yourself. Take a controller database snapshot first, then:
+
+```bash
+pct exec "$CTID" -- cp /opt/carbon-panel/compose.yml /opt/carbon-panel/compose.yml.bak
+# Edit /opt/carbon-panel/compose.yml inside the CT: set image: to the verified pin in the new receipt.
+pct exec "$CTID" -- sudo bash /usr/local/share/carbon-panel/install-carbon-panel.sh update --dir /opt/carbon-panel
+```
+
+The bundled installer is the same first-party script used by the existing-guest path; the prepared CT ships it at `/usr/local/share/carbon-panel/install-carbon-panel.sh`. The updater preserves `data/`, `backups/`, `tmp/`, your compose file and `config.yaml`; only the `carbon-panel` service is recreated. If the edited pin is wrong, restore `compose.yml.bak` and re-run the updater. For a guest-level rollback, take a Proxmox snapshot when the storage supports it (`pct snapshot "$CTID" <name>`, `pct rollback "$CTID" <name>`). Do not delete volumes or bind mounts to "reset" an install.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Install (inspect, then run)
+
+## Install (inspect, then run)
+
+Run these commands **inside the guest**, not on the Proxmox host shell. Download the script, inspect it, then run it:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+less install-carbon-panel.sh
+sudo bash install-carbon-panel.sh
+```
+
+By default the script:
+
+- Installs to `/opt/carbon-panel`
+- Creates `data`, `backups`, and `tmp` directories if they do not exist
+- Writes `compose.yml` **only if no standard Compose file already exists** in the install directory (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`); existing compose/config are preserved
+- Uses the shipped controller image `atharvnaphade/carbonpanel:latest` with host networking and bind mounts for `/app/data`, `/app/backups`, and `/app/tmp`
+- Pulls the image and starts the `carbon-panel` container with `docker compose pull` then `docker compose up -d`
+
+Once complete, Carbon Panel is accessible at **http://\<guest-ip\>:8080** (default port).
+
+To use a different install directory or image:
+
+```bash
+sudo bash install-carbon-panel.sh --dir /srv/carbon-panel --image atharvnaphade/carbonpanel:latest
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Update
+
+## Update
+
+To update the controller while preserving existing deployment data, compose customizations, and config, run in the guest from the directory that holds the script:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+less install-carbon-panel.sh
+sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
+```
+
+The script detects the standard Compose names in `--dir` (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`), including the `docker-compose.yml` shipped in this repository. It requires the `carbon-panel` service to be defined in the selected file before pulling or recreating it, and refuses when several standard names are present rather than guessing which deployment to touch.
+
+If your Compose file lives elsewhere, select it explicitly; the config may sit outside the data directory and relative paths resolve from `--dir`:
+
+```bash
+sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel --compose /etc/carbon/docker-compose.yml
+```
+
+`--dir` defaults to `/opt/carbon-panel` (or `$CARBON_PANEL_DIR`), so you can omit it if you used the default install directory. You can also re-download and inspect the script before running `update`.
+
+The update path pulls the selected image and recreates only the `carbon-panel` service (`docker compose pull && docker compose up -d`) without deleting bind-mounted data, backups, or tmp files. Before upgrading, consider a controller database snapshot as described in [Docker Compose](/getting-started/docker-compose/).
+
+If no Compose config is found but a native `carbon-panel` systemd unit is evidenced, the script stops with a diagnostic pointing to the controller's [Prebuilt binaries](/getting-started/prebuilt-binaries/) guide and the repository [Releases](https://github.com/athNdev/carbonpanel/releases) page. It does not install, migrate, or run a third-party updater for a native install. The former third-party Proxmox VE Community Scripts `carbon-panel.sh` helper is no longer available (its download returns HTTP 404); do not download or execute it.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Existing deployments and data
+
+## Existing deployments and data
+
+- **Preserved:** `data/`, `backups/`, `tmp/`, and any existing standard-name Compose file (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`) or `config.yaml` in the install directory.
+- **Not overwritten:** re-running `install` leaves an existing standard-name Compose file unchanged.
+- **Not touched:** this script does not delete Docker volumes or bind mounts, and does not modify Proxmox host configuration.
+
+If you previously used the third-party Proxmox VE Community Scripts helper, your existing container/data remain where that helper placed them. Its `carbon-panel.sh` download now returns HTTP 404, so do not fetch or run it. This first-party script is a supported path for **existing prepared guests** and for future installs you manage with this repository's script; a native systemd install is updated through the controller's Prebuilt binaries guide and repository Releases instead.
 
 
 ---
@@ -4137,22 +4088,11 @@ The interactive wizard lets you adjust the default container resources. Set thes
 
 ## Sizing guidance
 
-**CPU** — A single Minecraft server (vanilla or modded) rarely exceeds 400% (4 cores). While up to 4 cores per server is recommended for optimal performance, you can start with the default of `4` and increase as needed.
+**CPU** — A single Minecraft server (vanilla or modded) rarely exceeds 400% (4 cores). While up to 4 cores per server is recommended for optimal performance, you can start with 4 cores and increase as needed.
 
-**RAM** — Vanilla servers may only need a few GB, but heavily modded servers average 10 GB+ per instance, especially with multiple players. You can safely allocate most of your available RAM — Proxmox doesn't strictly reserve it, so other LXCs and the host OS can still use whatever Carbon Panel isn't actively consuming.
+**RAM** — Vanilla servers may only need a few GB, but heavily modded servers average 10 GB+ per instance, especially with multiple players. Size the guest for the panel plus the Minecraft servers you plan to run.
 
-**Disk** — Entirely depends on what you plan to run and for how long. 40–80 GB is a reasonable starting point and can be expanded later.
-
-
----
-
-# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Paths
-
-## Paths
-
-Since Carbon Panel runs directly on the host here (not inside a Docker container), file paths are straightforward: the panel and the Docker daemon see the same filesystem, so no translation or extra variable is involved. The default `./data` relative to `/opt/carbon-panel` works out of the box.
-
-Once complete, Carbon Panel is accessible at **http://\<container-ip\>:8080**.
+**Disk** — Depends on what you plan to run and for how long. 40–80 GB is a reasonable starting point for a small setup and can be expanded later.
 
 For all available configuration options, see [Configuration](/configuration/).
 
@@ -4267,14 +4207,647 @@ Keep your backup directory on different storage than your server data if you can
 
 ## Restoring a backup
 
-1. **Stop the server.**
-2. Locate the backup `.zip` in your backup directory on the host.
-3. In the server's **Files** tab, delete (or rename) the world folder(s) you're restoring, then upload the backup archive and extract it. Alternatively, extract it directly into the server's data directory on the host.
-4. Start the server.
+1. In the **World Library**, use **Unbind** on each binding for this server. Unbinding removes the library association and leaves the live files in place.
+2. Open the server's **Backups** tab and choose **Restore** for the archive you want to use.
+3. Confirm that you want to replace the current world data. Carbon Panel verifies the archive and stops a running server before restoring it.
+
+If Carbon Panel finds an active binding, it refuses the restore before stopping the server or changing world files. After unbinding, retry the same backup.
 
 <Aside type="note">
 Backups created with default settings contain the world folder(s) at the archive root, so extracting into the server directory puts everything back where it belongs.
 </Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx
+
+---
+title: AI assistant integration (MCP)
+description: Connect an AI assistant to a self-hosted Carbon Panel with a pinned MCP image and an expiring API token.
+---
+{/*
+SPDX-License-Identifier: MPL-2.0
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+*/}
+
+:::caution[Public installation pending]
+The public registry listing and an anonymous GHCR pull must both be available
+before you can use the official setup template below. Check the exact registry
+name `io.github.athNdev/carbon-panel`.
+:::
+
+Carbon Panel includes a read-first Model Context Protocol (MCP) stdio gateway.
+The gateway's OCI package has its own version and release workflow.
+[Distribution decision](https://github.com/athNdev/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
+
+The gateway mounts the generated **218-tool combined catalogue**. The
+controller has 255 declared RPCs across 28 proto services and
+245 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 76 excluded operations
+and their equivalents where available.
+
+Use `get_server` for per-server status and cached CPU, memory, disk, TPS and
+player telemetry when the controller has a sample. It requires `servers/read`
+on that server.
+
+`list_staged_config_changes` requires `server_config/read` on the selected
+server. It returns rollout status and scheduling metadata, with an optional
+status filter and a result limit of 1 to 100. It omits saved config payloads.
+This tool requires a controller with `StagedConfigService`.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Choose the panel build first
+
+## Choose the panel build first
+
+Connect to your existing authentication-enabled panel and record its version
+and commit for the compatibility check. For a new panel, install a separate
+Stable instance and create the first administrator account before connecting
+MCP. Preserve any existing panel, worlds and database.
+[Docker Compose](../../getting-started/docker-compose/) · [Prebuilt binaries](../../getting-started/prebuilt-binaries/)
+
+Choose any panel upgrade or channel change separately and follow the panel
+upgrade procedure with backups.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Pin the official artifact
+
+## Pin the official artifact
+
+Look up the exact registry name and version, copy the OCI package identifier
+with its `sha256` digest, and confirm you can pull that digest anonymously.
+The manifest in the source tree carries a placeholder digest for the
+publication workflow. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.athNdev%2Fcarbon-panel)
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Create a dedicated API token
+
+## Create a dedicated API token
+
+The gateway verifies that panel authentication is enabled and checks the API
+token's identity at startup. Create a dedicated account with `servers:read` on
+the servers you want to list. Grant `files:read` for file calls and
+`backups:read` for backup calls on those servers as needed. An API token
+inherits its owner's grants, so mint an expiring `dp_` token from that
+account.
+
+Supply the token through the client's secret store or private environment
+configuration as `CARBONPANEL_TOKEN`. Keep the value out of shell arguments,
+logs and source control.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Client configuration
+
+## Client configuration
+
+Use a Docker runtime that can launch Linux containers from your MCP client.
+
+- **Windows** uses Docker Desktop with the WSL 2 backend and Linux containers.
+- **macOS** uses Docker Desktop. The digest selects a Linux image for Apple
+  Silicon or Intel.
+- **Linux** uses Docker Engine. Run `docker` from the same account as the MCP
+  client and restrict access to any client configuration containing a token.
+
+Use a controller URL reachable from the MCP container. This example starts
+the official image on a shared Compose bridge network. Replace the network,
+image and token placeholders with your own values.
+
+```json
+{
+  "mcpServers": {
+    "carbon-panel": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "--network", "<COMPOSE_NETWORK>",
+        "-e", "CARBONPANEL_URL",
+        "-e", "CARBONPANEL_TOKEN",
+        "ghcr.io/athndev/carbonpanel-mcp:<STABLE_VERSION>@sha256:<64_HEX_DIGEST>"
+      ],
+      "env": {
+        "CARBONPANEL_URL": "http://carbon-panel:8080",
+        "CARBONPANEL_TOKEN": "dp_<DEDICATED_EXPIRING_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+Use `docker compose config` to identify the service and bridge network for
+your installation. The shipped Compose example uses host networking by
+default. For a host-networked or remote panel with an existing HTTPS address,
+use that address if reachable from the container and omit the shared network
+argument. Container loopback reaches only the MCP process's own container.
+
+The gateway runs as a non-root stdio process with JSON-RPC on stdout,
+diagnostics on stderr and a clean exit on stdin EOF. It needs no panel data
+mounts or Docker socket mount.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Development with a locally built binary
+
+### Development with a locally built binary
+
+For repository development, build `./cmd/carbonpanel-mcp` from the checkout.
+The binary starts stdio with no arguments. When it runs on the same host as a
+panel listening on port 8080, use the host's loopback address.
+
+```json
+{
+  "mcpServers": {
+    "carbon-panel": {
+      "command": "<PATH_TO_MCP_BINARY>",
+      "args": [],
+      "env": {
+        "CARBONPANEL_URL": "http://127.0.0.1:8080",
+        "CARBONPANEL_TOKEN": "dp_<DEDICATED_EXPIRING_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Compatibility matrix
+
+## Compatibility matrix
+
+The table records RPC presence in Stable `v1.0.40` (`f88748be…`) and the
+pinned post-stable source at `fa23a8d73c181f9907633024d9023aead928324e`.
+A listed tool requires both a compatible controller and an authorized token.
+
+| MCP tool | Backing RPC | `v1.0.40` | Pinned post-stable build |
+| --- | --- | --- | --- |
+| `list_servers` | `ServerService/ListServers` | Present | Present |
+| `get_server` | `ServerService/GetServer` | Present | Present |
+| `list_files` | `FileService/ListFiles` | Present | Present |
+| `get_file` | `FileService/GetFile` | Present | Present |
+| `list_backups` | `BackupService/ListBackups` | Present | Present |
+| `list_players` | `PlayerService/ListPlayers` | Absent | Present |
+| `get_player` | `PlayerService/GetPlayer` | Absent | Present |
+| `list_world_entries` | `WorldService/ListWorldEntries` | Absent | Present |
+| `list_world_view_targets` | `WorldViewService/ListWorldViewTargets` | Absent | Present |
+| `get_world_view_status` | `WorldViewService/GetWorldViewStatus` | Absent | Present |
+
+The checked-in fixtures exercise the five Stable-era read tools and the
+missing-procedure response. Hosted CI also drives the compiled binary through
+authentication, `tools/list` and `list_servers` against an isolated mock
+controller. See the runbook for the additional evidence required to qualify a
+public digest and a specific controller build.
+[Binary smoke run](https://github.com/athNdev/carbonpanel/actions/runs/44689211233/job/136130719518) · [Distribution smoke runbook](https://github.com/athNdev/carbonpanel/blob/main/docs/runbook-mcp-smoke.md)
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Packwiz Studio inventory
+
+## Packwiz Studio inventory
+
+For the Studio authoring library, `packwiz_list_packs` lists pack summaries and
+`packwiz_get_pack` shows metadata and content for an exact pack ID. Both tools
+require the global `modpacks/read` grant on a controller containing the
+generated `PackwizService`. The first `main` build that mounts it is
+`eb7c2dbef6033fb988e3d1eefc3d3a2c155b99f3`. The service is absent from `v1.0.40`
+and from the earlier post-stable build listed above.
+
+Each call returns up to 50 entries. Use `next_offset` to request the next page.
+Pack details include mods, datapacks, resource packs and shaders. The response
+omits download URLs, file names, folders and raw pack options. The gateway
+rejects controller responses over 4 MiB. Use Modpack Studio for edits, imports,
+exports and provider update checks.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Check the connection
+
+## Check the connection
+
+1. From the MCP container's network, check `GET /healthz`, `GET /readyz`
+   and `GET /health/detail`. Report each observed status. A stored
+   `Running` state alone cannot verify that a player can join.
+2. Start the pinned gateway and call `tools/list`, then `list_servers`.
+   Record the result with the installed controller build.
+3. If you have read access to a known server, optionally call `get_server`,
+   `list_files`, `get_file` with a server-relative path, or `list_backups`.
+   Keep the check read-only.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx — Capability errors
+
+## Capability errors
+
+When the controller reports a missing procedure, the gateway returns
+`isError: true`. The `structuredContent` identifies the affected tool and
+the catalog's minimum panel build.
+
+```json
+{
+  "status": "error",
+  "error": {
+    "kind": "capability_unavailable",
+    "code": "unimplemented",
+    "message": "The controller reported an unimplemented procedure.",
+    "tool": "list_players",
+    "procedure": "/carbonpanel.v1.PlayerService/ListPlayers",
+    "minimum_panel_build": "post-v1.0.40+fa23a8d73c181f9907633024d9023aead928324e"
+  }
+}
+```
+
+Record the installed controller build separately. A missing domain record uses
+`error.kind: not_found`, and an authorization denial uses
+`error.kind: permission_denied`.
+
+The published site's documentation version identifies the commit its pages
+describe. [Documentation version](../../versions/)
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx
+
+---
+title: Modpack Studio
+description: Create a modpack, add mods and content, export it for launchers, and deploy it to a server.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+import { Aside } from '@astrojs/starlight/components';
+
+Modpack Studio is a packwiz project editor. A project records its Minecraft
+version, mod loader and content, and can either be exported in a launcher format
+or deployed straight to a Carbon Panel server.
+
+Open **Modpack Studio** in the sidebar. Nothing in this guide needs a running
+server until you reach [Deploy](#deploy-to-a-server).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Create, import or clone
+
+## Create, import or clone
+
+- **Create** starts an empty project with the name, author, version, Minecraft
+  version and loader you choose.
+- **Import** reads an existing Modrinth `.mrpack`, CurseForge `.zip` or packwiz
+  `.zip` and turns it into an editable project.
+- **Clone** duplicates a project, including its content, so you can branch a
+  pack without touching the original.
+
+A project is plain packwiz data on the panel: `pack.toml`, one folder per
+content kind, and an overrides tree.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Pack settings
+
+## Pack settings
+
+The header exposes the project's identity and runtime target:
+
+| Setting | Why it matters |
+| --- | --- |
+| Pack name | Shown in the Studio and in exports. |
+| Author | Recorded in `pack.toml`. |
+| Pack version | Free-form version for your own release process. |
+| Minecraft version | Filters every search and every update check. |
+| Mod loader and loader version | Filters mod searches and is written to the exported launcher files. |
+
+Changing the Minecraft version marks installed mods stale. The **Migration** tab
+simulates the change against the new version and lists which mods still have a
+compatible release and which are missing one, so you can resolve them before
+deploying.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Mods
+
+## Mods
+
+The **Mods** tab is the main working surface:
+
+- **Add from Modrinth or CurseForge.** Search opens in a drawer. The panel
+  selects the newest build that matches the pack's Minecraft version and loader
+  and installs required dependencies automatically, recursively and
+  best-effort. A dependency that cannot be resolved is reported and skipped
+  rather than blocking the install.
+- **Add from a URL.** Direct files are recorded with their hash and are not
+  update-tracked.
+- **Work on many mods at once.** Select rows for batch actions (set side,
+  pin, unpin, remove), or filter the table by side, pinned state or available
+  updates.
+- **Adjust a mod in place.** Click its side tag to cycle Both, Server and
+  Client, and use the pin control to stop it from being updated.
+- **Check Updates** queries Modrinth for compatible newer builds. Pinned mods
+  and non-Modrinth entries are skipped.
+
+<Aside type="note">
+Bake mode never writes client-only mods into a server. Keep client mods on
+`client` so they are delivered to players through packwiz sync or an export.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Datapacks, resource packs and shaders
+
+## Datapacks, resource packs and shaders
+
+Each kind has its own tab, and all three share the same editor and the same
+options.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Adding content
+
+### Adding content
+
+| Source | What happens |
+| --- | --- |
+| **Modrinth** | Search is filtered by the pack's Minecraft version. Shader packs can be filtered by the Iris or OptiFine loader. Pick a version, then install it. |
+| **Direct URL** | The panel downloads the file, validates it, computes its SHA-512, and records a metafile. |
+| **Upload archive** | The archive is validated, stored with the pack, and served by the panel. |
+
+Archives are checked before a metafile is created, so a broken upload never
+becomes a pack entry:
+
+| Kind | The archive must contain |
+| --- | --- |
+| Datapack | `pack.mcmeta` at the archive root |
+| Resource pack | `pack.mcmeta` at the root and an `assets/` directory |
+| Shader pack | A `shaders/` directory |
+
+A zip wrapped in a single top-level folder is rejected. Re-pack the archive so
+the required entries are at the root. Uploads are capped at 512 MiB.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Every configurable option
+
+### Every configurable option
+
+| Option | packwiz field | Effect |
+| --- | --- | --- |
+| **Side** | `side` | `both` (default), `client` or `server`. A server bake skips `client`. |
+| **Pin version** | `pin` | Excludes the entry from update checks. |
+| **Optional** | `[option] optional` | Launchers let the player choose whether to install it. |
+| **Enabled by default** | `[option] default` | The initial state when the entry is optional. Only shown when Optional is on. |
+| **Option description** | `[option] description` | Text the launcher shows for the choice. Only shown when Optional is on. |
+| **File name** | metafile `filename` | The name the file is installed as. |
+| **Hash and hash format** | `hash` / `hash-format` | Integrity check recorded for the download. |
+
+Optional entries are installer metadata. A server bake has no installer UI, so
+it installs the server-side entries as configured; use sync mode or an export
+when players should choose.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Datapack install folder
+
+### Datapack install folder
+
+Datapacks carry a pack-wide folder, written to `pack.toml` as
+`[options] datapack-folder` (default `datapacks`). Change it when your pack is
+meant for a loader that reads datapacks elsewhere, for example OpenLoader at
+`config/openloader/data`.
+
+The **Install folder** control on the Datapacks tab moves the existing datapack
+metadata and any panel-hosted archives to the new folder and rewrites their
+download URLs. The folder applies to packwiz clients. A server bake always
+writes datapacks into the world's `datapacks/` folder, which is where vanilla
+and most servers load them from.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Checking for updates
+
+### Checking for updates
+
+**Check Updates** on a content tab checks every entry of that kind. Only
+Modrinth-tracked, unpinned entries are queried. Direct URLs and uploads are not
+update-tracked. Apply one update or all of them from the dialog.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Overrides
+
+## Overrides
+
+**Overrides** bundles files that are not content: server configuration, scripts,
+and anything else that should ship with the pack. Overrides are included in
+exports and are applied by packwiz in sync mode.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Export
+
+## Export
+
+The **Export** tab produces a launcher-ready archive:
+
+| Format | Use it with |
+| --- | --- |
+| Modrinth `.mrpack` | Prism, ATLauncher, MultiMC, Modrinth App |
+| CurseForge `.zip` | Prism, ATLauncher, MultiMC through a manifest |
+| Prism/MultiMC `instance.zip` | A ready instance with `mmc-pack.json` and `instance.cfg` |
+| Packwiz `.zip` | Native `pack.toml` and `index.toml` archive |
+
+Export options include client mods, how optional entries are treated, override
+inclusion, and a summary. The tab also shows the raw `pack.toml` and a manifest
+inspector.
+
+<Aside type="caution">
+CurseForge export refuses to produce a partial pack. When an entry has no
+numeric CurseForge project and file ID, the export stops and lists every item
+it cannot carry. Remove those entries, or export as `.mrpack`, packwiz or an
+instance archive instead.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Deploy to a server
+
+## Deploy to a server
+
+**Deploy to Server** targets an existing Carbon Panel server in one of two
+modes.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Mode A: live sync
+
+### Mode A: live sync
+
+The panel sets the server's `PACKWIZ_URL` to the pack's `pack.toml` endpoint.
+The itzg server image syncs the pack on every start, so restarts pick up pack
+changes and players receive the same content. The server container must be able
+to reach the panel URL; the panel writes the URL from the host you used to open
+it.
+
+Sync delivers mods, datapacks, resource packs, shaders and overrides, and honors
+the `side` field.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Mode B: bake
+
+### Mode B: bake
+
+The panel downloads the pack into the server's data directory. There is no
+packwiz step at container startup.
+
+| Content | Sync | Bake |
+| --- | --- | --- |
+| Mods (`both`, `server`) | Yes | `mods/` |
+| Mods (`client`) | To clients | No |
+| Datapacks | Yes | `<world>/datapacks/` |
+| Resource packs | To clients | No |
+| Shader packs | To clients | No |
+| Overrides | Yes | No |
+
+Bake resolves the world folder from `level-name` in `server.properties`
+(`world` when unset). Resource packs and shader packs are client-side content,
+so bake reports them as client-only instead of writing them to the server; use
+sync mode or an export to deliver them.
+
+CurseForge manifest imports retain the project and file IDs. If a server-side
+entry has no direct download URL, Bake stops before it changes the target server
+and identifies the entry by those IDs. Deploy the original pack from the
+CurseForge modpack library, or replace the entry in Studio with a direct
+download URL you are authorized to use.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Maintenance
+
+## Maintenance
+
+**Maintenance** rebuilds packwiz indices and shows the live bootstrap URLs for
+the pack, including the `pack.toml` endpoint used by sync mode. Rebuild the
+indices after editing pack files outside the Studio or restoring a pack from a
+backup.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx — Related pages
+
+## Related pages
+
+- [Server datapacks](/guides/server-datapacks/): install datapacks directly into
+  a server world without a pack.
+- [Staged updates](/guides/staged-updates/): stage pack and content changes and
+  apply them in one window.
+- [Server backups](/guides/backups/): back up the world that datapacks live in.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/admin-linking.mdx
+
+---
+title: Link a local admin to OIDC
+description: Explicitly bind a verified OIDC identity to an existing local admin account.
+---
+{/*
+SPDX-License-Identifier: MPL-2.0
+This file includes DiscoPanel material under the MIT License,
+Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
+and still applies to that inherited material.
+Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain
+one at https://mozilla.org/MPL/2.0/.
+*/}
+
+import { Steps } from '@astrojs/starlight/components';
+
+Use this flow to sign in with SSO on an existing local admin account while
+keeping its local break-glass access.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/admin-linking.mdx — Prerequisites
+
+## Prerequisites
+
+- Configure OIDC and verify that discovery and ID-token validation work.
+- Sign in locally as an active admin with a locally assigned `admin` grant.
+  API tokens and SSO sessions cannot start a link.
+- Use `role_mapping` to map the provider group to each role that should be
+  available through SSO. For example, map `carbon-admins` to `admin` after
+  reviewing who belongs to that group.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/admin-linking.mdx — Link your account
+
+## Link your account
+
+<Steps>
+1. Open **Settings → Auth → OIDC / Single Sign-On** and select **Link SSO account**.
+2. Sign in at the identity provider using the account you intend to link.
+   Complete the flow within five minutes in the same browser. Keep the
+   initiating local session active until you return to Settings.
+3. Confirm the success message. Sign out and use **Sign in with SSO** to
+   verify the linked account and its mapped roles.
+</Steps>
+
+The link binds the issuer and subject from the verified ID token to your
+existing account. Your password and local grants stay available. Local
+sign-ins use locally owned roles, and SSO sign-ins use provider-mapped roles.
+Removing a mapped group revokes its SSO grant at the next verified sign-in.
+In **Settings → Users**, edit locally managed roles and review SSO-managed
+roles separately. Manage provider grants through the identity provider.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/admin-linking.mdx — If linking fails
+
+## If linking fails
+
+| Result | What to check |
+| --- | --- |
+| Link expired or no longer valid | Sign in locally and start again from Settings. Another sign-in, a restart, or an expired session can cancel a pending link. |
+| Identity requires review | The identity is already linked, or the subject matches a record under another or unknown issuer. Review the stored identity and use the documented recovery path. |
+| Role conflict | Check the explicit role mapping and existing role grants before retrying. |
+| Provider declined the request | Check account selection and the provider's app assignment or sign-in policy. |
+
+Audit records contain an issuer and, after identity verification, a subject
+hash. Keep browser link URLs, authorization codes and tokens out of logs
+and support tickets.
 
 
 ---
@@ -4425,6 +4998,135 @@ The included configuration uses development secrets and self-signed certificates
 - **Update the session domain**: change `traefik.me` to your actual domain
 - **Update redirect URIs**: change `localhost` entries to your actual domain
 - **Disable local auth** (optional): set `CARBONPANEL_AUTH_LOCAL_ENABLED=false` if you want OIDC-only login
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx
+
+---
+title: authentik (OIDC)
+description: Configure Carbon Panel with authentik as an OpenID Connect identity provider.
+---
+{/*
+SPDX-License-Identifier: MIT AND MPL-2.0
+This file includes DiscoPanel material under the MIT License,
+Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
+and still applies to that inherited material.
+Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain
+one at https://mozilla.org/MPL/2.0/.
+*/}
+
+import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import composeFile from '../../../../../../../oidc/authentik/docker-compose.yaml?raw';
+
+This guide shows a tenant-independent Carbon Panel configuration profile for [authentik](https://goauthentik.io/docs/providers/oauth2/) using standard OpenID Connect Authorization Code with a confidential client.
+
+<Aside>
+This page is a configuration/profile guide. It does not claim successful interoperability with every authentik provider/application configuration. Validate sign-in, callback, issuer/audience, claims, signing behavior and role mapping in your own authentik environment before relying on it in production.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Prerequisites
+
+## Prerequisites
+
+- Docker and Docker Compose (or another Carbon Panel deployment method)
+- An authentik OAuth2/OpenID Provider and Application you control
+- The exact issuer URL from the provider discovery metadata
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — authentik provider/application settings
+
+## authentik provider/application settings
+
+<Steps>
+1. Create an **OAuth2/OpenID Provider** and attach it to an **Application** in authentik.
+2. Configure the Carbon Panel callback URL as a redirect URI:
+   - Local example: `http://localhost:8080/api/v1/auth/oidc/callback`
+   - Production: `https://your-panel.example.com/api/v1/auth/oidc/callback`
+3. Copy the provider **Client ID** and **Client Secret** into Carbon Panel config.
+4. Set `issuer_uri` to the exact issuer URL authentik advertises (commonly an application/provider path such as `https://auth.example.com/application/o/<slug>/`).
+5. Ensure the provider issues the scopes/claims Carbon Panel needs (`openid`, `profile`, `email`, and any group claim you map).
+</Steps>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Docker Compose example
+
+## Docker Compose example
+
+<Code code={composeFile} lang="yaml" title="oidc/authentik/docker-compose.yaml" />
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Key environment variables
+
+## Key environment variables
+
+| Variable | Purpose |
+|---|---|
+| `CARBONPANEL_AUTH_OIDC_ENABLED` | Enables OIDC authentication |
+| `CARBONPANEL_AUTH_OIDC_ISSUER_URI` | **Exact** authentik issuer URL. Must match the token `iss` claim and discovery issuer. |
+| `CARBONPANEL_AUTH_OIDC_CLIENT_ID` | authentik provider client ID |
+| `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET` | authentik provider client secret |
+| `CARBONPANEL_AUTH_OIDC_REDIRECT_URL` | Must exactly match a redirect URI registered in authentik and Carbon Panel's callback endpoint |
+| `CARBONPANEL_AUTH_OIDC_SCOPES` | Include `openid`; typically `openid,profile,email` |
+| `CARBONPANEL_AUTH_OIDC_ALLOWED_SIGNING_ALGS` | Local allowlist for ID token signatures (`RS256,ES256` by default). `HS256` requires explicit operator opt-in. |
+| `CARBONPANEL_AUTH_OIDC_ROLE_CLAIM` | Claim containing groups/roles to map (optional) |
+| `CARBONPANEL_AUTH_OIDC_ROLE_MAPPING` | Maps IdP group/role values to Carbon Panel roles (case-insensitive key match) |
+
+<Aside type="note">
+Carbon Panel currently validates ID tokens through provider discovery and JWKS-backed verification. Some authentik signing configurations (notably client-secret-signed/HS256 setups without JWKS-backed verification semantics) may require additional implementation evidence beyond this profile. Treat HS256 as operator-configured only where the full verification path is proven in your environment.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Callback and security semantics
+
+## Callback and security semantics
+
+- Carbon Panel starts sign-in at `/api/v1/auth/oidc/login` and receives the IdP redirect at `/api/v1/auth/oidc/callback`.
+- The callback validates state (single-use, cookie-bound), exchanges the authorization code with PKCE S256, verifies the ID token (`iss`, `aud`, signature, expiry, nonce), then issues a **one-time exchange code**.
+- The browser redeems the session token via `POST /api/v1/auth/oidc/exchange`; the session token is never placed in a URL.
+- Set `CARBONPANEL_AUTH_OIDC_COOKIE_SECURE=true` when Carbon Panel is behind a TLS-terminating proxy. Forwarded headers are not treated as proof of TLS for this cookie.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Claims and non-escalation
+
+## Claims and non-escalation
+
+- `role_claim` values may be a string, string array, or JSON-encoded string array. With `role_mapping`, keys are matched case-insensitively.
+- Mapped roles come only from explicit mapping entries. Raw claim values are not treated as Carbon Panel roles unless `allow_raw_claim_roles=true`.
+- Privileged role names (`admin`, `owner`, `root`, `superadmin`, `system`) are never granted from raw claim values; grant privileged access only through explicit reviewed mapping and compatible provenance.
+- If the role claim is absent/unmapped, `absent_claim_policy=deny` revokes OIDC-sourced roles (fail-closed). `defaults_only` applies configured `default_roles` instead.
+- Extra-claims enrichment is fill-only and cannot overwrite protected identity/role claims.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx — Production notes
+
+## Production notes
+
+<Aside type="caution">
+Before production use:
+</Aside>
+
+- Use HTTPS for Carbon Panel and register the exact HTTPS callback URI in authentik.
+- Keep `issuer_uri` exactly equal to the issuer emitted by authentik; trailing-slash/path differences can cause verification failure.
+- Prefer RS256/ES256 signing configurations that publish JWKS and match Carbon Panel's verification model unless you have separately verified another path.
+- Test login, replay refusal, denied/invalid callbacks, role mapping, and role revocation on your authentik deployment.
 
 
 ---
@@ -4867,6 +5569,671 @@ The included configuration uses development secrets and has no TLS. Before deplo
 
 ---
 
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx
+
+---
+title: Okta (OIDC)
+description: Configure Carbon Panel with Okta as an OpenID Connect identity provider.
+---
+{/*
+SPDX-License-Identifier: MIT AND MPL-2.0
+This file includes DiscoPanel material under the MIT License,
+Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
+and still applies to that inherited material.
+Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain
+one at https://mozilla.org/MPL/2.0/.
+*/}
+
+import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import composeFile from '../../../../../../../oidc/okta/docker-compose.yaml?raw';
+
+This guide shows a tenant-independent Carbon Panel configuration profile for [Okta](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/) using standard OpenID Connect Authorization Code with a confidential client.
+
+<Aside>
+This page is a configuration/profile guide. It does not claim successful interoperability with every Okta tenant or policy. Validate sign-in, callback, issuer/audience, claims and role mapping in your own Okta environment before relying on it in production.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Prerequisites
+
+## Prerequisites
+
+- Docker and Docker Compose (or another Carbon Panel deployment method)
+- An Okta application you control (Web Application / OIDC)
+- The exact issuer URI for the authorization server you will use
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Okta application settings
+
+## Okta application settings
+
+<Steps>
+1. In your Okta admin/developer console, create or select an **OIDC Web Application**.
+2. Add the Carbon Panel callback URL as a **Sign-in redirect URI**:
+   - Local example: `http://localhost:8080/api/v1/auth/oidc/callback`
+   - Production: `https://your-panel.example.com/api/v1/auth/oidc/callback`
+3. Copy the **Client ID** and **Client Secret** into Carbon Panel config.
+4. Use the authorization server issuer URI exactly as published by Okta discovery metadata, for example:
+   - `https://dev-123456.okta.com/oauth2/default` (custom/default authorization server)
+   - `https://dev-123456.okta.com` (org authorization server, if that is the issuer you intend to use)
+5. If you want Carbon Panel roles from Okta groups, configure a groups claim in Okta and map it with `role_claim` / `role_mapping`.
+</Steps>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Docker Compose example
+
+## Docker Compose example
+
+<Code code={composeFile} lang="yaml" title="oidc/okta/docker-compose.yaml" />
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Key environment variables
+
+## Key environment variables
+
+| Variable | Purpose |
+|---|---|
+| `CARBONPANEL_AUTH_OIDC_ENABLED` | Enables OIDC authentication |
+| `CARBONPANEL_AUTH_OIDC_ISSUER_URI` | **Exact** Okta issuer URI. Must match the token `iss` claim and discovery issuer. |
+| `CARBONPANEL_AUTH_OIDC_CLIENT_ID` | Okta application client ID |
+| `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET` | Okta application client secret |
+| `CARBONPANEL_AUTH_OIDC_REDIRECT_URL` | Must exactly match a redirect URI registered in Okta and Carbon Panel's callback endpoint |
+| `CARBONPANEL_AUTH_OIDC_SCOPES` | Include `openid`; typically `openid,profile,email` |
+| `CARBONPANEL_AUTH_OIDC_ROLE_CLAIM` | Claim containing groups/roles to map (optional) |
+| `CARBONPANEL_AUTH_OIDC_ROLE_MAPPING` | Maps IdP group/role values to Carbon Panel roles (case-insensitive key match) |
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Callback and security semantics
+
+## Callback and security semantics
+
+- Carbon Panel starts sign-in at `/api/v1/auth/oidc/login` and receives the IdP redirect at `/api/v1/auth/oidc/callback`.
+- The callback validates state (single-use, cookie-bound), exchanges the authorization code with PKCE S256, verifies the ID token (`iss`, `aud`, signature, expiry, nonce), then issues a **one-time exchange code**.
+- The browser redeems the session token via `POST /api/v1/auth/oidc/exchange`; the session token is never placed in a URL.
+- Set `CARBONPANEL_AUTH_OIDC_COOKIE_SECURE=true` when Carbon Panel is behind a TLS-terminating proxy. Forwarded headers are not treated as proof of TLS for this cookie.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Claims and non-escalation
+
+## Claims and non-escalation
+
+- `role_claim` values may be a string, string array, or JSON-encoded string array. With `role_mapping`, keys are matched case-insensitively.
+- Mapped roles come only from explicit mapping entries. Raw claim values are not treated as Carbon Panel roles unless `allow_raw_claim_roles=true`.
+- Privileged role names (`admin`, `owner`, `root`, `superadmin`, `system`) are never granted from raw claim values; grant privileged access only through explicit reviewed mapping and compatible provenance.
+- If the role claim is absent/unmapped, `absent_claim_policy=deny` revokes OIDC-sourced roles (fail-closed). `defaults_only` applies configured `default_roles` instead.
+- Extra-claims enrichment is fill-only and cannot overwrite protected identity/role claims.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx — Production notes
+
+## Production notes
+
+<Aside type="caution">
+Before production use:
+</Aside>
+
+- Use HTTPS for Carbon Panel and register the exact HTTPS callback URI in Okta.
+- Keep `issuer_uri` exactly equal to the issuer emitted by Okta; trailing-slash/path differences can cause verification failure.
+- Restrict Okta app assignment/policies to intended users and groups.
+- Test login, replay refusal, denied/invalid callbacks, role mapping, and role revocation on your tenant.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx
+
+---
+title: Proxy routing
+description: Give every server its own hostname on one port with the built-in Minecraft proxy.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+import { Aside } from '@astrojs/starlight/components';
+
+Carbon Panel can route players by hostname. Instead of publishing a port per
+server, players connect to `<server>.<your-domain>:<port>` and the panel sends
+them to the right container.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — Enable the proxy
+
+## Enable the proxy
+
+Set the proxy block in `config.yaml` (or the matching `CARBONPANEL_PROXY_*`
+environment variables):
+
+```yaml
+proxy:
+  enabled: true
+  base_url: "mc.example.com"   # the domain players connect to
+  listen_port: 25565
+  listen_ports: [25565]
+  port_range_min: 25565
+  port_range_max: 25665
+```
+
+Restart the panel after changing proxy settings. The **Routing** settings page
+shows the listeners and their state.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — DNS
+
+## DNS
+
+Add a wildcard record for the base domain:
+
+```text
+*.mc.example.com.  A  203.0.113.10
+```
+
+Individual records per server work too. Without the wildcard, only the
+hostnames you create explicitly resolve.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — Per-server hostname
+
+## Per-server hostname
+
+Each server has a hostname on its **Routing** tab. The panel derives it from the
+server name, and you can change it:
+
+```text
+survival.mc.example.com:25565
+```
+
+Hostnames must be unique across servers. The tab rejects duplicates and invalid
+names before saving, and shows whether a route is active. Changing a hostname
+takes effect immediately for new connections.
+
+<Aside type="note">
+A deep-sleeping or frozen server still has a route. The proxy wakes it on a
+player login (never on a server-list ping) and holds the connection while it
+starts. See [Sleep and wake](/guides/sleep-and-wake/).
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — Transfers and rate limiting
+
+## Transfers and rate limiting
+
+- **Transfers**: a handshake with NextState 3 (Transfer) is treated as a login,
+  so a player moved to this host by another Velocity-compatible proxy still
+  reaches the hostname route. Set `accepts_transfers: false` to disconnect
+  transferred players instead.
+- **Login rate limit**: `login_ratelimit_ms` is the minimum gap between
+  handshakes from one IP on the listener. Status pings and logins share the
+  budget; established play sessions are not throttled. `0` disables it.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — Real player IPs
+
+## Real player IPs
+
+Players behind another load balancer lose their address unless it forwards the
+PROXY protocol. Enable PROXY protocol v2 on the listener that receives the
+balancer's traffic; the panel then preserves the real player IP and forwards it
+to the server.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — UDP and extra ports
+
+## UDP and extra ports
+
+Hostname routing is for Minecraft's TCP protocol. Other services keep their own
+port:
+
+- Voice chat, map viewers and similar TCP/UDP services use the server's
+  **Additional Ports** section.
+- UDP services such as Geyser are forwarded by the module's UDP proxy rather
+  than by hostname routing. The shipped Geyser module sets
+  `BEDROCK_ADDRESS=0.0.0.0` explicitly so that proxy can reach the container's
+  listener. A standalone Geyser entrypoint without that setting defaults to a
+  loopback bind; direct-exposure setups must set `BEDROCK_ADDRESS` themselves.
+  Keep the published UDP port restricted to trusted networks.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx — Troubleshooting
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Connection refused on the hostname | The proxy is enabled, the listener is running, and the DNS record resolves to the panel host. |
+| Connected to the wrong server | Hostnames are unique; the requested hostname matches the server's Routing tab. |
+| Works locally, not remotely | The base domain and wildcard record resolve publicly, and the listen port is allowed through the firewall. |
+| Real player IPs are the proxy IP | PROXY protocol is not enabled on the listener behind the load balancer. |
+| Players time out while a server boots | Deep sleep or freeze is waking the server. Retry once it is ready; see [Sleep and wake](/guides/sleep-and-wake/). |
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx
+
+---
+title: Server datapacks
+description: Browse, upload and remove datapacks in a server's world.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+import { Aside } from '@astrojs/starlight/components';
+
+The **Datapacks** tab on a server manages the world's own datapacks. Use it when
+you want to install a datapack on one server. Use [Modpack Studio](/guides/modpack-studio/)
+when the datapack should be part of a pack you share or deploy.
+
+Datapacks work on vanilla servers without a mod loader, and next to any loader
+that keeps the vanilla datapack folder.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx — Browse and install
+
+## Browse and install
+
+1. Open the server and select **Datapacks**.
+2. Choose **Browse Datapacks**.
+3. Search by name. Results are filtered by the server's Minecraft version.
+4. Select **Install** on a result.
+
+The archive is installed into the world's `datapacks/` folder. The Datapacks tab
+uses the default `world` folder for every server.
+
+<Aside type="note">
+If your server sets a custom `level-name` in `server.properties`, the Datapacks
+tab still writes to `world/datapacks/`. Move the archive into your custom world's
+`datapacks/` folder with the Files tab instead.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx — Upload an archive
+
+## Upload an archive
+
+**Upload Datapack** accepts a `.zip` archive. The archive must contain
+`pack.mcmeta` at its root; anything else is rejected before it reaches the
+world.
+
+Datapacks are loaded when the world loads, so restart the server after
+installing, uploading or deleting one.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx — Manage installed datapacks
+
+## Manage installed datapacks
+
+The list shows each archive's display name, pack format and file name. When the
+declared pack format does not match the server version, the row carries a
+warning so you can spot a datapack that will be ignored.
+
+Delete removes the archive from the world's `datapacks/` folder. It does not
+touch anything else in the world.
+
+<Aside type="caution">
+Datapacks are world data. They live inside the world folder and are included in
+a default [server backup](/guides/backups/). Deleting a datapack does not remove
+data it generated in the world.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx — Datapacks in a modpack
+
+## Datapacks in a modpack
+
+A datapack in Modpack Studio behaves differently:
+
+| | Server **Datapacks** tab | Studio **Datapacks** tab |
+| --- | --- | --- |
+| Scope | One world | The pack |
+| Install target | `world/datapacks/` | The pack's datapack folder, then the world on bake |
+| Options | None | Side, pin, optional, default, description |
+| Sharing | No | Exported or deployed with the pack |
+
+See [Modpack Studio](/guides/modpack-studio/) for the pack-side editor.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-setup.mdx
+
+---
+title: Configure a new server
+description: Choose a modpack, add compatible content, and attach optional services when creating a server.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+
+Choose **From Modpack Preset** to search the Modpacks Library or open your
+favorites. The preset is applied using the library default or a release you
+explicitly select. For a pack that has its own install process, manage individual
+mods from its server page after the first boot.
+
+On **Add-ons**, you can do any of the following.
+
+- Use **Datapacks** to browse for the selected Minecraft version or upload a ZIP
+  containing `pack.mcmeta`. See [Server datapacks](../server-datapacks/).
+- Use **Mods** on a standalone Fabric, Forge, NeoForge, or Quilt server to choose
+  a release. The wizard checks declared required dependencies against the game
+  version and loader. For terrain pregeneration, look for [Chunky](https://github.com/pop4959/Chunky/wiki/Installing)
+  in versions where it supports your loader.
+- Use **Modules** to attach services from the built-in templates offered for
+  setup. Start them explicitly from the server's **Modules** tab. Once you have
+  a world, expand the server’s **World View** card or choose **World → Open
+  map** to set up BlueMap.
+
+The wizard creates the server and then applies the add-ons. When you choose
+**Start Immediately**, a requested first start waits for those add-ons. If an
+installation fails, the setup results show the failed item. **Retry failed
+add-ons** reuses the same server and skips completed items. The setup screen
+keeps retry details while it is open.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-setup.mdx — Resource Pack Host
+
+## Resource Pack Host
+
+Add the **Resource Pack Host** module, then upload public resource pack ZIPs to
+`modules/resource-pack-host/packs` through **Files**. Start the module, append
+the ZIP filename to its access URL, and set that URL as the Minecraft server's
+resource pack. Make sure players can reach the URL from their own network.
+
+The module serves this directory over unauthenticated HTTP. Keep only files you
+intend to share in it. The module mounts the directory read-only and disables
+listings, hidden files, and symbolic links. See the [upstream Static Web Server documentation](https://static-web-server.net/v2/features/docker).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx
+
+---
+title: Sleep and wake
+description: Let idle servers rest, and wake them automatically when a player joins.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+import { Aside } from '@astrojs/starlight/components';
+
+An empty server does not have to hold CPU and memory. Carbon Panel can pause a
+server in place or stop it entirely, then bring it back when a player joins.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — The three layers
+
+## The three layers
+
+| Layer | What happens | Memory | CPU | Wake |
+| --- | --- | --- | --- | --- |
+| Native pause | Minecraft stops ticking while empty, but the container keeps running. | Unchanged | Near zero | Instant |
+| Freeze | The container process is suspended with the cgroup freezer. | Unchanged | Near zero | Instant |
+| Deep sleep | The container is stopped. | Released | Zero | After a container start |
+
+Each layer is independent. They compose: a server can use native pause on its
+own, or combine it with freeze or deep sleep.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — Native pause
+
+## Native pause
+
+Minecraft 1.21.2 and later pause ticking when no players are online. The
+relevant setting is `pause-when-empty-seconds` in `server.properties`, which
+defaults to 60 seconds. Because the server keeps running and keeps answering
+server-list pings, this needs no panel configuration and no proxy.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — Freeze on idle
+
+## Freeze on idle
+
+In the server's **Settings → Sleep & Deep Sleep**, enable **Freeze on Idle** and
+set **Idle minutes before freeze**.
+
+The panel suspends the container after that many idle minutes. The process stays
+in memory, so the first join resumes in milliseconds. The default timeout is 10
+minutes; a value of `0` uses the default.
+
+Freeze needs a daemon and host that allow the freezer. When the panel cannot
+freeze a container it reports the failure and leaves the server running.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — Deep sleep on idle
+
+## Deep sleep on idle
+
+Enable **Deep Sleep on Idle** and set **Idle minutes before deep sleep**.
+
+The panel stops the container after that many idle minutes. The JVM exits, so
+the memory is returned to the host. On a join, the panel starts the container
+and holds the connection while the server boots (up to about 25 seconds). The
+default timeout is 30 minutes; a value of `0` uses the default.
+
+<Aside type="note">
+Wake-on-join needs the [proxy](/guides/proxy-routing/) to be listening: a direct
+connection to a stopped container has nothing to accept it. Without the proxy,
+start a deep-sleeping server from the panel or the dashboard first.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — What counts as idle
+
+## What counts as idle
+
+The panel samples the player count. A server becomes a sleep candidate only
+when its player count has been zero for the whole timeout. A join resets the
+idle clock.
+
+Server-list pings do not count as joins and never wake a server. Status queries
+and the panel's own monitoring do not reset the idle clock either.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — Waking
+
+## Waking
+
+- A player login through the proxy wakes a frozen or deep-sleeping server.
+- Starting the server from the panel or dashboard also wakes it.
+- A scheduled task that starts the server wakes it.
+- Applying a staged update handles the state deliberately: a deep-sleeping
+  server receives the batch without booting, a running server restarts once,
+  and a frozen server is stopped, started, and left running. See
+  [Staged updates](/guides/staged-updates/).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx — Choosing a mode
+
+## Choosing a mode
+
+| If you want to... | Use |
+| --- | --- |
+| Save CPU with zero visible downtime | Native pause, optionally freeze. |
+| Return memory to the host on a quiet server | Deep sleep. |
+| Keep a server ready for instant joins | Native pause, or freeze at most. |
+| Run many small servers on limited RAM | Deep sleep. |
+| Keep a server reachable from voice chat or map mods | Do not deep sleep it; those ports are published directly and cannot wake it. |
+
+<Aside type="caution">
+Deep sleep adds a cold start to the first join after idling. Players see a
+connection hold while the server boots, and a client may need to retry. Say so
+in your server's MOTD or community rules if players are not used to it.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx
+
+---
+title: Staged updates
+description: Prepare configuration, mod, datapack and module changes and apply them in one window.
+---
+{/* SPDX-License-Identifier: MPL-2.0 */}
+import { Aside } from '@astrojs/starlight/components';
+
+A staged update is a change you prepare now and apply later. Staging leaves the
+running server untouched: no restart, no container call, and no write to the
+live configuration, mods, datapacks or world.
+
+Use it when a change should land together with others, or when you do not want
+to interrupt players right away.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — What can be staged
+
+## What can be staged
+
+- Server configuration fields.
+- Mod installs, replacements and deletes.
+- Datapack installs, replacements and deletes.
+- File changes.
+- A modpack switch.
+- Module configuration and container-spec changes.
+
+Staged file bytes are kept on the server's node under
+`.carbon-panel/staged/<id>/` inside the data root. A staged delete records the
+path and removes nothing until it is applied. Discard deletes the staged bytes.
+
+<Aside type="caution">
+A server on a remote node with unreachable storage refuses to stage instead of
+keeping a controller-local copy. Fix the node storage first, then stage again.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — One batch per server
+
+## One batch per server
+
+Each server has one open update batch. Staging another change adds it to that
+batch. The server configuration screen reads the open batch so you can review
+everything that will change.
+
+Discard a single item or the whole batch. Discarding does not touch the live
+server.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — Choosing when it applies
+
+## Choosing when it applies
+
+Publishing a batch is journaled. Pick one of:
+
+| Window | Behaviour |
+| --- | --- |
+| **Next restart** | Applies with the server's next restart. |
+| **UTC timestamp** | Applies when the clock reaches the time you set. |
+| **Idle minutes** | Applies after the server has been idle for that long. A player join clears the idle stretch. |
+| **Apply now** | Applies immediately; a running server restarts. |
+
+A future timestamp, or an idle stretch that has not finished, stays staged if
+the panel restarts in between. The batch is not lost.
+
+<Aside type="note">
+The idle window uses the same player-count source as [freeze and deep
+sleep](/guides/sleep-and-wake/). It does not fire on server-list pings.
+</Aside>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — How the batch is applied
+
+## How the batch is applied
+
+The panel handles the server's current state deliberately:
+
+| Server state | What happens |
+| --- | --- |
+| Running | The world is saved, then the server restarts once. |
+| Frozen | A real stop and start; the server is left running. |
+| Deep sleep | The batch is committed onto the stopped server. The JVM is not started. |
+| Stopped | The files and configuration are updated without starting the server. |
+
+If applying fails, the previous files and configuration are restored and the
+batch stays open.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — Conflicts
+
+## Conflicts
+
+A live configuration field that changed after it was staged stops the publish
+before anything is written. Re-stage that field against the current value, then
+apply again.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx — Modpacks and modules
+
+## Modpacks and modules
+
+A modpack task can join the same batch. Its fetched tree is copied into the
+staging directory and the live pack stays as it is until the window. The same
+window commits the pack together with any staged configuration, mods and
+datapacks.
+
+A module configuration or container-spec change can join the batch too. The
+live module stays as it is until the window, which recreates the module
+container when its spec changed. A deep-sleeping server is still not started.
+
+
+---
+
 # Source: docs/carbon-panel/src/content/docs/index.mdx
 
 ---
@@ -4879,7 +6246,8 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <p class="docs-lead">Your worlds. Your infrastructure.<br />A guide to getting it running.</p>
 
-Install the panel on infrastructure you manage, configure it for your setup, and find the reference you need along the way.
+Install the panel on infrastructure you manage, build and deploy modpacks,
+configure your setup, and find the reference you need along the way.
 
 
 ---
@@ -4892,7 +6260,21 @@ Install the panel on infrastructure you manage, configure it for your setup, and
   <LinkCard title="Understand Carbon Panel" description="What the panel does and how it fits your Minecraft setup." href="/introduction/" />
   <LinkCard title="Install with Docker Compose" description="Requirements, the Compose file, data paths, and first startup." href="/getting-started/docker-compose/" />
   <LinkCard title="Configure your installation" description="Configuration files, environment variables, and available settings." href="/configuration/" />
-  <LinkCard title="Find an answer" description="Common questions and the first checks to make when something goes wrong." href="/troubleshooting/" />
+  <LinkCard title="Build a modpack" description="Create, import and edit a pack, then export or deploy it." href="/guides/modpack-studio/" />
+</CardGrid>
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/index.mdx — Run and change your servers
+
+## Run and change your servers
+
+<CardGrid>
+  <LinkCard title="Install datapacks on a server" description="Browse Modrinth, upload an archive, and manage the world's datapacks folder." href="/guides/server-datapacks/" />
+  <LinkCard title="Stage updates" description="Prepare config, mod, datapack and module changes and apply them in one window." href="/guides/staged-updates/" />
+  <LinkCard title="Sleep and wake" description="Freeze or stop idle servers and wake them when a player joins." href="/guides/sleep-and-wake/" />
+  <LinkCard title="Route players by hostname" description="Give every server its own hostname on one port with the built-in proxy." href="/guides/proxy-routing/" />
 </CardGrid>
 
 
@@ -4931,9 +6313,79 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 
-Carbon Panel is a self-hosted, Docker-powered Minecraft server manager. It handles server creation, modpack installation, proxy routing, backups, and multi-user access control through a web interface.
+Carbon Panel is a self-hosted control plane for Minecraft servers. It runs each
+server in its own Docker container and gives you one web interface for creating
+servers, routing players, building modpacks, backing up worlds, and controlling
+who can do what.
 
-For a full feature overview, see the [project README](https://github.com/athNdev/carbon-panel).
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/introduction.md — What you can do
+
+## What you can do
+
+**Run servers your way.** Vanilla, Paper, Purpur, Fabric, Quilt, Forge, NeoForge
+and more, with per-server memory, CPU, ports, JVM flags and Docker overrides.
+Servers can run on the local Docker host or on a remote node managed by the same
+panel.
+
+**Give every server a hostname.** The built-in proxy routes players by hostname
+on a single port, so `survival.mc.example.com` and `creative.mc.example.com` can
+share one address. See [Proxy routing](/guides/proxy-routing/).
+
+**Build and deploy modpacks.** Modpack Studio edits packwiz projects: search
+Modrinth and CurseForge for mods, add datapacks, resource packs and shader
+packs, set every packwiz option, and export for launchers or deploy to a server.
+See [Modpack Studio](/guides/modpack-studio/).
+
+**Install datapacks directly.** The server's Datapacks tab browses Modrinth,
+uploads archives, and manages the world's `datapacks/` folder. See
+[Server datapacks](/guides/server-datapacks/).
+
+**Prepare changes, not surprises.** Staged updates collect configuration, mods,
+datapacks and module changes and apply them together at the next restart, a UTC
+time, or an idle window. See [Staged updates](/guides/staged-updates/).
+
+**Let idle servers rest.** Native pause, cgroup freeze and deep sleep trade
+startup time for CPU and memory, and wake on player join. See
+[Sleep and wake](/guides/sleep-and-wake/).
+
+**Back up and restore.** World-aware backups run on a schedule, pruned by
+retention rules, with a documented restore path. See
+[Server backups](/guides/backups/).
+
+**Control access.** Local accounts, roles and server-scoped permissions, OIDC
+single sign-on, API tokens and an audit log. See
+[Configure sign-in](/guides/oidc/keycloak/).
+
+**Automate it.** Every operation is available over Connect RPC, with an
+interactive API reference generated from the same application snapshot as these
+docs. See [API reference](/api/).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/introduction.md — Where to go next
+
+## Where to go next
+
+| You want to... | Start here |
+| --- | --- |
+| Install the panel | [Docker Compose](/getting-started/docker-compose/) |
+| Configure it | [Configuration](/configuration/) |
+| Build a modpack | [Modpack Studio](/guides/modpack-studio/) |
+| Add datapacks to one server | [Server datapacks](/guides/server-datapacks/) |
+| Stage updates | [Staged updates](/guides/staged-updates/) |
+| Save CPU or memory when idle | [Sleep and wake](/guides/sleep-and-wake/) |
+| Route players | [Proxy routing](/guides/proxy-routing/) |
+| Back up a server | [Server backups](/guides/backups/) |
+| Set up single sign-on | [OIDC guides](/guides/oidc/keycloak/) |
+| Call the API | [API reference](/api/) |
+
+Carbon Panel is under active development. The docs display the exact application
+commit they describe on [Documentation version](/versions/). Check it against
+your installation when following a guide.
 
 
 ---
@@ -4955,25 +6407,212 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 
-Common errors, known quirks (like CurseForge API keys randomly invalidating), and steps to try before reporting an issue.
+Start with the [FAQ](/faq/). This page covers the failures that have a known
+cause and the details to collect before opening an issue.
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Reporting Issues
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — The panel does not start
 
-### Reporting Issues
+## The panel does not start
 
-Before opening a GitHub issue:
+Carbon Panel checks its data directory before it serves anything. Startup stops
+with a message naming the directory when:
 
-1. Check this page and the [FAQ](/faq/) first
-2. Try the latest version of Carbon Panel
-3. Include your Docker/compose version, Carbon Panel version, and relevant logs
-4. Open an issue at [github.com/athNdev/carbon-panel/issues](https://github.com/athNdev/carbon-panel/issues)
+| Message | Cause | Fix |
+| --- | --- | --- |
+| No volume is mounted at the data directory | The container writes worlds into its own filesystem, which disappears on recreate. | Add the data volume to the compose file. |
+| Volume is mounted read-only | The mount has `:ro`, or the host filesystem is read-only. | Remove the read-only flag and restart. |
+| Data directory is a `tmpfs` | Worlds would be lost on restart. | Use a persistent volume instead. |
+| `no write permission on the mount dir` | The container user cannot write to the host path. | Fix ownership or permissions on the host path. |
+| `mount path should be absolute` | A legacy `CARBONPANEL_HOST_DATA_PATH` override is relative. | Use an absolute path or remove the override. |
+
+The panel reads the host path from its own container mount table. There is no
+path variable to keep in sync; see [Docker Compose](/getting-started/docker-compose/#volume-paths).
+
+Other startup failures:
+
+- **Port already in use.** Another process owns `8080`, or `25565` when the
+  proxy is enabled. Change `server.port` or the proxy listener.
+- **Cannot reach the Docker daemon.** The socket is not mounted, or the panel
+  user cannot access it. Check the `/var/run/docker.sock` volume and its
+  permissions.
+- **Panel starts but the UI is unreachable.** With host networking, confirm the
+  port is not firewalled. With bridge networking, confirm the port mapping.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — A server will not start
+
+## A server will not start
+
+- **`failed_precondition` in the task or server error.** This is usually a
+  permissions problem. Minecraft containers run as `PUID:GID 1000:1000` by
+  default and need access to the panel's data directory. Check with `ls -la`,
+  then fix ownership with `chown`.
+- **Out of memory.** The server container limit and the JVM heap are linked.
+  Raise the server's Memory value in the overview, not the JVM flags.
+- **Mod or loader mismatch.** After changing the Minecraft version or loader,
+  the pack can contain incompatible mods. Open the Studio's Migration tab to
+  see which entries have a compatible release.
+- **A mod requires a missing dependency.** The server error can identify the
+  missing mod even if the container has already exited. Check the console for
+  the required version. Choose a corrected pack release or install a
+  compatible copy of that dependency before retrying.
+- **Port conflict.** A published additional port is already in use on the host.
+  Change or remove it in Additional Ports.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — The server sleeps when it should not
+
+## The server sleeps when it should not
+
+An empty server can be paused by three independent mechanisms: Minecraft's
+native `pause-when-empty-seconds`, the panel's **Freeze on Idle**, and the
+panel's **Deep Sleep on Idle**. Check the server's Settings page for the two
+panel toggles and `server.properties` for the native setting. See
+[Sleep and wake](/guides/sleep-and-wake/).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — An archive is rejected
+
+### An archive is rejected
+
+Uploads are validated before they become pack entries:
+
+- Datapacks need `pack.mcmeta` at the archive root.
+- Resource packs need `pack.mcmeta` and `assets/` at the root.
+- Shader packs need a `shaders/` directory.
+- A zip wrapped in a single top-level folder is rejected. Re-pack it so those
+  entries are at the root.
+
+Uploads are capped at 512 MiB.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — CurseForge export refuses
+
+### CurseForge export refuses
+
+CurseForge manifests need numeric project and file IDs. If any entry lacks
+them, the export stops and lists every item it cannot carry. Remove those
+entries, or export as `.mrpack`, packwiz or an instance archive.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — An entry never shows an update
+
+### An entry never shows an update
+
+Update checks only query Modrinth-tracked entries. Pinned entries are skipped,
+and direct URLs and uploads are not tracked at all. Unpin the entry or add it
+from a Modrinth project to track it.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — A datapack does not load in game
+
+### A datapack does not load in game
+
+- The world has to reload. Restart the server after installing or deleting a
+  datapack.
+- Check the pack-format warning on the server's Datapacks tab. A datapack built
+  for another Minecraft version is often ignored.
+- If the datapack is part of a pack, confirm the deployment mode. Bake writes
+  to `<world>/datapacks/`; sync delivers the pack and lets packwiz place it in
+  the pack's datapack folder.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Resource packs or shaders are missing on a server
+
+### Resource packs or shaders are missing on a server
+
+They are client-side content. A server bake does not write them; deliver them
+with packwiz sync or an export. See
+[Deploy to a server](/guides/modpack-studio/#deploy-to-a-server).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Deploy reports missing node storage
+
+### Deploy reports missing node storage
+
+Bake needs the server's node storage to be reachable. A remote node with
+unreachable storage returns `503` instead of writing a partial pack. Restore the
+node's storage, then deploy again.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Backups
+
+## Backups
+
+- Backups live in the directory configured by `storage.backup_dir`, grouped per
+  server. If the panel runs in Docker, mount it as a volume.
+- Retention is scoped to the task's backup name. Two tasks with different names
+  do not prune each other's archives.
+- A restore is not a panel button: stop the server, replace the world folders
+  from the archive, then start it. See
+  [Restoring a backup](/guides/backups/#restoring-a-backup).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Single sign-on
+
+## Single sign-on
+
+- **Redirect loop or `redirect_uri` error.** The identity provider's redirect
+  URI must match the panel's public URL exactly, including scheme and path.
+- **`no_mapped_roles` or access denied.** The provider authenticated the user
+  but no role mapping matched. Give the user or group a role in the panel.
+- **Login works but every action is forbidden.** Check the user's roles and
+  server-scoped permissions before assuming an OIDC fault.
+
+Provider-specific walkthroughs are under [OIDC guides](/guides/oidc/keycloak/).
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Collecting details
+
+## Collecting details
+
+Before opening an issue, gather:
+
+1. Panel version or the commit shown on [Documentation version](/versions/).
+2. Docker and Compose versions.
+3. The exact error, including the panel log line around it.
+4. For a server failure, the container's last console lines and the task history
+   entry.
+5. What changed: a pack edit, a staged update, a panel update, a host change.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Reporting issues
+
+## Reporting issues
+
+1. Check this page and the [FAQ](/faq/) first.
+2. Try the latest version of Carbon Panel.
+3. Open an issue at [github.com/athNdev/carbon-panel/issues](https://github.com/athNdev/carbon-panel/issues)
+   with the details above.
 
 For quicker help, ask in the [Discord](https://discord.gg/6Z9yKTbsrP).
-
-*This section is a work in progress.*
 
 
 ---
@@ -4985,7 +6624,7 @@ title: Documentation version
 description: The application snapshot used to build this documentation.
 ---
 {/* SPDX-License-Identifier: MPL-2.0 */}
-import version from '../../../../website-source.json';
+import contract from '../../../../website-source.json';
 
 
 ---
@@ -4994,12 +6633,29 @@ import version from '../../../../website-source.json';
 
 ## Current documentation
 
-<p><strong>{version.label}</strong></p>
-<p>Application commit: <a href={version.repository + '/tree/' + version.revision}><code>{version.revision}</code></a></p>
+The website publishes exactly two channels from `docs/website-source.json`:
+**{contract.channels.stable.display}** (the verified
+`{contract.channels.stable.version}` release at `/docs/`) and
+**{contract.channels.nightly.display}** (the rolling, qualified revision at
+`/docs/nightly/`). The public selector uses those two channel names only.
 
-The guides, configuration examples, Compose files, identity-provider examples, and generated API schema are taken from this exact commit. The website's navigation and visual theme can be updated independently.
+Every page shows the exact application commit behind it. The `Pinned to <short>`
+text links to `{contract.repository}/commit/<FULL_SHA>`, never to a generic
+versions index. The same generated index drives the selector, route validation,
+search scoping, canonical URLs and sitemap.
 
-This is a development snapshot. Carbon Panel had no published GitHub releases when this pin was selected. Older tags, including prerelease tags, are not presented as a release of this snapshot.
+Nightly's image is qualified in both Docker Hub and GHCR at the same digest and
+revision; a Docker Hub baseline is only usable as a recorded bootstrap pending
+GHCR qualification. The promotion gate supplies the exact qualified revision and
+digest as external build input, and the generated site publishes them in
+`channel-marker.json` and the banner's `data-channel-*` attributes. Ordinary
+builds keep the deterministic baseline and never claim a promoted nightly.
+Nightly produces no GitHub Release. Stable keeps the verified `latest`/`stable`
+image and its immutable release tag.
+
+The guides, configuration examples, Compose files, identity-provider examples,
+and generated API schema are taken from the exact pinned commit. The website
+navigation and visual theme may evolve independently.
 
 
 ---
@@ -5008,9 +6664,10 @@ This is a development snapshot. Carbon Panel had no published GitHub releases wh
 
 ## Match your installation
 
-Check the version or commit used to build your installation before following a guide. Later development changes may differ from the snapshot documented here.
-
-The API reference describes the pinned schema. Your running panel remains the authority for the API it actually serves.
+Check the version or commit used to build your installation before following a
+guide. Later development changes may differ from the snapshot documented here.
+The API reference describes the pinned schema; your running panel remains the
+authority for the API it actually serves.
 
 
 ---
@@ -5019,111 +6676,9 @@ The API reference describes the pinned schema. Your running panel remains the au
 
 ## Updating the pin
 
-Maintainers update `docs/website-source.json` deliberately, review the guides and examples against that commit, and rebuild the complete website. The site build checks links and generates its API reference from the same source.
-
-Repository pages linked from these docs use the pinned commit where an exact file version is needed.
-
-
----
-
-# Source: ../carbon-desktop-public/README.md
-
-<!-- SPDX-License-Identifier: MPL-2.0 -->
-
-<div align="center">
-  <h1>Carbon Desktop</h1>
-  <p><strong>A native Minecraft Java launcher in development for Windows, Linux, and macOS.</strong></p>
-  <p>Organize local instances, review what each version needs, and prepare its game files and Java runtime from one desktop workspace.</p>
-  <p>
-    <a href="#quick-start">Quick start</a> ·
-    <a href="#what-you-can-do">Features</a> ·
-    <a href="#project-status">Project status</a> ·
-    <a href="LICENSE">MPL 2.0</a>
-  </p>
-</div>
-
-![Carbon Desktop on Windows with a 100-instance library, a selected Vanilla survival instance, and its Review install action](docs/images/gpui-library.png)
-
-*A disposable library in the GPUI edition. The selected instance shows its Minecraft version, Java requirement, and next setup action.*
-
-
----
-
-# Source: ../carbon-desktop-public/README.md — What you can do
-
-## What you can do
-
-- **Organize your instances.** Create, edit, and clone vanilla profiles. Search the local library, set memory and starting window size, and open an instance’s private game folder.
-- **Review and prepare an installation.** Review the download size first, then fetch the version’s game files directly from Mojang and install a matching Eclipse Temurin JDK in Carbon’s application storage. Follow progress, cancel, or verify prepared files offline.
-- **Import a local modpack.** Review a Modrinth `.mrpack` before creating its own instance. Carbon copies the reviewed overrides and records any loader or dependencies still required.
-- **Use a desktop workspace.** The library and selected instance sit side by side in wide windows. At narrow widths, Back to library and Escape return to the instance list. The GPUI edition has native file pickers, keyboard navigation, and System, Light, and Dark appearance settings.
-
-<table>
-  <tr>
-    <td><img src="docs/images/gpui-narrow-library.png" width="390" alt="A narrow Carbon Desktop window showing search and the populated local instance list"></td>
-    <td><img src="docs/images/gpui-narrow-instance.png" width="390" alt="The same narrow window showing the selected Vanilla survival instance, Back to library, and Review install"></td>
-  </tr>
-  <tr>
-    <td align="center">Search and select an instance.</td>
-    <td align="center">Review setup in the selected instance.</td>
-  </tr>
-</table>
-
-
----
-
-# Source: ../carbon-desktop-public/README.md — Native GPUI edition
-
-### Native GPUI edition
-
-Use a stable Rust toolchain. On Windows, install the MSVC C++ build tools and Windows SDK. On Windows x64, a JDK with `javac` enables the optional protected Java sample. On Linux, use a graphical session with Vulkan support and install the C toolchain, `pkg-config`, and OpenSSL, fontconfig, FreeType, XCB, and XKB development libraries.
-
-On macOS, install Xcode with its Metal compiler and CMake. The [CI guide](docs/ci.md) lists the native prerequisites and toolchain versions for each target.
-
-From this repository, run:
-
-```sh
-cargo run --locked -p carbon-desktop-gpui -- --comparison-review
-```
-
-The comparison flag opens a temporary library with sample profiles. Run without the flag to keep changes in your normal Carbon Desktop library.
-
-Select an instance, then choose **Review install** to inspect its download plan. **Install instance** prepares the reviewed files and the required JDK. **Verify game files** checks the result offline.
-
-
----
-
-# Source: ../carbon-desktop-public/README.md — Svelte/Tauri edition
-
-### Svelte/Tauri edition
-
-The secondary interface uses the same Rust core and maintains its own local library. Install Bun and the system dependencies for Tauri. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-
-```sh
-bun install --frozen-lockfile
-bun run tauri dev
-```
-
-
----
-
-# Source: ../carbon-desktop-public/README.md — Project status
-
-## Project status
-
-Carbon Desktop is a development preview. Vanilla setup and offline verification are available. The Play action leads to setup and account requirements. Protected Minecraft launch, authenticated multiplayer, and full mod-loader installation are still in development. Microsoft sign-in requires an approved application registration.
-
-The project targets x64 and ARM64 on all three operating systems. The current managed JDKs and private game installations support Windows x64 and Linux x64. macOS and ARM64 are build targets while their runtime setup and gameplay are in development. See the [CI matrix](docs/ci.md) and [runtime qualification](docs/runtime.md).
-
-On macOS, GPUI's File and View menus and native accessibility adapter are still pending. The Svelte/Tauri edition also needs native macOS instance editors, confirmations, and notices. Interactive macOS qualification remains open for both editions.
-
-The [GPUI application](crates/gpui-launcher) is the primary desktop frontend. The [Svelte interface](src) and [Tauri shell](src-tauri) remain available for comparison. Shared Rust code owns [profiles](crates/profiles), [Java runtime preparation](crates/runtime), [vanilla installation](crates/vanilla), and [pack import](crates/pack).
-
-
----
-
-# Source: ../carbon-desktop-public/README.md — License
-
-## License
-
-Carbon Desktop source is available under the [Mozilla Public License 2.0](LICENSE). Bundled and inherited material retains its own license and notices. See the [third-party notices](third_party) and [inherited design assets](design-system/inherited).
+Maintainers update `docs/website-source.json` deliberately, review the guides
+and examples against the exact pinned commit, and rebuild the complete website.
+Publication is gated separately: no tag, registry, Pages or release write happens
+from this source change alone. The fail-closed drift checks reject an extra
+channel, a legacy snapshot, a missing or stale digest/revision, a mismatched
+marker or a broken switcher link before a package is produced.

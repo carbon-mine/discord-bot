@@ -133,7 +133,9 @@ async function fetchPuzzle(date, fetchImpl, timeoutMs) {
   try {
     const response = await fetchImpl(`${WORDLE_ENDPOINT}/${date}.json`, {
       signal: controller.signal,
-      redirect: 'error',
+      // Manual is supported on the current Workers runtime; response.ok below
+      // rejects every 3xx, so no redirect target is ever contacted.
+      redirect: 'manual',
       headers: {
         Accept: 'application/json',
         'User-Agent': 'carbonmine-discord/1.0',

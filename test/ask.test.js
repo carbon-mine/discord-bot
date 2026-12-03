@@ -116,7 +116,7 @@ test('Wordle lookup uses only the fixed official endpoint and formats a spoiler 
   });
 
   assert.equal(requestedUrl, `https://www.nytimes.com/svc/wordle/v2/${DATE}.json`);
-  assert.equal(requestOptions.redirect, 'error');
+  assert.equal(requestOptions.redirect, 'manual');
   assert.equal(requestOptions.headers.Accept, 'application/json');
   assert.ok(requestOptions.signal instanceof AbortSignal);
   assert.equal(result.available, true);
@@ -150,6 +150,7 @@ test('Wordle rejects mismatched dates and malformed solutions instead of guessin
 test('Wordle handles HTTP and JSON failures truthfully without project sources', async () => {
   for (const response of [
     jsonResponse({ status: 'blocked' }, 403),
+    new Response(null, { status: 302, headers: { Location: 'https://untrusted.example/answer' } }),
     new Response('<html>blocked</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
     jsonResponse('{not-json'),
   ]) {

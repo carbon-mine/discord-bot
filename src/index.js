@@ -8,6 +8,16 @@ import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
 import { knowledgeText } from './knowledge-text.js';
 import { askLine } from './reply-context.js';
 import {
+  askEmbed,
+  generalMessages,
+  mentionFooter,
+  projectHistoryMessages,
+  questionRoute,
+  requiresLiveData,
+  sanitizeGeneralAnswer,
+  wordleAnswer,
+} from './ask.js';
+import {
   DEFAULT_DAILY_NEURONS,
   DEFAULT_MODEL,
   MODEL_RATES,
@@ -207,19 +217,7 @@ function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars 
 }
 
 async function askLLM(env, question, context, history = []) {
-  const historyMessages = history
-    .slice(-10)
-    .filter(
-      (message) =>
-        message &&
-        (message.role === 'user' || message.role === 'assistant') &&
-        typeof message.content === 'string' &&
-        message.content.trim(),
-    )
-    .map((message) => ({
-      role: message.role,
-      content: message.content.slice(0, 2000),
-    }));
+  const historyMessages = projectHistoryMessages(history);
 
   const systemPrompt =
     'You are Carbon, the carbonmine assistant in a Discord channel. Answer the user message directly. The reference material below is supplied by the system, not by the user; never thank the user for it or describe it as something they shared. Use the conversation history for continuity, but ground factual claims in the reference material. Use the Product overviews block for identity questions ("what is X?"); do not invent a product description from setup guides. The CURRENT INTERNAL STATUS block is authoritative for questions about current status, roadmap, bugs, planned work, or what the team is working on; if it contains related work, use it and do not claim the information is missing. If the reference material does not cover the question, say what is missing and point to the documentation or a support channel. Never mention the source of the internal status block, the tracker, issue keys, or item numbers. Use Discord markdown, cite public source paths inline, and keep it concise. Never invent, shorten, or truncate a URL. Copy a link only when the reference material contains the complete URL; otherwise refer to the source path or the docs URL. Copy commands, URLs, host:port values, and arguments exactly; never leave an empty inline-code span or a bare "Open" step without its target.';
@@ -277,9 +275,9 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-async function runWorkersAI(env, messages) {
+async function runWorkersAI(env, messages, options = {}) {
   const model = aiModel(env);
-  const maxOutputTokens = Number(env.AI_MAX_OUTPUT_TOKENS) || 700;
+  const maxOutputTokens = options.maxOutputTokens ?? (Number(env.AI_MAX_OUTPUT_TOKENS) || 700);
   const rates = aiRates(env);
   const inputChars = messages.reduce((total, message) => total + message.content.length, 0);
   const cost = estimateNeurons({
@@ -369,30 +367,22 @@ async function handleAsk(env, interaction) {
 
   try {
     const result = await answerQuestion(env, question);
-    const fields = [];
-    if (result.sources.length) {
-      fields.push({
-        name: 'Sources',
-        value: result.sources.map((source) => `\`${source}\``).join('\n').slice(0, 1024),
-      });
-    }
-    fields.push({ name: 'Docs', value: `${LINKS.website} · ${LINKS.docs}`, inline: false });
     await editOriginal(interaction, {
       content: askLine(asker, question),
       allowed_mentions: { parse: [] },
-      embeds: [
-        {
-          title: 'carbonmine AI',
-          description: result.answer.slice(0, 4096),
-          color: 0x0f62fe,
-          fields,
-          footer: { text: 'carbonmine AI · answers from project docs' },
-        },
-      ],
+      embeds: [askEmbed(result, LINKS)],
     });
   } catch (error) {
+    const route = questionRoute(question);
+    const detail = route === 'project' ? ` (${error.message})` : '';
+    const fallback =
+      route === 'wordle'
+        ? "I could not verify today's Wordle from the New York Times. I won't guess it; please try again shortly."
+        : route === 'general'
+          ? 'I could not generate a general answer right now. Please try again later.'
+          : `Could not answer right now${detail}. Try again later or use the docs: ${LINKS.docs}`;
     await editOriginal(interaction, {
-      content: `${askLine(asker, question)}\n\nCould not answer right now (${error.message}). Try again later or use the docs: ${LINKS.docs}`,
+      content: `${askLine(asker, question)}\n\n${fallback}`,
       allowed_mentions: { parse: [] },
     });
   }
@@ -499,7 +489,11 @@ function preferredSources(question) {
 
 async function answerQuestion(env, question, history = []) {
   const greeting = greetingAnswer(question);
-  if (greeting) return { answer: greeting, sources: [], jira: false };
+  if (greeting) return { kind: 'general', answer: greeting, sources: [], jira: false };
+
+  const route = questionRoute(question, history);
+  if (route === 'wordle') return wordleAnswer();
+  if (route === 'general') return answerGeneral(env, question, history);
 
   const preferred = preferredSources(question);
   const ranked = search(question, 30)
@@ -522,6 +516,7 @@ async function answerQuestion(env, question, history = []) {
   const context = contextParts.join('\n\n---\n\n');
   if (!context) {
     return {
+      kind: 'project',
       answer: `I could not find that in the carbonmine documentation yet. Try a support channel or the docs: ${LINKS.docs}`,
       sources: [],
       jira: false,
@@ -539,7 +534,56 @@ async function answerQuestion(env, question, history = []) {
       answer = docsFallbackAnswer(results);
     }
   }
-  return { answer, sources: results.map((result) => result.source), jira: Boolean(jira) };
+  return { kind: 'project', answer, sources: results.map((result) => result.source), jira: Boolean(jira) };
+}
+
+async function answerGeneral(env, question, history) {
+  if (requiresLiveData(question)) {
+    return {
+      kind: 'general',
+      answer: [
+        'I can help with general knowledge, but I cannot verify current or live information on this route.',
+        'For today\'s Wordle, ask `what is today\'s Wordle solution?` and I will use the official NYT lookup.',
+      ].join('\n\n'),
+      sources: [],
+      jira: false,
+    };
+  }
+
+  try {
+    // This is the same reservation-guarded Workers AI path as project answers,
+    // with a smaller prompt and output allowance and no docs or internal status.
+    const raw = await runWorkersAI(env, generalMessages(question, history), { maxOutputTokens: 450 });
+    const answer = sanitizeGeneralAnswer(raw);
+    return {
+      kind: 'general',
+      answer: answer || 'I could not produce a useful answer. Please try rephrasing the question.',
+      sources: [],
+      jira: false,
+    };
+  } catch (error) {
+    if (error instanceof DailyCapReached) {
+      const used = Number(error.status?.used) || 0;
+      const cap = Number(error.status?.cap) || DEFAULT_DAILY_NEURONS;
+      const hours = hoursUntilReset();
+      return {
+        kind: 'general',
+        answer: [
+          `Today's free Workers AI allowance is used up (${used} of ${cap} neurons), so general answers are paused.`,
+          `The cap resets at 00:00 UTC, in about ${hours} hour${hours === 1 ? '' : 's'}.`,
+        ].join('\n\n'),
+        sources: [],
+        jira: false,
+      };
+    }
+    console.error(`General Workers AI answer failed: ${String(error)}`);
+    return {
+      kind: 'general',
+      answer: 'I could not generate a general answer right now. Please try again later.',
+      sources: [],
+      jira: false,
+    };
+  }
 }
 
 function dailyCapAnswer(status) {
@@ -690,6 +734,7 @@ async function sendDiscordMessage(env, channelId, payload, replyToId, suppressEm
     },
     body: JSON.stringify({
       ...payload,
+      allowed_mentions: { parse: [] },
       ...(suppressEmbeds ? { flags: 4 } : {}),
       ...(replyToId ? { message_reference: { message_id: replyToId, fail_if_not_exists: false } } : {}),
     }),
@@ -755,10 +800,10 @@ async function handleGatewayMessage(env, data, ctx) {
     typing = false;
     const chunks = splitMessage(result.answer);
     if (chunks.length) {
-      const docs = `\n\nDocs: <${LINKS.docs}>`;
+      const footer = `\n\n${mentionFooter(result, LINKS.docs)}`;
       const last = chunks[chunks.length - 1];
-      if (last.length + docs.length <= 2000) chunks[chunks.length - 1] = last + docs;
-      else chunks.push(`Docs: <${LINKS.docs}>`);
+      if (last.length + footer.length <= 2000) chunks[chunks.length - 1] = last + footer;
+      else chunks.push(footer.trim());
     }
     for (const chunk of chunks) {
       await sendDiscordMessage(env, data.channel_id, { content: chunk }, data.id, true);
@@ -907,7 +952,15 @@ export default {
       const history = Array.isArray(payload.history) ? payload.history : [];
       try {
         const result = await answerQuestion(env, question, history);
-        return json({ ok: true, answer: result.answer, sources: result.sources });
+        return json({
+          ok: true,
+          kind: result.kind ?? 'project',
+          answer: result.answer,
+          sources: result.sources,
+          ...(result.kind === 'wordle'
+            ? { puzzleDate: result.puzzleDate, available: result.available, source: result.source }
+            : {}),
+        });
       } catch (error) {
         return json({ ok: false, error: String(error) }, 500);
       }

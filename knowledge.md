@@ -82,6 +82,10 @@ or compatible remote Docker nodes, all through one panel.
 
 [![Live server console with filtered startup logs and command controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-detail.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-detail.png)
 
+Export a stopped server as a portable ZIP or tar.gz archive, with the prepared filename, size and credential disclosure shown before you download.
+
+[![Export server archive dialog in dark mode for the stopped review-creative server, with ZIP and tar.gz format choices, stopped-server consistency, the prepared archive filename and size, and the credential disclosure](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-archive.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-archive.png)
+
 
 ---
 
@@ -116,10 +120,22 @@ Open a rendered map of a world in the panel, with real terrain tiles and the ren
 
 ### Decide who connects.
 
+Review the players a server has observed and manage access from its Players tab.
+
+[![Server Players tab showing the observed ReviewGuest fixture and player access controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-players.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-players.png)
+
+Look up an exact Minecraft username or UUID from the panel-wide Players page.
+
+[![Player lookup showing Notch's public Minecraft username, UUID, and skin](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-lookup.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-lookup.png)
+
+Open a player's profile for identity details, presence, and server-scoped moderation history.
+
+[![Notch's server-scoped player profile showing his 3D skin, identity, and presence](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-player-profile.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-player-profile.png)
+
 Add a player to a server's allowlist before they have joined, with a typed,
 auditable action.
 
-[![Server Players tab showing an observed player and the allowlist controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
+[![Add player to allowlist dialog with a username or UUID field](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
 
 
 ---
@@ -131,6 +147,8 @@ auditable action.
 Prepare compatible configuration and content changes in one batch. Review
 them together, then choose the next restart, a scheduled time or an idle window.
 Staging leaves the live files alone; applying to a running server includes a restart.
+
+[![Server Configuration in dark mode with a staged MOTD edit and the shared Schedule changes dialog offering Next restart, When empty and Pick a time, with the unchanged live-server statement](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-schedule-dialog.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-schedule-dialog.png)
 
 [Read the update guide ↗](https://carbonpanel.dev/docs/guides/staged-updates/)
 
@@ -231,14 +249,15 @@ Quiet surfaces, clear states and a shared set of foundations.
 
 Carbon Panel publishes two image channels from the same source.
 
-- **Stable** — `:latest` follows tested releases. Pin an immutable version tag
+- **Stable** — `:stable` follows tested releases. Pin an immutable version tag
   for an exact release; see the [Stable documentation](https://carbonpanel.dev/docs/)
   and [releases](https://github.com/athNdev/carbonpanel/releases).
-- **Nightly** — `:nightly` follows qualified main builds as a preview and may
-  contain changes ahead of Stable; see the [Nightly documentation](https://carbonpanel.dev/docs/nightly/).
+- **Nightly** — `:nightly` and `:latest` follow qualified main builds as a
+  preview and may contain changes ahead of Stable; see the
+  [Nightly documentation](https://carbonpanel.dev/docs/nightly/).
 
 The Current Stable shown on the Docker Hub page comes from the verified release
-contract.
+contract. Docker Hub `latest` follows Nightly, not Stable.
 
 
 ---
@@ -258,7 +277,8 @@ use `carbonpanel-vMAJOR.MINOR.PATCH` tags, while plain `v*` tags remain the
 separate Go/module domain. [Releases](https://github.com/athNdev/carbonpanel/releases)
 publishes the current Stable version and upgrade notes; check the
 [documentation version](https://carbonpanel.dev/docs/versions/) before following
-a guide. Prereleases never move `latest` or a minor alias.
+a guide. Prereleases never move `stable` or a minor alias. Docker Hub `latest`
+follows Nightly.
 
 
 ---
@@ -279,7 +299,7 @@ Or pull the published multi-architecture image from
 [Docker Hub](https://hub.docker.com/r/atharvnaphade/carbonpanel):
 
 ```bash
-docker pull atharvnaphade/carbonpanel:latest
+docker pull atharvnaphade/carbonpanel:stable
 ```
 
 
@@ -332,9 +352,9 @@ has an exact version with a publicly pullable GHCR digest. The guide includes
 client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 255 declared RPCs across 28 proto services and
-245 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 76 excluded operations
+controller has 256 declared RPCs across 28 proto services and
+246 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 77 excluded operations
 and their equivalents where available.
 
 Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
@@ -1088,7 +1108,7 @@ As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `int
 
 services:
   carbon-panel:
-    image: atharvnaphade/carbonpanel:latest
+    image: atharvnaphade/carbonpanel:stable
     container_name: carbon-panel
     restart: unless-stopped
 
@@ -1781,12 +1801,13 @@ decorative animation before proceeding. The stored reduced-motion preference
 | Page header | CarbonPageHeader | One title, optional tag, short description and right-aligned actions. The page shell owns the outer gutter; routes do not add their own page padding. |
 | Surface | CarbonTile | Group related content; a whole tile is interactive only when its destination is clear and keyboard-operable. Metric tiles share one hierarchy: sans semibold uppercase label, one large value, footer strip above a divider. Dividers sit above footers, never under headers. |
 | Status | CarbonTag | Include a readable state label; color is supplemental. |
+| Runtime status | ServerRuntimeStatus | State-shaped aperture with a readable label and reason. Stable states are still; transitional states orbit slowly without implying progress, and one stroke contour marks a change. Both reduced-motion paths freeze the orbit and omit the contour. |
 | Text input | CarbonTextInput / CarbonSelect | Label, hint, invalid state and error association; retain entered data on recoverable errors. |
 | Table | CarbonDataTable | Semantic headers, responsive overflow, honest loading/empty/error states, raw-value sorting. |
 | Dialog | CarbonModal / CarbonConfirm | Name, focus lifecycle, keyboard support and an explicit cancellation path. Confirm irreversible actions. |
 | Navigation | CarbonShell / CarbonTabs / CarbonBreadcrumbs | Identify current location and keep navigation predictable; do not expose inaccessible actions as usable. Tab selection uses an accent bar that paints above the active tab background; tabs support arrow-key travel. |
 | Feedback | CarbonInlineLoading / CarbonSpinner / CarbonErrorState / CarbonEmptyState | Explain what happened, whether data may be stale, and the next available step. |
-| Pending changes | CarbonFloatingActionBar | One save/undo surface per page while registered sections hold unsaved edits; chips deep-link to their section. Refusing a gated action shakes the bar and names the sections in a toast; the shake is inert under reduced motion and the toast and announcement carry the reason. |
+| Pending changes | CarbonFloatingActionBar | Use one bar across a page of unsaved edits. Enable Save for eligible fields and use Save available when other drafts remain. Use Schedule changes or Add to scheduled batch for eligible deferred writes. The bar announces lifecycle refusals and skips the shake under reduced motion. |
 
 These are separate Svelte implementations, not a shared component package.
 Their props and behavior are not interchangeable. The tokenized button, tile,
@@ -3325,7 +3346,7 @@ sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
 
 `--dir` defaults to `/opt/carbon-panel` (or `$CARBON_PANEL_DIR`), so it can be omitted for a default install. The script detects the standard Compose names (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`), verifies that the selected file defines `carbon-panel`, and pulls/recreates only that service while preserving bind-mounted data, backups, tmp, and your existing compose/config. If detection is ambiguous or your file lives elsewhere, pass `--compose FILE` (relative paths resolve from `--dir`). If no Compose config is found but a native systemd unit is evidenced, the script gives a safe native diagnostic instead of installing or migrating anything. The older third-party Proxmox VE Community Scripts `carbon-panel.sh` helper now returns HTTP 404; do not download or execute it. See the [Proxmox guide](/getting-started/proxmox/) for the full update path.
 
-For a prepared Debian 13 system CT, verify the archive with `sha256sum -c carbonpanel-controller-ct.tar.zst.sha256`, then create an unprivileged CT with `--ostype debian`, `nesting` and `keyctl` enabled. The `carbon-panel-ct-firstboot.service` unit installs the controller and pins the Stable image digest from the release receipt/manifest in `compose.yml`; check readiness with `docker compose -f /opt/carbon-panel/compose.yml ps carbon-panel`. To change that pin, back up `compose.yml`, edit its image value to the newly verified digest, then run the bundled `/usr/local/share/carbon-panel/install-carbon-panel.sh update --dir /opt/carbon-panel` — the updater itself preserves the existing compose file. The tagged release is [`controller-ct-v0.1.0`](https://github.com/athNdev/carbonpanel/releases/tag/controller-ct-v0.1.0); see the [Proxmox guide](/getting-started/proxmox/) for the exact archive/checksum links, the receipt command, full commands and a VM-isolation note.
+For a prepared Debian 13 system CT, verify the archive with `sha256sum -c carbonpanel-controller-ct.tar.zst.sha256`, then create an unprivileged CT with `--ostype debian`, `nesting` and `keyctl` enabled. The `carbon-panel-ct-firstboot.service` unit installs the controller and pins the Stable image digest from the release receipt/manifest in `compose.yml`; check readiness with `docker compose -f /opt/carbon-panel/compose.yml ps carbon-panel`. To change that pin, back up `compose.yml`, edit its image value to the newly verified digest, then run the bundled `/usr/local/share/carbon-panel/install-carbon-panel.sh update --dir /opt/carbon-panel` — the updater itself preserves the existing compose file. The CT assets are attached to the matching Stable product release; see the [Proxmox guide](/getting-started/proxmox/) for the exact archive/checksum links, the receipt command, full commands and a VM-isolation note.
 
   </details>
 
@@ -3917,13 +3938,13 @@ The generated `compose.yml` mounts `/var/run/docker.sock` because Carbon Panel m
 A prebuilt **system container template** is an ordinary Debian 13 amd64 LXC root filesystem archive, not an OCI application image. The current controller CT ships with a **pinned Stable controller image**, not a moving tag. The embedded `metadata.json` records the exact controller image digest and the CT artifact version; it does not declare a Stable release number field. Read that receipt for the build you downloaded instead of relying on a digest copied into a guide. A VM remains the stronger-isolation choice when you need live migration, a different kernel or storage layout, or maximum separation. Docker and Proxmox configurations vary — verify the feature requirements below against your own host rather than assuming every combination is supported.
 
 :::note[Template availability]
-This is a **preview** artifact under the [`controller-ct-v0.1.0` release](https://github.com/athNdev/carbonpanel/releases/tag/controller-ct-v0.1.0); native Proxmox boot qualification is pending. Download these assets from that release before importing:
+The prepared template is a **preview** that pins the Carbon Panel 2.2.1 Stable controller. The build verifies the archive and first-boot behavior in fixtures. Native Proxmox import and boot qualification is pending. Download the template files from the [Carbon Panel 2.2.1 release](https://github.com/athNdev/carbonpanel/releases/tag/carbonpanel-v2.2.1):
 
-- [Template archive](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst)
-- [SHA-256 sidecar](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst.sha256)
-- [Package receipt](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/package-receipt.json) — Debian/Docker package provenance for the guest
+- [Template archive](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst)
+- [SHA-256 sidecar](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst.sha256)
+- [Package receipt](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/package-receipt.json) for Debian and Docker package provenance
 
-Use only these tagged assets; do not substitute an unversioned or locally built file for a published release. This guide does not claim that a native `pct` import or boot was tested — verify the checksum, the package receipt and the CT yourself on your Proxmox host. Source and general downloads remain on the [repository](https://github.com/athNdev/carbonpanel).
+For registry-based downloads, use the `oras pull` command in the [2.2.1 release notes](https://github.com/athNdev/carbonpanel/releases/tag/carbonpanel-v2.2.1#proxmox-controller-ct-preview). It pulls the same files from GHCR by the CT attachment's digest. Verify the archive before importing it.
 :::
 
 
@@ -3948,7 +3969,7 @@ tar --zstd -xOf carbonpanel-controller-ct.tar.zst ./usr/share/carbon-panel/metad
 Import the archive into a Proxmox storage. The easiest GUI path is *Datacenter → storage → CT Templates → Download from URL*: paste the verified release asset URL
 
 ```text
-https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst
+https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst
 ```
 
 Expand the advanced options, select **SHA-256**, and paste the digest from the sidecar (for example, `cut -d' ' -f1 carbonpanel-controller-ct.tar.zst.sha256`) rather than a digest copied from prose. Proxmox implements URL download for CT template content and the SHA-256 checksum field in its storage UI/API ([ContentView.js](https://github.com/proxmox/pve-manager/blob/master/www/manager6/storage/ContentView.js), [Storage/Status.pm](https://github.com/proxmox/pve-storage/blob/master/src/PVE/API2/Storage/Status.pm)). If manual transfer is required, use *CT Templates → Upload* with the same archive and sidecar instead. There is no `pvesm download-url` CLI subcommand.
@@ -4030,7 +4051,7 @@ By default the script:
 - Installs to `/opt/carbon-panel`
 - Creates `data`, `backups`, and `tmp` directories if they do not exist
 - Writes `compose.yml` **only if no standard Compose file already exists** in the install directory (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`); existing compose/config are preserved
-- Uses the shipped controller image `atharvnaphade/carbonpanel:latest` with host networking and bind mounts for `/app/data`, `/app/backups`, and `/app/tmp`
+- Uses the shipped controller image `atharvnaphade/carbonpanel:stable` with host networking and bind mounts for `/app/data`, `/app/backups`, and `/app/tmp`
 - Pulls the image and starts the `carbon-panel` container with `docker compose pull` then `docker compose up -d`
 
 Once complete, Carbon Panel is accessible at **http://\<guest-ip\>:8080** (default port).
@@ -4038,7 +4059,7 @@ Once complete, Carbon Panel is accessible at **http://\<guest-ip\>:8080** (defau
 To use a different install directory or image:
 
 ```bash
-sudo bash install-carbon-panel.sh --dir /srv/carbon-panel --image atharvnaphade/carbonpanel:latest
+sudo bash install-carbon-panel.sh --dir /srv/carbon-panel --image atharvnaphade/carbonpanel:stable
 ```
 
 
@@ -4246,9 +4267,9 @@ The gateway's OCI package has its own version and release workflow.
 [Distribution decision](https://github.com/athNdev/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 255 declared RPCs across 28 proto services and
-245 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 76 excluded operations
+controller has 256 declared RPCs across 28 proto services and
+246 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 77 excluded operations
 and their equivalents where available.
 
 Use `get_server` for per-server status and cached CPU, memory, disk, TPS and

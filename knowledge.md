@@ -352,9 +352,9 @@ has an exact version with a publicly pullable GHCR digest. The guide includes
 client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 256 declared RPCs across 28 proto services and
-246 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 77 excluded operations
+controller has 257 declared RPCs across 28 proto services and
+247 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 78 excluded operations
 and their equivalents where available.
 
 Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
@@ -4267,9 +4267,9 @@ The gateway's OCI package has its own version and release workflow.
 [Distribution decision](https://github.com/athNdev/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 256 declared RPCs across 28 proto services and
-246 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 77 excluded operations
+controller has 257 declared RPCs across 28 proto services and
+247 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 78 excluded operations
 and their equivalents where available.
 
 Use `get_server` for per-server status and cached CPU, memory, disk, TPS and
